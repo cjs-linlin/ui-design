@@ -1,12 +1,12 @@
 <!DOCTYPE html>
 <html lang="zh-CN" data-theme="S1">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>设计母版基线 · UI Design Baseline</title>
-  <link rel="stylesheet" href="tokens.css" />
-  <link rel="stylesheet" href="components.css" />
-  <link rel="stylesheet" href="loaders.css" />
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="components.css">
+  <link rel="stylesheet" href="loaders.css">
 <!-- Inline navigation SVGs: Lucide, https://github.com/lucide-icons/lucide
 ISC License
 
@@ -56,16 +56,12 @@ SOFTWARE.
 </head>
 <body>
   <!-- TOP HEADER BAR (52px) -->
-  <header class="app-header">
-    <div class="brand-group">
-      <div class="brand-badge" role="img" aria-label="设计母版基线 Logo"><span class="brand-monogram"></span></div>
-      <span class="brand-system-title" aria-label="设计母版基线"></span>
-    </div>
-
+  <header class="app-header" aria-label="母版展示器">
     <nav class="segmented sm" id="mainViewTabs" role="tablist" aria-label="设计系统一级导航"><button class="seg-tab active" id="category-templates" data-category="templates" role="tab" aria-selected="true" tabindex="0">模板页面</button><button class="seg-tab" id="category-components" data-category="components" role="tab" aria-selected="false" tabindex="-1">组件库</button><button class="seg-tab" id="category-assets" data-category="assets" role="tab" aria-selected="false" tabindex="-1">图标与插画</button><button class="seg-tab" id="category-brand" data-category="brand" role="tab" aria-selected="false" tabindex="-1">品牌换肤</button></nav>
 
-    <div class="global-tools" id="globalTools" aria-label="全局工具">
-  <button class="global-tool" id="globalThemeBtn" aria-label="切换深色主题" data-tip="切换深色主题"><span id="globalSunIcon"><svg aria-hidden="true" fill="none" focusable="false" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+    <div class="console-subbar" id="consoleSubbar"><nav class="segmented sm" id="consoleSubTabs" role="tablist" aria-label="模板页面子导航"></nav></div>
+
+  <div id="globalTools" class="viewer-tools" aria-label="展示器主题"><button class="global-tool" id="globalThemeBtn" aria-label="切换深色主题" data-tip="切换深色主题" data-tip-edge="end"><span id="globalSunIcon"><svg aria-hidden="true" fill="none" focusable="false" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
 <circle cx="12" cy="12" r="4"></circle>
 <path d="M12 2v2"></path>
 <path d="M12 20v2"></path>
@@ -75,23 +71,10 @@ SOFTWARE.
 <path d="M20 12h2"></path>
 <path d="m6.34 17.66-1.41 1.41"></path>
 <path d="m19.07 4.93-1.41 1.41"></path>
-</svg></span><span id="globalMoonIcon" hidden><svg aria-hidden="true" fill="none" focusable="false" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+</svg></span><span id="globalMoonIcon" hidden><svg aria-hidden="true" fill="none" focusable="false" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
 <path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"></path>
 </svg></span></button>
-  <div class="popover-box" id="globalNoticeBox"><button class="global-tool" id="globalNoticeBtn" aria-label="通知" aria-expanded="false" data-tip="通知"><svg aria-hidden="true" fill="none" focusable="false" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
-<path d="M10.268 21a2 2 0 0 0 3.464 0"></path>
-<path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"></path>
-</svg><span class="notification-dot" id="globalUnreadDot" aria-label="有未读通知"></span></button><div class="popover-panel global-popover" role="region" aria-label="通知列表"><div class="global-popover-head"><span>通知</span><button class="btn btn-ghost btn-sm" id="globalNoticeRead">全部已读</button></div><div class="global-notice"><span class="dot"></span><span>设计母版已就绪</span></div><div class="global-notice"><span class="dot"></span><span>桌面扩展组件可以实测</span></div></div></div>
-  <button class="global-tool" id="globalSettingsBtn" aria-label="设置中心" data-tip="设置中心"><svg aria-hidden="true" fill="none" focusable="false" height="15" stroke="currentColor" stroke-linecap="round" stroke-width="1.75" viewBox="0 0 24 24" width="15"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg></button>
-  <div class="popover-box" id="globalUserBox"><button class="global-tool global-avatar" id="globalUserBtn" aria-label="用户与登录" aria-expanded="false" data-tip="用户与登录" data-tip-edge="end"><span id="globalUserIcon"><svg aria-hidden="true" fill="none" focusable="false" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
-<circle cx="12" cy="8" r="5"></circle>
-<path d="M20 21a8 8 0 0 0-16 0"></path>
-</svg></span><span id="globalAvatarInitial" hidden></span></button><div class="popover-panel global-popover global-user-menu"><div class="global-user-name" id="globalUserName">尚未登录</div><button class="popover-row" id="globalLoginStart">登录演示</button></div></div>
-</div>
-
-  </header>
-
-  <div class="console-subbar" id="consoleSubbar"><nav class="segmented sm" id="consoleSubTabs" role="tablist" aria-label="模板页面子导航"></nav></div>
+  </div></header>
 
   <!-- FULL-WIDTH WORKSPACE BODY -->
   <main class="app-body">
@@ -99,8 +82,28 @@ SOFTWARE.
     <!-- ======================================================================
          VIEW 1: L1 画布 (Canvas Studio)
          ====================================================================== -->
-    <section class="view-pane active" id="pane-l1" role="tabpanel" aria-label="L1 画布">
-<div class="l1-layout">
+    <section class="view-pane active template-page" id="pane-l1" role="tabpanel" aria-label="L1 画布">
+<header class="product-header island">
+    <div class="brand-group">
+      <div class="brand-badge" role="img" aria-label="设计母版基线 Logo"><span class="brand-monogram"></span></div>
+      <span class="brand-system-title" aria-label="设计母版基线"></span>
+    </div>
+
+    <div class="global-tools product-tools" id="l1Tools" aria-label="全局工具" data-product-field="globalTools">
+  <div class="popover-box" id="l1NoticeBox" data-product-field="globalNoticeBox"><button class="global-tool" id="l1NoticeBtn" aria-label="通知" aria-expanded="false" data-tip="通知" data-product-field="globalNoticeBtn"><svg aria-hidden="true" fill="none" focusable="false" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+<path d="M10.268 21a2 2 0 0 0 3.464 0"></path>
+<path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"></path>
+</svg><span class="notification-dot" id="l1UnreadDot" aria-label="有未读通知" data-product-field="globalUnreadDot"></span></button><div class="popover-panel global-popover" role="region" aria-label="通知列表"><div class="global-popover-head"><span>通知</span><button class="btn btn-ghost btn-sm" id="l1NoticeRead" data-product-field="globalNoticeRead">全部已读</button></div><div class="global-notice"><span class="dot"></span><span>设计母版已就绪</span></div><div class="global-notice"><span class="dot"></span><span>项目预览已就绪</span></div></div></div>
+  <button class="global-tool" id="l1SettingsBtn" aria-label="设置中心" data-tip="设置中心" data-product-field="globalSettingsBtn"><svg aria-hidden="true" fill="none" focusable="false" height="15" stroke="currentColor" stroke-linecap="round" stroke-width="1.75" viewbox="0 0 24 24" width="15"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg></button>
+  <div class="popover-box" id="l1UserBox" data-product-field="globalUserBox"><button class="global-tool global-avatar" id="l1UserBtn" aria-label="用户与登录" aria-expanded="false" data-tip="用户与登录" data-tip-edge="end" data-product-field="globalUserBtn"><span id="l1UserIcon" data-product-field="globalUserIcon"><svg aria-hidden="true" fill="none" focusable="false" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+<circle cx="12" cy="8" r="5"></circle>
+<path d="M20 21a8 8 0 0 0-16 0"></path>
+</svg></span><span id="l1AvatarInitial" hidden data-product-field="globalAvatarInitial"></span></button><div class="popover-panel global-popover global-user-menu"><div class="global-user-name" id="l1UserName" data-product-field="globalUserName">尚未登录</div><button class="popover-row" id="l1LoginStart" data-product-field="globalLoginStart">登录演示</button></div></div>
+</div>
+
+  </header>
+
+  <div class="template-content"><div class="l1-layout">
 <div class="l1-stage">
 <!-- Top Floating Bar -->
 <div class="l1-topbar">
@@ -170,7 +173,7 @@ SOFTWARE.
 </div>
 <!-- Center Empty State & Toggleable Live Frame -->
 <div class="l1-center-wrap">
-<div id="l1EmptyState" style="display:flex; flex-direction:column; align-items:center; gap:calc(var(--gap-inline) * 2);"><div aria-label="空画布" class="state-illustration canvas-empty-art" data-asset-slot="empty-canvas" role="img"><img alt="" class="bound-asset" src="assets/states/empty-canvas.png"/></div>
+<div id="l1EmptyState" style="display:flex; flex-direction:column; align-items:center; gap:calc(var(--gap-inline) * 2);"><div aria-label="空画布" class="state-illustration canvas-empty-art" data-asset-slot="empty-canvas" role="img"><img alt="" class="bound-asset" src="assets/states/empty-canvas.png"></div>
 <div class="l1-empty-prompt">
 
 <span>上传图片，或者直接与 AI 聊聊 ~</span>
@@ -190,7 +193,7 @@ SOFTWARE.
 <svg fill="none" height="15" stroke="currentColor" stroke-linecap="round" stroke-width="2" viewbox="0 0 24 24" width="15"><path d="M18 6 6 18M6 6l12 12"></path></svg>
 </button>
 </div>
-<div class="l1-frame-art" data-asset-slot="l1-canvas-art"><img alt="设计素材预览" class="bound-asset" src="assets/previews/sample-1.jpg"/></div>
+<div class="l1-frame-art" data-asset-slot="l1-canvas-art"><img alt="设计素材预览" class="bound-asset" src="assets/previews/sample-1.jpg"></div>
 <div style="display:flex; align-items:center; justify-content:space-between; font-size:var(--font-size-12); color:var(--text-secondary);">
 <span class="num-tabular">1200 × 1600 px</span>
 <button class="btn btn-secondary" data-go-view="l4" style="height:30px; font-size:var(--font-size-12);">进入三栏精修</button>
@@ -231,13 +234,13 @@ SOFTWARE.
 <button class="btn-icon ai-hide-collapsed" data-tip="新对话" data-toast="已开启新对话" style="width:30px; height:30px;">
 <svg fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-width="1.75" viewbox="0 0 24 24" width="16"><path d="M12 5v14M5 12h14"></path></svg>
 </button>
-<button class="btn-icon" data-tip="展开/收起" id="l1CollapseAiBtn" style="width:30px; height:30px;">
+<button class="btn-icon" data-tip="展开/收起" id="l1CollapseAiBtn" style="width:30px; height:30px;" data-tip-edge="end">
 <svg fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-width="1.75" viewbox="0 0 24 24" width="16"><rect height="18" rx="2" width="18" x="3" y="3"></rect><path d="M15 3v18"></path></svg>
 </button>
 </div>
 </div>
 <div class="ai-panel-body scroll-y ai-hide-collapsed">
-<h2 class="ai-greeting">Hi, 中午好<br/>今天有什么好想法</h2>
+<h2 class="ai-greeting">Hi, 中午好<br>今天有什么好想法</h2>
 <div class="ai-suggest-list">
 <button class="ai-suggest-btn" data-ai-prompt="生成一套极简浅色浮岛风格的主图套图">
 <svg fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-width="1.75" viewbox="0 0 24 24" width="16"><rect height="18" rx="2" width="18" x="3" y="3"></rect><circle cx="9" cy="9" r="2"></circle><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"></path></svg>
@@ -281,29 +284,49 @@ SOFTWARE.
 </div>
 </aside>
 </div>
-</section>
+</div></section>
 
     <!-- ======================================================================
          VIEW 2: L2 创作首页 (Complete Vertical Workspace)
          ====================================================================== -->
-    <section class="view-pane" id="pane-l2" role="tabpanel" aria-label="L2 创作首页">
-      <div class="l2-layout">
+    <section class="view-pane template-page" id="pane-l2" role="tabpanel" aria-label="L2 创作首页">
+      <header class="product-header island">
+    <div class="brand-group">
+      <div class="brand-badge" role="img" aria-label="设计母版基线 Logo"><span class="brand-monogram"></span></div>
+      <span class="brand-system-title" aria-label="设计母版基线"></span>
+    </div>
+
+    <div class="global-tools product-tools" id="l2Tools" aria-label="全局工具" data-product-field="globalTools">
+  <div class="popover-box" id="l2NoticeBox" data-product-field="globalNoticeBox"><button class="global-tool" id="l2NoticeBtn" aria-label="通知" aria-expanded="false" data-tip="通知" data-product-field="globalNoticeBtn"><svg aria-hidden="true" fill="none" focusable="false" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+<path d="M10.268 21a2 2 0 0 0 3.464 0"></path>
+<path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"></path>
+</svg><span class="notification-dot" id="l2UnreadDot" aria-label="有未读通知" data-product-field="globalUnreadDot"></span></button><div class="popover-panel global-popover" role="region" aria-label="通知列表"><div class="global-popover-head"><span>通知</span><button class="btn btn-ghost btn-sm" id="l2NoticeRead" data-product-field="globalNoticeRead">全部已读</button></div><div class="global-notice"><span class="dot"></span><span>设计母版已就绪</span></div><div class="global-notice"><span class="dot"></span><span>项目预览已就绪</span></div></div></div>
+  <button class="global-tool" id="l2SettingsBtn" aria-label="设置中心" data-tip="设置中心" data-product-field="globalSettingsBtn"><svg aria-hidden="true" fill="none" focusable="false" height="15" stroke="currentColor" stroke-linecap="round" stroke-width="1.75" viewbox="0 0 24 24" width="15"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg></button>
+  <div class="popover-box" id="l2UserBox" data-product-field="globalUserBox"><button class="global-tool global-avatar" id="l2UserBtn" aria-label="用户与登录" aria-expanded="false" data-tip="用户与登录" data-tip-edge="end" data-product-field="globalUserBtn"><span id="l2UserIcon" data-product-field="globalUserIcon"><svg aria-hidden="true" fill="none" focusable="false" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+<circle cx="12" cy="8" r="5"></circle>
+<path d="M20 21a8 8 0 0 0-16 0"></path>
+</svg></span><span id="l2AvatarInitial" hidden data-product-field="globalAvatarInitial"></span></button><div class="popover-panel global-popover global-user-menu"><div class="global-user-name" id="l2UserName" data-product-field="globalUserName">尚未登录</div><button class="popover-row" id="l2LoginStart" data-product-field="globalLoginStart">登录演示</button></div></div>
+</div>
+
+  </header>
+
+  <div class="template-content"><div class="l2-layout">
         <!-- Left 68px Vertical Navigation Rail -->
         <aside class="island l2-rail">
           <button class="l2-rail-btn active">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+            <svg width="20" height="20" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
             <span>创作</span>
           </button>
           <button class="l2-rail-btn" data-go-view="l1">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg>
+            <svg width="20" height="20" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="2"></rect><path d="M3 9h18"></path><path d="M9 21V9"></path></svg>
             <span>画布</span>
           </button>
           <button class="l2-rail-btn" data-go-view="l3">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+            <svg width="20" height="20" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path></svg>
             <span>资源</span>
           </button>
           <button class="l2-rail-btn" style="margin-top:auto;" data-toast="工作台设置已打开">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+            <svg width="20" height="20" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
             <span>设置</span>
           </button>
         </aside>
@@ -317,7 +340,7 @@ SOFTWARE.
               <span class="active-crumb">创作</span>
             </div>
             <button class="btn btn-primary" data-go-view="l1">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+              <svg width="15" height="15" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg>
               <span>新建画布</span>
             </button>
           </div>
@@ -335,12 +358,12 @@ SOFTWARE.
               <div class="l2-prompt-footer">
                 <div class="l2-prompt-left">
                   <button class="btn-icon" style="width:32px; height:32px;" data-toast="上传参考素材">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+                    <svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg>
                   </button>
                   <div class="select-box" id="l2AgentSelect" style="width:120px; height:32px;">
                     <button class="select-btn" type="button" style="font-size:var(--font-size-12);">
                       <span class="select-val">Agent</span>
-                      <svg class="chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+                      <svg class="chevron-icon" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"></path></svg>
                     </button>
                     <div class="select-dropdown">
                       <button class="select-opt selected" data-val="Agent"><span>Agent</span></button>
@@ -350,7 +373,7 @@ SOFTWARE.
                   </div>
                 </div>
                 <button class="circle-send-btn" id="l2SubmitBtn" title="开始生成">
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg>
+                  <svg width="15" height="15" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 7-7 7 7"></path><path d="M12 19V5"></path></svg>
                 </button>
               </div>
             </div>
@@ -359,9 +382,9 @@ SOFTWARE.
             <div class="l2-capsule-row">
               <button class="quick-pill" data-l2-fill="4K 商拍精修，棚拍浅灰光影">
                 <span>4K 商拍精修</span>
-                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 17 17 7M7 7h10v10"/></svg>
+                <svg width="12" height="12" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 17 17 7M7 7h10v10"></path></svg>
                 <div class="hover-preview">
-                  <div class="hover-preview-art" data-asset-slot="cap-1" style="background:var(--tint-sage);"><img class="bound-asset" src="assets/previews/sample-1.jpg" alt="设计素材预览" /></div>
+                  <div class="hover-preview-art" data-asset-slot="cap-1" style="background:var(--tint-sage);"><img class="bound-asset" src="assets/previews/sample-1.jpg" alt="设计素材预览"></div>
                   <div class="hover-preview-title">4K 商拍质感重塑</div>
                   <div class="hover-preview-desc">自动匹配柔和商业棚拍光影</div>
                 </div>
@@ -369,9 +392,9 @@ SOFTWARE.
 
               <button class="quick-pill" data-l2-fill="一键生成全套电商主图，保持统一规范">
                 <span>全套主图直出</span>
-                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 17 17 7M7 7h10v10"/></svg>
+                <svg width="12" height="12" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 17 17 7M7 7h10v10"></path></svg>
                 <div class="hover-preview">
-                  <div class="hover-preview-art" data-asset-slot="cap-2" style="background:var(--tint-sand);"><img class="bound-asset" src="assets/previews/sample-2.jpg" alt="设计素材预览" /></div>
+                  <div class="hover-preview-art" data-asset-slot="cap-2" style="background:var(--tint-sand);"><img class="bound-asset" src="assets/previews/sample-2.jpg" alt="设计素材预览"></div>
                   <div class="hover-preview-title">全套规范主图直出</div>
                   <div class="hover-preview-desc">主图、卖点图、对比图一键成套</div>
                 </div>
@@ -379,9 +402,9 @@ SOFTWARE.
 
               <button class="quick-pill" data-l2-fill="生成高转化商品详情页与 A+ 模块">
                 <span>详情页生成</span>
-                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 17 17 7M7 7h10v10"/></svg>
+                <svg width="12" height="12" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 17 17 7M7 7h10v10"></path></svg>
                 <div class="hover-preview">
-                  <div class="hover-preview-art" data-asset-slot="cap-3" style="background:var(--tint-sky);"><img class="bound-asset" src="assets/previews/sample-3.jpg" alt="设计素材预览" /></div>
+                  <div class="hover-preview-art" data-asset-slot="cap-3" style="background:var(--tint-sky);"><img class="bound-asset" src="assets/previews/sample-3.jpg" alt="设计素材预览"></div>
                   <div class="hover-preview-title">结构化详情页排版</div>
                   <div class="hover-preview-desc">自动提炼卖点并生成长图版式</div>
                 </div>
@@ -389,9 +412,9 @@ SOFTWARE.
 
               <button class="quick-pill" data-l2-fill="保留商品主体，智能替换极简背景">
                 <span>智能改图</span>
-                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 17 17 7M7 7h10v10"/></svg>
+                <svg width="12" height="12" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 17 17 7M7 7h10v10"></path></svg>
                 <div class="hover-preview">
-                  <div class="hover-preview-art" data-asset-slot="cap-4" style="background:var(--tint-lavender);"><img class="bound-asset" src="assets/previews/sample-1.jpg" alt="设计素材预览" /></div>
+                  <div class="hover-preview-art" data-asset-slot="cap-4" style="background:var(--tint-lavender);"><img class="bound-asset" src="assets/previews/sample-1.jpg" alt="设计素材预览"></div>
                   <div class="hover-preview-title">局部重绘与场景融合</div>
                   <div class="hover-preview-desc">发丝级主体保护与自然投影</div>
                 </div>
@@ -402,37 +425,37 @@ SOFTWARE.
             <div class="l2-shortcut-row">
               <button class="l2-shortcut-item" data-go-view="l1">
                 <div class="l2-shortcut-tile">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg>
+                  <svg width="20" height="20" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="2"></rect><path d="M3 9h18"></path><path d="M9 21V9"></path></svg>
                 </div>
                 <span>AI 画布</span>
               </button>
               <button class="l2-shortcut-item" data-toast="已进入 AI 电商专区">
                 <div class="l2-shortcut-tile">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+                  <svg width="20" height="20" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"></path><path d="M3 6h18"></path><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
                 </div>
                 <span>AI 电商</span>
               </button>
               <button class="l2-shortcut-item" data-toast="已进入视频创作">
                 <div class="l2-shortcut-tile">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m10 9 5 3-5 3V9Z"/></svg>
+                  <svg width="20" height="20" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="m10 9 5 3-5 3V9Z"></path></svg>
                 </div>
                 <span>视频创作</span>
               </button>
               <button class="l2-shortcut-item" data-toast="已进入图片创作">
                 <div class="l2-shortcut-tile">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/></svg>
+                  <svg width="20" height="20" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="2"></rect><circle cx="9" cy="9" r="2"></circle><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"></path></svg>
                 </div>
                 <span>图片创作</span>
               </button>
               <button class="l2-shortcut-item" data-toast="已进入 AI 改图">
                 <div class="l2-shortcut-tile">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="m15 4-1 1 5 5 1-1a2.828 2.828 0 1 0-4-4Z"/><path d="M13 6 4 15v5h5l9-9"/></svg>
+                  <svg width="20" height="20" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="m15 4-1 1 5 5 1-1a2.828 2.828 0 1 0-4-4Z"></path><path d="M13 6 4 15v5h5l9-9"></path></svg>
                 </div>
                 <span>AI 改图</span>
               </button>
               <button class="l2-shortcut-item" data-go-view="l5">
                 <div class="l2-shortcut-tile">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+                  <svg width="20" height="20" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect><rect x="3" y="14" width="7" height="7" rx="1"></rect><rect x="14" y="14" width="7" height="7" rx="1"></rect></svg>
                 </div>
                 <span>技能库</span>
               </button>
@@ -445,75 +468,95 @@ SOFTWARE.
               <span style="font-size:var(--font-size-16); font-weight:var(--font-weight-semibold);">常用工具</span>
               <button class="btn-ghost" style="height:30px; padding:0 var(--gap-inline); font-size:var(--font-size-13);" data-go-view="l3">
                 <span>资源库</span>
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                <svg width="14" height="14" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M5 12h14M12 5l7 7-7 7"></path></svg>
               </button>
             </div>
 
             <div class="l2-tools-grid">
               <button class="l2-tool-card" style="background:var(--tint-sage);" data-go-view="l1">
                 <div class="l2-tool-info">
-                  <div class="l2-tool-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18"/></svg></div>
+                  <div class="l2-tool-icon"><svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="2"></rect><path d="M9 3v18"></path></svg></div>
                   <div class="l2-tool-title truncate">电商主图套图</div>
                   <div class="l2-tool-sub truncate">上传产品图，生成全套主图</div>
                 </div>
-                <div class="l2-tool-thumb" data-asset-slot="tool-1"><img class="bound-asset" src="assets/previews/sample-1.jpg" alt="设计素材预览" /></div>
+                <div class="l2-tool-thumb" data-asset-slot="tool-1"><img class="bound-asset" src="assets/previews/sample-1.jpg" alt="设计素材预览"></div>
               </button>
 
               <button class="l2-tool-card" style="background:var(--tint-sand);" data-go-view="l1">
                 <div class="l2-tool-info">
-                  <div class="l2-tool-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M4 16V6a2 2 0 0 1 2-2h10"/></svg></div>
+                  <div class="l2-tool-icon"><svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><rect x="8" y="8" width="12" height="12" rx="2"></rect><path d="M4 16V6a2 2 0 0 1 2-2h10"></path></svg></div>
                   <div class="l2-tool-title truncate">爆款主图复刻</div>
                   <div class="l2-tool-sub truncate">一键复刻热卖版式与光影</div>
                 </div>
-                <div class="l2-tool-thumb" data-asset-slot="tool-2"><img class="bound-asset" src="assets/previews/sample-2.jpg" alt="设计素材预览" /></div>
+                <div class="l2-tool-thumb" data-asset-slot="tool-2"><img class="bound-asset" src="assets/previews/sample-2.jpg" alt="设计素材预览"></div>
               </button>
 
               <button class="l2-tool-card" style="background:var(--tint-sky);" data-go-view="l1">
                 <div class="l2-tool-info">
-                  <div class="l2-tool-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg></div>
+                  <div class="l2-tool-icon"><svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="m5 8 6 6"></path><path d="m4 14 6-6 2-3"></path><path d="M2 5h12"></path><path d="m22 22-5-10-5 10"></path><path d="M14 18h6"></path></svg></div>
                   <div class="l2-tool-title truncate">图片翻译</div>
                   <div class="l2-tool-sub truncate">多国语言一键无痕替换</div>
                 </div>
-                <div class="l2-tool-thumb" data-asset-slot="tool-3"><img class="bound-asset" src="assets/previews/sample-3.jpg" alt="设计素材预览" /></div>
+                <div class="l2-tool-thumb" data-asset-slot="tool-3"><img class="bound-asset" src="assets/previews/sample-3.jpg" alt="设计素材预览"></div>
               </button>
 
               <button class="l2-tool-card" style="background:var(--tint-lavender);" data-go-view="l1">
                 <div class="l2-tool-info">
-                  <div class="l2-tool-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/></svg></div>
+                  <div class="l2-tool-icon"><svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"></path></svg></div>
                   <div class="l2-tool-title truncate">商品精修</div>
                   <div class="l2-tool-sub truncate">智能精修，高清画质输出</div>
                 </div>
-                <div class="l2-tool-thumb" data-asset-slot="tool-4"><img class="bound-asset" src="assets/previews/sample-1.jpg" alt="设计素材预览" /></div>
+                <div class="l2-tool-thumb" data-asset-slot="tool-4"><img class="bound-asset" src="assets/previews/sample-1.jpg" alt="设计素材预览"></div>
               </button>
 
               <button class="l2-tool-card" style="background:var(--tint-cream);" data-go-view="l1">
                 <div class="l2-tool-info">
-                  <div class="l2-tool-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 11h8M8 15h5"/></svg></div>
+                  <div class="l2-tool-icon"><svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><rect x="4" y="3" width="16" height="18" rx="2"></rect><path d="M8 7h8M8 11h8M8 15h5"></path></svg></div>
                   <div class="l2-tool-title truncate">商品详情页 / A+</div>
                   <div class="l2-tool-sub truncate">智能生成高转化结构详情</div>
                 </div>
-                <div class="l2-tool-thumb" data-asset-slot="tool-5"><img class="bound-asset" src="assets/previews/sample-2.jpg" alt="设计素材预览" /></div>
+                <div class="l2-tool-thumb" data-asset-slot="tool-5"><img class="bound-asset" src="assets/previews/sample-2.jpg" alt="设计素材预览"></div>
               </button>
 
               <button class="l2-tool-card" style="background:var(--tint-stone);" data-go-view="l1">
                 <div class="l2-tool-info">
-                  <div class="l2-tool-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/></svg></div>
+                  <div class="l2-tool-icon"><svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M3 7V5a2 2 0 0 1 2-2h2"></path><path d="M17 3h2a2 2 0 0 1 2 2v2"></path><path d="M21 17v2a2 2 0 0 1-2 2h-2"></path><path d="M7 21H5a2 2 0 0 1-2-2v-2"></path></svg></div>
                   <div class="l2-tool-title truncate">商品场景图</div>
                   <div class="l2-tool-sub truncate">精准识别产品，适配棚拍场景</div>
                 </div>
-                <div class="l2-tool-thumb" data-asset-slot="tool-6"><img class="bound-asset" src="assets/previews/sample-3.jpg" alt="设计素材预览" /></div>
+                <div class="l2-tool-thumb" data-asset-slot="tool-6"><img class="bound-asset" src="assets/previews/sample-3.jpg" alt="设计素材预览"></div>
               </button>
             </div>
           </div>
         </div>
       </div>
-    </section>
+    </div></section>
 
     <!-- ======================================================================
          VIEW 3: L3 资源库 (Resource Library)
          ====================================================================== -->
-    <section class="view-pane" id="pane-l3" role="tabpanel" aria-label="L3 资源库">
-<div class="l3-layout">
+    <section class="view-pane template-page" id="pane-l3" role="tabpanel" aria-label="L3 资源库">
+<header class="product-header island">
+    <div class="brand-group">
+      <div class="brand-badge" role="img" aria-label="设计母版基线 Logo"><span class="brand-monogram"></span></div>
+      <span class="brand-system-title" aria-label="设计母版基线"></span>
+    </div>
+
+    <div class="global-tools product-tools" id="l3Tools" aria-label="全局工具" data-product-field="globalTools">
+  <div class="popover-box" id="l3NoticeBox" data-product-field="globalNoticeBox"><button class="global-tool" id="l3NoticeBtn" aria-label="通知" aria-expanded="false" data-tip="通知" data-product-field="globalNoticeBtn"><svg aria-hidden="true" fill="none" focusable="false" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+<path d="M10.268 21a2 2 0 0 0 3.464 0"></path>
+<path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"></path>
+</svg><span class="notification-dot" id="l3UnreadDot" aria-label="有未读通知" data-product-field="globalUnreadDot"></span></button><div class="popover-panel global-popover" role="region" aria-label="通知列表"><div class="global-popover-head"><span>通知</span><button class="btn btn-ghost btn-sm" id="l3NoticeRead" data-product-field="globalNoticeRead">全部已读</button></div><div class="global-notice"><span class="dot"></span><span>设计母版已就绪</span></div><div class="global-notice"><span class="dot"></span><span>项目预览已就绪</span></div></div></div>
+  <button class="global-tool" id="l3SettingsBtn" aria-label="设置中心" data-tip="设置中心" data-product-field="globalSettingsBtn"><svg aria-hidden="true" fill="none" focusable="false" height="15" stroke="currentColor" stroke-linecap="round" stroke-width="1.75" viewbox="0 0 24 24" width="15"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg></button>
+  <div class="popover-box" id="l3UserBox" data-product-field="globalUserBox"><button class="global-tool global-avatar" id="l3UserBtn" aria-label="用户与登录" aria-expanded="false" data-tip="用户与登录" data-tip-edge="end" data-product-field="globalUserBtn"><span id="l3UserIcon" data-product-field="globalUserIcon"><svg aria-hidden="true" fill="none" focusable="false" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+<circle cx="12" cy="8" r="5"></circle>
+<path d="M20 21a8 8 0 0 0-16 0"></path>
+</svg></span><span id="l3AvatarInitial" hidden data-product-field="globalAvatarInitial"></span></button><div class="popover-panel global-popover global-user-menu"><div class="global-user-name" id="l3UserName" data-product-field="globalUserName">尚未登录</div><button class="popover-row" id="l3LoginStart" data-product-field="globalLoginStart">登录演示</button></div></div>
+</div>
+
+  </header>
+
+  <div class="template-content"><div class="l3-layout">
 <aside class="island l3-sidebar" id="l3SidebarCats">
 <button class="l3-cat-btn active" data-cat="全部">
 <svg fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-width="1.75" viewbox="0 0 24 24" width="16"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path></svg>
@@ -541,7 +584,7 @@ SOFTWARE.
 <div class="l3-toolbar-left">
 <div class="search-field">
 <svg fill="none" height="15" stroke="currentColor" stroke-linecap="round" stroke-width="1.75" viewbox="0 0 24 24" width="15"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg>
-<input class="input" id="l3SearchInput" placeholder="搜索资料名称" type="text"/>
+<input class="input" id="l3SearchInput" placeholder="搜索资料名称" type="text">
 </div>
 <div class="select-box" id="l3StatusSelect" style="width:128px;">
 <button class="select-btn" type="button">
@@ -588,17 +631,37 @@ SOFTWARE.
 <path d="m12 19-7-7 7-7"></path>
 <path d="M19 12H5"></path>
 </svg></button><nav aria-label="资源路径" class="detail-breadcrumb"><button data-detail-return="">全部资料</button><span>/</span><button data-detail-return="" id="l3DetailTypeCrumb">设计稿</button><span>/</span><strong id="l3DetailName"></strong></nav></header>
-<div class="detail-body scroll-y"><div class="detail-preview"><img alt="资源预览" id="l3DetailImage" src="assets/previews/sample-1.jpg"/></div><aside class="detail-properties"><div class="detail-field"><span>类型</span><span id="l3DetailType"></span></div><div class="detail-field"><span>状态</span><span id="l3DetailStatus"></span></div><div class="detail-field"><span>更新时间</span><span class="num-tabular" id="l3DetailDate"></span></div><button class="btn btn-primary" id="l3DetailOpenCanvas">在画布中打开</button><button class="btn btn-secondary" id="l3DetailOpenInspector">在三栏中打开</button></aside></div>
+<div class="detail-body scroll-y"><div class="detail-preview"><img alt="资源预览" id="l3DetailImage" src="assets/previews/sample-1.jpg"></div><aside class="detail-properties"><div class="detail-field"><span>类型</span><span id="l3DetailType"></span></div><div class="detail-field"><span>状态</span><span id="l3DetailStatus"></span></div><div class="detail-field"><span>更新时间</span><span class="num-tabular" id="l3DetailDate"></span></div><button class="btn btn-primary" id="l3DetailOpenCanvas">在画布中打开</button><button class="btn btn-secondary" id="l3DetailOpenInspector">在三栏中打开</button></aside></div>
 </section>
 </div>
 </div>
-</section>
+</div></section>
 
     <!-- ======================================================================
          VIEW 4: L4 三栏工作台 (3-Column Inspector Studio)
          ====================================================================== -->
-    <section class="view-pane" id="pane-l4" role="tabpanel" aria-label="L4 三栏工作台">
-<div class="l4-layout">
+    <section class="view-pane template-page" id="pane-l4" role="tabpanel" aria-label="L4 三栏工作台">
+<header class="product-header island">
+    <div class="brand-group">
+      <div class="brand-badge" role="img" aria-label="设计母版基线 Logo"><span class="brand-monogram"></span></div>
+      <span class="brand-system-title" aria-label="设计母版基线"></span>
+    </div>
+
+    <div class="global-tools product-tools" id="l4Tools" aria-label="全局工具" data-product-field="globalTools">
+  <div class="popover-box" id="l4NoticeBox" data-product-field="globalNoticeBox"><button class="global-tool" id="l4NoticeBtn" aria-label="通知" aria-expanded="false" data-tip="通知" data-product-field="globalNoticeBtn"><svg aria-hidden="true" fill="none" focusable="false" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+<path d="M10.268 21a2 2 0 0 0 3.464 0"></path>
+<path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"></path>
+</svg><span class="notification-dot" id="l4UnreadDot" aria-label="有未读通知" data-product-field="globalUnreadDot"></span></button><div class="popover-panel global-popover" role="region" aria-label="通知列表"><div class="global-popover-head"><span>通知</span><button class="btn btn-ghost btn-sm" id="l4NoticeRead" data-product-field="globalNoticeRead">全部已读</button></div><div class="global-notice"><span class="dot"></span><span>设计母版已就绪</span></div><div class="global-notice"><span class="dot"></span><span>项目预览已就绪</span></div></div></div>
+  <button class="global-tool" id="l4SettingsBtn" aria-label="设置中心" data-tip="设置中心" data-product-field="globalSettingsBtn"><svg aria-hidden="true" fill="none" focusable="false" height="15" stroke="currentColor" stroke-linecap="round" stroke-width="1.75" viewbox="0 0 24 24" width="15"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg></button>
+  <div class="popover-box" id="l4UserBox" data-product-field="globalUserBox"><button class="global-tool global-avatar" id="l4UserBtn" aria-label="用户与登录" aria-expanded="false" data-tip="用户与登录" data-tip-edge="end" data-product-field="globalUserBtn"><span id="l4UserIcon" data-product-field="globalUserIcon"><svg aria-hidden="true" fill="none" focusable="false" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+<circle cx="12" cy="8" r="5"></circle>
+<path d="M20 21a8 8 0 0 0-16 0"></path>
+</svg></span><span id="l4AvatarInitial" hidden data-product-field="globalAvatarInitial"></span></button><div class="popover-panel global-popover global-user-menu"><div class="global-user-name" id="l4UserName" data-product-field="globalUserName">尚未登录</div><button class="popover-row" id="l4LoginStart" data-product-field="globalLoginStart">登录演示</button></div></div>
+</div>
+
+  </header>
+
+  <div class="template-content"><div class="l4-layout">
 <!-- Left 210px Clean Collapsible Directory Tree -->
 <aside class="island l4-tree-pane" id="l4TreePane">
 <div class="pane-header">
@@ -682,7 +745,7 @@ SOFTWARE.
 <div id="l4CardHeading" style="font-size:var(--font-size-16); font-weight:var(--font-weight-bold); line-height:1.3;">春季女装主图套图</div>
 <div id="l4CardNote" style="font-size:var(--font-size-12); color:var(--text-secondary);">棚拍自然光影 · 统一留白比例</div>
 </div>
-<div class="artboard-preview-block" data-asset-slot="l4-live-slot"><img alt="设计素材预览" class="bound-asset" src="assets/previews/sample-1.jpg"/></div>
+<div class="artboard-preview-block" data-asset-slot="l4-live-slot"><img alt="设计素材预览" class="bound-asset" src="assets/previews/sample-1.jpg"></div>
 <div class="artboard-card-foot">
 <span class="num-tabular" id="l4CardSizeLabel" style="font-size:var(--font-size-12); color:var(--text-secondary);">380 × 280 px</span>
 <span class="num-tabular" id="l4CardRadiusLabel" style="font-size:var(--font-size-12); color:var(--text-tertiary);">R 16px</span>
@@ -706,7 +769,7 @@ SOFTWARE.
 <h3 class="field-label" id="inspFontLabel">字体</h3>
 <div class="select-box" id="inspFontFamilySelect" style="width:100%"><button aria-haspopup="listbox" class="select-btn" type="button"><span class="select-val">默认无衬线</span><svg class="chevron-icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24"><path d="m6 9 6 6 6-6"></path></svg></button><div class="select-dropdown"><button class="select-opt selected" data-val="默认无衬线"><span>默认无衬线</span></button><button class="select-opt" data-val="思源黑体"><span>思源黑体</span></button><button class="select-opt" data-val="Inter"><span>Inter</span></button></div></div>
 <div class="typography-row">
-<label class="field"><span class="field-label">字号</span><div class="font-size-control"><input aria-label="标题字号" class="input num-tabular" id="inspFontSizeInput" max="48" min="10" step="1" type="number" value="16"/><span class="font-size-unit">px</span></div></label>
+<label class="field"><span class="field-label">字号</span><div class="font-size-control"><input aria-label="标题字号" class="input num-tabular" id="inspFontSizeInput" max="48" min="10" step="1" type="number" value="16"><span class="font-size-unit">px</span></div></label>
 <div class="field"><span class="field-label">字重</span><div class="select-box" id="inspFontWeightSelect" style="width:100%"><button aria-haspopup="listbox" class="select-btn" type="button"><span class="select-val">加粗</span><svg class="chevron-icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24"><path d="m6 9 6 6 6-6"></path></svg></button><div class="select-dropdown"><button class="select-opt" data-val="常规"><span>常规</span></button><button class="select-opt" data-val="中等"><span>中等</span></button><button class="select-opt selected" data-val="加粗"><span>加粗</span></button></div></div></div>
 </div>
 </section>
@@ -721,12 +784,12 @@ SOFTWARE.
 <circle cx="17.5" cy="10.5" fill="currentColor" r=".5"></circle>
 <circle cx="6.5" cy="12.5" fill="currentColor" r=".5"></circle>
 <circle cx="8.5" cy="7.5" fill="currentColor" r=".5"></circle>
-</svg><input aria-label="自定义文字颜色" id="inspCustomColor" type="color" value="#111827"/></label></div>
+</svg><input aria-label="自定义文字颜色" id="inspCustomColor" type="color" value="#111827"></label></div>
 </section>
 <div class="field">
 <label class="field-label" for="inspNameInput">名称</label>
 <input class="input" id="inspNameInput" style="height:34px;" type="text" value="春季女装主图套图">
-</input></div>
+</div>
 <div class="field">
 <label class="field-label">分类</label>
 <div class="select-box" id="inspCatSelect" style="width:100%; height:34px;">
@@ -764,7 +827,7 @@ SOFTWARE.
 <div class="field">
 <label class="field-label" for="inspNoteInput">摘要备注</label>
 <input class="input" id="inspNoteInput" style="height:34px;" type="text" value="棚拍自然光影 · 统一留白比例">
-</input></div>
+</div>
 </div>
 <!-- TAB 2: 布局 -->
 <div class="insp-panel" id="insp-layout">
@@ -781,11 +844,11 @@ SOFTWARE.
 <div class="num-grid-2">
 <div class="num-input-wrap">
 <span>W</span>
-<input id="inspWidthInput" max="560" min="260" type="number" value="380"/>
+<input id="inspWidthInput" max="560" min="260" type="number" value="380">
 </div>
 <div class="num-input-wrap">
 <span>H</span>
-<input id="inspHeightInput" max="440" min="200" type="number" value="280"/>
+<input id="inspHeightInput" max="440" min="200" type="number" value="280">
 </div>
 </div>
 </div>
@@ -794,14 +857,14 @@ SOFTWARE.
 <span>内边距 Padding</span>
 <span class="num-tabular" id="inspPadVal">24px</span>
 </div>
-<input class="slider" id="inspPadSlider" max="48" min="12" type="range" value="24"/>
+<input class="slider" id="inspPadSlider" max="48" min="12" type="range" value="24">
 </div>
 <div class="field">
 <div class="field-label">
 <span>内部间距 Gap</span>
 <span class="num-tabular" id="inspGapVal">16px</span>
 </div>
-<input class="slider" id="inspGapSlider" max="32" min="8" type="range" value="16"/>
+<input class="slider" id="inspGapSlider" max="32" min="8" type="range" value="16">
 </div>
 <div class="field">
 <label class="field-label">溢出处理</label>
@@ -833,14 +896,14 @@ SOFTWARE.
 <span>圆角 Radius</span>
 <span class="num-tabular" id="inspRadiusVal">16px</span>
 </div>
-<input class="slider" id="inspRadiusSlider" max="32" min="0" type="range" value="16"/>
+<input class="slider" id="inspRadiusSlider" max="32" min="0" type="range" value="16">
 </div>
 <div class="field">
 <div class="field-label">
 <span>不透明度 Opacity</span>
 <span class="num-tabular" id="inspOpacityVal">100%</span>
 </div>
-<input class="slider" id="inspOpacitySlider" max="100" min="30" type="range" value="100"/>
+<input class="slider" id="inspOpacitySlider" max="100" min="30" type="range" value="100">
 </div>
 <div class="field">
 <label class="field-label">阴影层级</label>
@@ -861,12 +924,57 @@ SOFTWARE.
 </div>
 </aside>
 </div>
-</section>
+</div></section>
 
-    <!-- ======================================================================
+    <section id="pane-l5" role="tabpanel" class="view-pane template-page" aria-label="L5 设置中心"><header class="product-header island">
+    <div class="brand-group">
+      <div class="brand-badge" role="img" aria-label="设计母版基线 Logo"><span class="brand-monogram"></span></div>
+      <span class="brand-system-title" aria-label="设计母版基线"></span>
+    </div>
+
+    <div class="global-tools product-tools" id="l5Tools" aria-label="全局工具" data-product-field="globalTools">
+  <div class="popover-box" id="l5NoticeBox" data-product-field="globalNoticeBox"><button class="global-tool" id="l5NoticeBtn" aria-label="通知" aria-expanded="false" data-tip="通知" data-product-field="globalNoticeBtn"><svg aria-hidden="true" fill="none" focusable="false" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+<path d="M10.268 21a2 2 0 0 0 3.464 0"></path>
+<path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"></path>
+</svg><span class="notification-dot" id="l5UnreadDot" aria-label="有未读通知" data-product-field="globalUnreadDot"></span></button><div class="popover-panel global-popover" role="region" aria-label="通知列表"><div class="global-popover-head"><span>通知</span><button class="btn btn-ghost btn-sm" id="l5NoticeRead" data-product-field="globalNoticeRead">全部已读</button></div><div class="global-notice"><span class="dot"></span><span>设计母版已就绪</span></div><div class="global-notice"><span class="dot"></span><span>项目预览已就绪</span></div></div></div>
+  <button class="global-tool" id="l5SettingsBtn" aria-label="设置中心" data-tip="设置中心" data-product-field="globalSettingsBtn"><svg aria-hidden="true" fill="none" focusable="false" height="15" stroke="currentColor" stroke-linecap="round" stroke-width="1.75" viewbox="0 0 24 24" width="15"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg></button>
+  <div class="popover-box" id="l5UserBox" data-product-field="globalUserBox"><button class="global-tool global-avatar" id="l5UserBtn" aria-label="用户与登录" aria-expanded="false" data-tip="用户与登录" data-tip-edge="end" data-product-field="globalUserBtn"><span id="l5UserIcon" data-product-field="globalUserIcon"><svg aria-hidden="true" fill="none" focusable="false" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+<circle cx="12" cy="8" r="5"></circle>
+<path d="M20 21a8 8 0 0 0-16 0"></path>
+</svg></span><span id="l5AvatarInitial" hidden data-product-field="globalAvatarInitial"></span></button><div class="popover-panel global-popover global-user-menu"><div class="global-user-name" id="l5UserName" data-product-field="globalUserName">尚未登录</div><button class="popover-row" id="l5LoginStart" data-product-field="globalLoginStart">登录演示</button></div></div>
+</div>
+
+  </header>
+
+  <div class="template-content settings-page"><div id="extSettingsHost">
+<div class="settings-modal-frame" id="extSettingsFrame">
+<div class="settings-head"><span>工作台设置</span></div>
+<div class="settings-body">
+<nav aria-label="设置分类" class="settings-nav">
+<button aria-pressed="true" class="settings-nav-btn active" data-ext-setting="model"><svg aria-hidden="true" fill="none" focusable="false" height="15" stroke="currentColor" stroke-linecap="round" stroke-width="1.75" viewbox="0 0 24 24" width="15"><path d="m21 2-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0 3 3L22 7l-3-3m-3.5 3.5L19 4"></path></svg>模型与接口</button>
+<button aria-pressed="false" class="settings-nav-btn" data-ext-setting="storage"><svg aria-hidden="true" fill="none" focusable="false" height="15" stroke="currentColor" stroke-linecap="round" stroke-width="1.75" viewbox="0 0 24 24" width="15"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path></svg>本地存储</button>
+<button aria-pressed="false" class="settings-nav-btn" data-ext-setting="appearance"><svg aria-hidden="true" fill="none" focusable="false" height="15" stroke="currentColor" stroke-linecap="round" stroke-width="1.75" viewbox="0 0 24 24" width="15"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>外观与快捷键</button>
+</nav>
+<div class="settings-content">
+<div class="settings-pane active" data-ext-pane="model">
+<div class="form-group"><label class="form-label-row" for="extKeyInput"><span>API 密钥</span><span class="status-pill" id="extConnectionState"><span class="dot dot-neutral"></span>未检测</span></label><div class="composite-row"><div class="input-affix-wrap"><input autocomplete="off" class="input" id="extKeyInput" spellcheck="false" type="password" value="demo-local-preview-key"><button aria-label="显示密钥" aria-pressed="false" class="input-affix-btn" id="extKeyToggle"><svg aria-hidden="true" fill="none" focusable="false" height="15" stroke="currentColor" stroke-linecap="round" stroke-width="1.75" viewbox="0 0 24 24" width="15"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"></path><circle cx="12" cy="12" r="3"></circle></svg></button></div><button class="btn btn-secondary" id="extConnectionTest">测试连接</button></div></div>
+<div class="form-group"><label class="form-label-row" for="extModelTrigger">默认对话模型</label><div class="select-box ext-model-select" id="extModelSelect"><button aria-expanded="false" aria-haspopup="listbox" class="select-trigger" id="extModelTrigger"><span class="ext-select-value">DeepSeek-V3</span><svg aria-hidden="true" class="select-chevron chevron-icon" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24"><path d="m6 9 6 6 6-6"></path></svg></button><div aria-label="默认对话模型" class="select-menu" inert="" role="listbox"><button aria-selected="true" class="select-item selected" data-ext-model="DeepSeek-V3" role="option">DeepSeek-V3</button><button aria-selected="false" class="select-item" data-ext-model="GPT-4.1" role="option">GPT-4.1</button><button aria-selected="false" class="select-item" data-ext-model="Claude Sonnet" role="option">Claude Sonnet</button></div></div></div>
+<div class="form-group"><label class="form-label-row" for="extRequestTimeout">请求超时</label><div class="input-affix-wrap settings-number-control"><input class="input" id="extRequestTimeout" type="number" inputmode="numeric" min="1" max="300" step="1" value="60"><span class="settings-number-unit" aria-hidden="true">秒</span></div></div><div class="form-group"><label class="form-label-row" for="extConcurrency">最大并发</label><div class="input-affix-wrap settings-number-control"><input class="input" id="extConcurrency" type="number" inputmode="numeric" min="1" max="16" step="1" value="3"><span class="settings-number-unit" aria-hidden="true">个</span></div></div><div class="form-row-between"><label for="extAutoSave">自动保存草稿</label><button aria-checked="true" aria-label="自动保存草稿" class="switch on" id="extAutoSave" role="switch"></button></div>
+</div>
+<div class="settings-pane" data-ext-pane="storage">
+<div class="form-group"><label class="form-label-row" for="extDirectory">保存目录</label><div class="composite-row"><div class="input-affix-wrap"><input class="input" id="extDirectory" readonly value="E:\设计资料"></div><button class="btn btn-secondary" id="extDirectorySwitch">切换示例</button></div></div>
+<div class="form-row-between"><label for="extKeepHistory">保留历史版本</label><button aria-checked="true" aria-label="保留历史版本" class="switch on" id="extKeepHistory" role="switch"></button></div>
+</div>
+<div class="settings-pane" data-ext-pane="appearance"><div class="form-group"><span class="form-label-row">快捷键</span><div class="form-row-between"><span>打开搜索</span><kbd class="shortcut-key">Ctrl K</kbd></div><div class="form-row-between"><span>关闭浮层</span><kbd class="shortcut-key">Esc</kbd></div></div><button class="btn btn-secondary ext-fit" id="extThemeToggle">切换主题（立即生效）</button></div>
+</div>
+</div>
+<div class="settings-foot"><button class="btn btn-ghost" id="extSettingsReset">恢复默认</button><div class="comp-row"><button class="btn btn-secondary" id="extSettingsCancel">取消</button><button class="btn btn-primary" id="extSettingsSave">保存设置</button></div></div>
+</div>
+</div>
+</div></section><!-- ======================================================================
          VIEW 5: 组件与动效 (11 Core Components & 6 Loaders)
          ====================================================================== -->
-    <section class="view-pane" id="pane-l5" role="tabpanel" aria-label="基础组件"><div class="l5-scroll scroll-y" id="l5Scroll"><section class="showcase-section" id="showcase-core"><div class="l5-grid">
+    <section class="view-pane" id="pane-core" role="tabpanel" aria-label="基础组件"><div class="l5-scroll scroll-y" id="l5Scroll"><section class="showcase-section" id="showcase-core"><div class="l5-grid">
 <div class="island comp-card">
 <div class="comp-card-title">01 按钮层级 (36px 等高)</div>
 <div class="comp-row">
@@ -874,13 +982,13 @@ SOFTWARE.
 <button class="btn btn-secondary" data-toast="触发次要操作">次要操作</button>
 <button class="btn btn-ghost">幽灵按钮</button>
 <button class="btn btn-danger">危险操作</button>
-<button class="btn btn-secondary" disabled="">禁用态</button>
+<button class="btn btn-secondary" disabled>禁用态</button>
 </div>
 </div>
 <div class="island comp-card">
 <div class="comp-card-title">02 输入框 &amp; 03 等宽下拉选择器</div>
 <div class="comp-row">
-<input class="input" placeholder="聚焦查看无黑框柔和光环" style="flex:1; min-width:150px;" type="text"/>
+<input class="input" placeholder="聚焦查看无黑框柔和光环" style="flex:1; min-width:150px;" type="text">
 <div class="select-box" id="l5SelectDemo" style="width:128px;">
 <button class="select-btn" type="button">
 <span class="select-val">设计稿</span>
@@ -908,46 +1016,7 @@ SOFTWARE.
 <button class="popover-row" data-toast="已导出源文件"><span>导出源文件</span></button>
 </div>
 </div>
-<button class="btn btn-secondary" data-toast="已保存当前工作区状态">触发 Toast</button>
-</div>
-</div>
-<div class="island comp-card">
-<div class="comp-card-title">07 分段切换器 &amp; 09 Tooltip 悬浮提示</div>
-<div class="comp-row">
-<div class="segmented" id="l5SegDemo">
-<button class="seg-tab active">全部</button>
-<button class="seg-tab">待审阅</button>
-<button class="seg-tab">已完成</button>
-</div>
-<button class="btn btn-secondary" data-tip="克制暗色悬浮提示">悬停看 Tooltip</button>
-</div>
-</div>
-<div class="island comp-card">
-<div class="comp-card-title">10 开关 Switch &amp; 滑块 Slider</div>
-<div class="comp-row" style="justify-content:space-between;">
-<div style="display:flex; align-items:center; gap:calc(var(--gap-inline) * 1.25);">
-<button class="switch on" data-switch="" type="button"></button>
-<span style="font-size:var(--font-size-13);">启用网格吸附</span>
-</div>
-<input class="slider" max="100" min="0" style="width:150px;" type="range" value="68"/>
-</div>
-</div>
-<div class="island comp-card">
-<div class="comp-card-title">11 胶囊状态标签 &amp; 悬停预览卡</div>
-<div class="comp-row">
-<span class="status-pill review"><span class="dot"></span>待审阅</span>
-<span class="status-pill done"><span class="dot"></span>已完成</span>
-<span class="status-pill draft"><span class="dot"></span>草稿</span>
-<button class="quick-pill">
-<span>悬停预览胶囊</span>
-<div class="hover-preview">
-<div class="hover-preview-art" data-asset-slot="cap-1" style="background:var(--tint-sage);"><img alt="设计素材预览" class="bound-asset" src="assets/previews/sample-1.jpg"/>
-</div>
-<div class="hover-preview-title">悬停大图预览卡片</div>
-<div class="hover-preview-desc">平滑缩放与弥散投影过渡</div>
-</div>
-</button>
-</div>
+<button class="btn btn-danger-soft ext-fit" id="extDangerLaunch">删除确认</button><button class="btn btn-secondary" data-ext-toast="success">成功提示</button><button class="btn btn-secondary" data-ext-toast="warn">警告提示</button><button class="btn btn-secondary" data-ext-toast="danger">错误提示</button></div>
 </div>
 <div class="island comp-card">
 <div class="comp-card-title">06 列表行操作（常显柔灰，悬停强调）</div>
@@ -967,58 +1036,60 @@ SOFTWARE.
 </div>
 </div>
 
-</div></section></div></section>
-<section class="view-pane" id="pane-desktop" role="tabpanel" aria-label="桌面扩展"><div class="l5-scroll scroll-y" id="desktopScroll"><section class="showcase-section" id="showcase-desktop">
-<div class="desktop-demo-grid">
-<article class="demo-module demo-wide" data-extension-demo="E01">
-<header class="demo-module-head"><h2>设置中心 · 复合输入框</h2><button class="btn btn-secondary btn-sm" id="extSettingsLaunch">弹窗预览</button></header>
-<div id="extSettingsHost">
-<div class="settings-modal-frame" id="extSettingsFrame">
-<div class="settings-head"><span>工作台设置</span><button aria-label="关闭设置" class="btn-icon" data-ext-close="settings" hidden="" id="extSettingsClose"><svg aria-hidden="true" fill="none" focusable="false" height="16" stroke="currentColor" stroke-linecap="round" stroke-width="1.75" viewbox="0 0 24 24" width="16"><path d="M18 6 6 18M6 6l12 12"></path></svg></button></div>
-<div class="settings-body">
-<nav aria-label="设置分类" class="settings-nav">
-<button aria-pressed="true" class="settings-nav-btn active" data-ext-setting="model"><svg aria-hidden="true" fill="none" focusable="false" height="15" stroke="currentColor" stroke-linecap="round" stroke-width="1.75" viewbox="0 0 24 24" width="15"><path d="m21 2-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0 3 3L22 7l-3-3m-3.5 3.5L19 4"></path></svg>模型与接口</button>
-<button aria-pressed="false" class="settings-nav-btn" data-ext-setting="storage"><svg aria-hidden="true" fill="none" focusable="false" height="15" stroke="currentColor" stroke-linecap="round" stroke-width="1.75" viewbox="0 0 24 24" width="15"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path></svg>本地存储</button>
-<button aria-pressed="false" class="settings-nav-btn" data-ext-setting="appearance"><svg aria-hidden="true" fill="none" focusable="false" height="15" stroke="currentColor" stroke-linecap="round" stroke-width="1.75" viewbox="0 0 24 24" width="15"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>外观与快捷键</button>
-</nav>
-<div class="settings-content">
-<div class="settings-pane active" data-ext-pane="model" data-extension-demo="E02">
-<div class="form-group"><label class="form-label-row" for="extKeyInput"><span>API 密钥</span><span class="status-pill" id="extConnectionState"><span class="dot dot-neutral"></span>未检测</span></label><div class="composite-row"><div class="input-affix-wrap"><input autocomplete="off" class="input" id="extKeyInput" spellcheck="false" type="password" value="demo-local-preview-key"/><button aria-label="显示密钥" aria-pressed="false" class="input-affix-btn" id="extKeyToggle"><svg aria-hidden="true" fill="none" focusable="false" height="15" stroke="currentColor" stroke-linecap="round" stroke-width="1.75" viewbox="0 0 24 24" width="15"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"></path><circle cx="12" cy="12" r="3"></circle></svg></button></div><button class="btn btn-secondary" id="extConnectionTest">测试连接</button></div></div>
-<div class="form-group"><label class="form-label-row" for="extModelTrigger">默认对话模型</label><div class="select-box ext-model-select" id="extModelSelect"><button aria-expanded="false" aria-haspopup="listbox" class="select-trigger" id="extModelTrigger"><span class="ext-select-value">DeepSeek-V3</span><svg aria-hidden="true" class="select-chevron chevron-icon" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24"><path d="m6 9 6 6 6-6"></path></svg></button><div aria-label="默认对话模型" class="select-menu" inert="" role="listbox"><button aria-selected="true" class="select-item selected" data-ext-model="DeepSeek-V3" role="option">DeepSeek-V3</button><button aria-selected="false" class="select-item" data-ext-model="GPT-4.1" role="option">GPT-4.1</button><button aria-selected="false" class="select-item" data-ext-model="Claude Sonnet" role="option">Claude Sonnet</button></div></div></div>
-<div class="form-row-between"><label for="extAutoSave">自动保存草稿</label><button aria-checked="true" aria-label="自动保存草稿" class="switch on" id="extAutoSave" role="switch"></button></div>
+<div class="island comp-card">
+<div class="comp-card-title">07 分段切换器 &amp; 09 Tooltip 悬浮提示</div>
+<div class="comp-row">
+<div class="segmented" id="l5SegDemo">
+<button class="seg-tab active">全部</button>
+<button class="seg-tab">待审阅</button>
+<button class="seg-tab">已完成</button>
 </div>
-<div class="settings-pane" data-ext-pane="storage">
-<div class="form-group"><label class="form-label-row" for="extDirectory">保存目录</label><div class="composite-row"><div class="input-affix-wrap"><input class="input" id="extDirectory" readonly="" value="E:\设计资料"/></div><button class="btn btn-secondary" id="extDirectorySwitch">切换示例</button></div></div>
-<div class="form-row-between"><label for="extKeepHistory">保留历史版本</label><button aria-checked="true" aria-label="保留历史版本" class="switch on" id="extKeepHistory" role="switch"></button></div>
-</div>
-<div class="settings-pane" data-ext-pane="appearance"><div class="form-group"><span class="form-label-row">快捷键</span><div class="form-row-between"><span>打开搜索</span><kbd class="shortcut-key">Ctrl K</kbd></div><div class="form-row-between"><span>关闭浮层</span><kbd class="shortcut-key">Esc</kbd></div></div><button class="btn btn-secondary ext-fit" id="extThemeToggle">切换主题（立即生效）</button></div>
+<button class="btn btn-secondary" data-tip="克制暗色悬浮提示">悬停看 Tooltip</button>
 </div>
 </div>
-<div class="settings-foot"><button class="btn btn-ghost" id="extSettingsReset">恢复默认</button><div class="comp-row"><button class="btn btn-secondary" id="extSettingsCancel">取消</button><button class="btn btn-primary" id="extSettingsSave">保存设置</button></div></div>
+<div class="island comp-card">
+<div class="comp-card-title">10 开关 Switch &amp; 滑块 Slider</div>
+<div class="comp-row" style="justify-content:space-between;">
+<div style="display:flex; align-items:center; gap:calc(var(--gap-inline) * 1.25);">
+<button class="switch on" data-switch="" type="button"></button>
+<span style="font-size:var(--font-size-13);">启用网格吸附</span>
+</div>
+<input class="slider" max="100" min="0" style="width:150px;" type="range" value="68">
 </div>
 </div>
-</article>
-<article class="demo-module" data-extension-demo="E03"><header class="demo-module-head"><h2>拖拽上传</h2><span class="demo-note">PNG / SVG / PDF · 50 MB</span></header><div class="island panel-body">
-<input accept=".png,.svg,.pdf" hidden="" id="extFileInput" multiple="" type="file"/>
+<div class="island comp-card">
+<div class="comp-card-title">11 胶囊状态标签 &amp; 悬停预览卡</div>
+<div class="comp-row">
+<span class="status-pill review"><span class="dot"></span>待审阅</span>
+<span class="status-pill done"><span class="dot"></span>已完成</span>
+<span class="status-pill draft"><span class="dot"></span>草稿</span>
+<button class="quick-pill">
+<span>悬停预览胶囊</span>
+<div class="hover-preview">
+<div class="hover-preview-art" data-asset-slot="cap-1" style="background:var(--tint-sage);"><img alt="设计素材预览" class="bound-asset" src="assets/previews/sample-1.jpg">
+</div>
+<div class="hover-preview-title">悬停大图预览卡片</div>
+<div class="hover-preview-desc">平滑缩放与弥散投影过渡</div>
+</div>
+</button>
+</div>
+</div>
+</div><div class="component-extension-grid"><article class="demo-module" data-component-id="C12"><header class="demo-module-head"><h2>12 拖拽上传</h2><span class="demo-note">PNG / SVG / PDF · 50 MB</span></header><div class="island panel-body">
+<input accept=".png,.svg,.pdf" hidden="" id="extFileInput" multiple type="file">
 <div aria-label="拖拽或选择文件上传" class="dropzone" id="extDropzone" role="button" tabindex="0"><svg aria-hidden="true" fill="none" focusable="false" height="26" stroke="currentColor" stroke-linecap="round" stroke-width="1.75" viewbox="0 0 24 24" width="26"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" x2="12" y1="3" y2="15"></line></svg><span>拖拽文件至此，或点击选择</span></div>
 <div class="file-list" id="extFileList"></div>
 </div></article>
-<article class="demo-module" data-extension-demo="E04"><header class="demo-module-head"><h2>右键菜单</h2><button class="btn btn-secondary btn-sm" id="extContextTrigger">展开菜单</button></header><div class="island panel-body" id="extContextCards">
+<article class="demo-module" data-component-id="C13"><header class="demo-module-head"><h2>13 右键菜单</h2><button class="btn btn-secondary btn-sm" id="extContextTrigger">展开菜单</button></header><div class="island panel-body" id="extContextCards">
 <div class="ctx-card" data-ext-context="春季主视觉.fig" tabindex="0"><span class="ext-file-title"><svg aria-hidden="true" fill="none" focusable="false" height="15" stroke="currentColor" stroke-linecap="round" stroke-width="1.75" viewbox="0 0 24 24" width="15"><rect height="18" rx="2" width="18" x="3" y="3"></rect><path d="M3 9h18"></path></svg><span class="truncate">春季主视觉.fig</span></span><span class="status-pill"><span class="dot dot-warn"></span>待审阅</span></div>
 <div class="ctx-card" data-ext-context="浅色浮岛规范.pdf" tabindex="0"><span class="ext-file-title"><svg aria-hidden="true" fill="none" focusable="false" height="15" stroke="currentColor" stroke-linecap="round" stroke-width="1.75" viewbox="0 0 24 24" width="15"><rect height="18" rx="2" width="18" x="3" y="3"></rect><path d="M3 9h18"></path></svg><span class="truncate">浅色浮岛规范.pdf</span></span><span class="status-pill"><span class="dot dot-success"></span>已完成</span></div>
 <p class="demo-note">右键、菜单键或 Shift F10 均可展开。</p>
 </div></article>
-<article class="demo-module"><header class="demo-module-head"><h2>危险确认 · 全局轻提示</h2></header><div class="island panel-body ext-feedback-demo">
-<div class="form-group" data-extension-demo="E05"><span class="form-label-row">危险操作</span><button class="btn btn-danger-soft ext-fit" id="extDangerLaunch">删除示例项目</button></div>
-<div class="form-group" data-extension-demo="E06"><span class="form-label-row">操作反馈</span><div class="comp-row"><button class="btn btn-secondary" data-ext-toast="success">成功提示</button><button class="btn btn-secondary" data-ext-toast="warn">警告提示</button><button class="btn btn-secondary" data-ext-toast="danger">错误提示</button></div></div>
-</div></article>
-<article class="demo-module" data-extension-demo="E07"><header class="demo-module-head"><h2>空状态 · 出错状态</h2><div class="segmented sm" id="extFallbackTabs"><button aria-pressed="true" class="seg-tab active" data-ext-fallback="empty">空状态</button><button aria-pressed="false" class="seg-tab" data-ext-fallback="error">出错</button></div></header><div class="island fallback-box ext-fallback" id="extFallback"><img alt="暂无内容" id="extFallbackImage" src="assets/states/empty-canvas.png"/><div class="fallback-title" id="extFallbackTitle">暂无项目资料</div><button class="btn btn-secondary" id="extFallbackAction">创建示例</button></div></article>
-<article class="demo-module demo-wide" data-extension-demo="E08"><header class="demo-module-head"><h2>多选悬浮条 · 异步任务队列</h2><div class="comp-row"><button class="btn btn-secondary btn-sm" id="extTaskLaunch">展开任务队列</button><button class="btn btn-secondary btn-sm" id="extTaskStart">开始模拟任务</button></div></header><div class="island ext-batch-panel">
+<article class="demo-module" data-component-id="C14"><header class="demo-module-head"><h2>14 空状态与出错状态</h2><div class="segmented sm" id="extFallbackTabs"><button aria-pressed="true" class="seg-tab active" data-ext-fallback="empty">空状态</button><button aria-pressed="false" class="seg-tab" data-ext-fallback="error">出错</button></div></header><div class="island fallback-box ext-fallback" id="extFallback"><img alt="暂无内容" id="extFallbackImage" src="assets/states/empty-canvas.png"><div class="fallback-title" id="extFallbackTitle">暂无项目资料</div><button class="btn btn-secondary" id="extFallbackAction">创建示例</button></div></article>
+<article class="demo-module demo-wide" data-component-id="C15 C16"><header class="demo-module-head"><h2>15 多选悬浮条 · 16 异步任务队列</h2><div class="comp-row"><button class="btn btn-secondary btn-sm" id="extTaskLaunch">展开任务队列</button><button class="btn btn-secondary btn-sm" id="extTaskStart">开始模拟任务</button></div></header><div class="island ext-batch-panel">
 <div class="batch-grid batch-thead"><div><button aria-checked="false" aria-label="全选示例资料" class="checkbox" id="extSelectAll" role="checkbox"></button></div><div>名称</div><div>类型</div><div>状态</div><div>更新时间</div></div>
 <div class="batch-tbody" id="extBatchBody"></div>
 </div></article>
-</div>
-</section></div></section>
+</div></section></div></section>
 <section class="view-pane" id="pane-rules" role="tabpanel" aria-label="文字与秩序"><div class="l5-scroll scroll-y" id="rulesScroll"><section class="showcase-section" id="showcase-rules">
 <div class="rules-demo-grid">
 <article aria-label="字体与文字层级" class="island comp-card demo-wide"><header class="demo-module-head"><h2>文字层级</h2><span class="demo-note">Inter · 苹方 · 微软雅黑 UI</span></header><div class="type-scale">
@@ -1028,11 +1099,11 @@ SOFTWARE.
 <div class="type-scale-row"><span class="demo-note num-tabular">13px / 500</span><span class="type-13">紧凑工具、字段标签与菜单项</span></div>
 <div class="type-scale-row"><span class="demo-note num-tabular">12px / 400</span><span class="type-12">辅助信息使用柔和灰，减少视觉争抢。</span></div>
 </div><div class="number-specimen"><span class="demo-note">等宽数字与日期</span><span class="num-tabular">0123456789 · 2026-12-09 · 16:08:24</span></div></article>
-<article aria-label="对齐与截断实测" class="island comp-card demo-wide"><header class="demo-module-head"><h2>同行等高 · 表头对齐 · 单行截断</h2><button class="btn btn-ghost btn-sm" data-go-view="l3">到列表页实测</button></header><div class="rules-toolbar"><div class="search-field"><svg aria-hidden="true" fill="none" focusable="false" height="15" stroke="currentColor" stroke-linecap="round" stroke-width="1.75" viewbox="0 0 24 24" width="15"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg><input aria-label="搜索规范示例" class="input" id="normSearch" placeholder="搜索示例名称"/></div><div class="select-box" id="normStatusSelect"><button class="select-btn"><span class="select-val">全部状态</span><svg aria-hidden="true" class="select-chevron chevron-icon" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24"><path d="m6 9 6 6 6-6"></path></svg></button><div class="select-dropdown"><button class="select-opt selected" data-val="全部状态">全部状态</button><button class="select-opt" data-val="待审阅">待审阅</button><button class="select-opt" data-val="已完成">已完成</button></div></div><button class="btn btn-secondary" id="normReset">重置</button><div class="segmented" id="normDensity"><button aria-pressed="true" class="seg-tab active" data-norm-density="standard">常规</button><button aria-pressed="false" class="seg-tab" data-norm-density="compact">紧凑</button></div></div><div class="norm-list" id="normList"><div class="l3-cols l3-table-head"><div>名称</div><div>类型</div><div>状态</div><div>更新时间</div><div>操作</div></div><div id="normTableBody"></div></div></article>
+<article aria-label="对齐与截断实测" class="island comp-card demo-wide"><header class="demo-module-head"><h2>同行等高 · 表头对齐 · 单行截断</h2><button class="btn btn-ghost btn-sm" data-go-view="l3">到列表页实测</button></header><div class="rules-toolbar"><div class="search-field"><svg aria-hidden="true" fill="none" focusable="false" height="15" stroke="currentColor" stroke-linecap="round" stroke-width="1.75" viewbox="0 0 24 24" width="15"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg><input aria-label="搜索规范示例" class="input" id="normSearch" placeholder="搜索示例名称"></div><div class="select-box" id="normStatusSelect"><button class="select-btn"><span class="select-val">全部状态</span><svg aria-hidden="true" class="select-chevron chevron-icon" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24"><path d="m6 9 6 6 6-6"></path></svg></button><div class="select-dropdown"><button class="select-opt selected" data-val="全部状态">全部状态</button><button class="select-opt" data-val="待审阅">待审阅</button><button class="select-opt" data-val="已完成">已完成</button></div></div><button class="btn btn-secondary" id="normReset">重置</button><div class="segmented" id="normDensity"><button aria-pressed="true" class="seg-tab active" data-norm-density="standard">常规</button><button aria-pressed="false" class="seg-tab" data-norm-density="compact">紧凑</button></div></div><div class="norm-list" id="normList"><div class="l3-cols l3-table-head"><div>名称</div><div>类型</div><div>状态</div><div>更新时间</div><div>操作</div></div><div id="normTableBody"></div></div></article>
 <article class="island comp-card"><header class="demo-module-head"><h2>颜色与中性状态</h2></header><div class="surface-samples"><div class="surface-sample surface-canvas">画布底色</div><div class="surface-sample surface-island">纯白浮岛</div><div class="surface-sample surface-hover">悬停反馈</div></div><div class="comp-row"><span class="status-pill review"><span class="dot"></span>待审阅</span><span class="status-pill done"><span class="dot"></span>已完成</span><span class="status-pill draft"><span class="dot"></span>草稿</span></div><div aria-label="六色调色盘" class="rule-swatches"><button aria-label="调色盘 1" aria-pressed="false" class="rule-swatch" data-rule-swatch="1" style="background:var(--swatch-1)"></button><button aria-label="调色盘 2" aria-pressed="false" class="rule-swatch" data-rule-swatch="2" style="background:var(--swatch-2)"></button><button aria-label="调色盘 3" aria-pressed="false" class="rule-swatch" data-rule-swatch="3" style="background:var(--swatch-3)"></button><button aria-label="调色盘 4" aria-pressed="false" class="rule-swatch" data-rule-swatch="4" style="background:var(--swatch-4)"></button><button aria-label="调色盘 5" aria-pressed="false" class="rule-swatch" data-rule-swatch="5" style="background:var(--swatch-5)"></button><button aria-label="调色盘 6" aria-pressed="false" class="rule-swatch" data-rule-swatch="6" style="background:var(--swatch-6)"></button></div></article>
 <article class="island comp-card"><header class="demo-module-head"><h2>圆角与控件比例</h2></header><div class="radius-specimen"><div class="radius-island-sample"><span>浮岛 16</span><div class="radius-card-sample"><span>卡片 12</span><button class="btn btn-secondary" data-ext-notice="控件圆角 8px">控件 8</button></div></div><div class="height-specimen"><button class="btn btn-secondary height-sm" data-ext-notice="紧凑高度 28px">28px</button><button class="btn btn-secondary" data-ext-notice="常规高度 36px">36px</button><button class="btn btn-secondary height-lg" data-ext-notice="宽松高度 42px">42px</button></div></div><span class="demo-note">区域间距 12 · 面板内边距 20 · 分组间距 20 · 行内间距 8</span></article>
 <article class="island comp-card"><header class="demo-module-head"><h2>阴影与毛玻璃</h2></header><div class="shadow-specimens"><div class="shadow-island-sample">浮岛</div><div class="shadow-popover-sample">浮层</div><div class="shadow-modal-sample">弹窗</div><div class="glass-specimen"><span class="frosted">毛玻璃</span></div></div><div class="layer-specimens"><span>基础 <b>1</b></span><span>悬浮 <b>20</b></span><span>菜单 <b>40</b></span><span>弹窗 <b>60</b></span><span>提示 <b>80</b></span></div></article>
-<article class="island comp-card"><header class="demo-module-head"><h2>聚焦与克制动效</h2></header><input aria-label="规范聚焦示例" class="input" placeholder="点击检查统一焦点光环"/><div class="comp-row"><button class="btn btn-secondary motion-specimen" data-ext-notice="150ms 悬停反馈">悬停与按压</button><span class="demo-note num-tabular">150ms / 200ms · ease-out</span></div><p class="demo-note">去掉默认黑框，保留键盘焦点；仅内容区滚动。</p></article>
+<article class="island comp-card"><header class="demo-module-head"><h2>聚焦与克制动效</h2></header><input aria-label="规范聚焦示例" class="input" placeholder="点击检查统一焦点光环"><div class="comp-row"><button class="btn btn-secondary motion-specimen" data-ext-notice="150ms 悬停反馈">悬停与按压</button><span class="demo-note num-tabular">150ms / 200ms · ease-out</span></div><p class="demo-note">去掉默认黑框，保留键盘焦点；仅内容区滚动。</p></article>
 <article class="island comp-card demo-wide"><header class="demo-module-head"><h2>秩序与干净度</h2></header><div class="order-rules"><div class="order-rule"><strong>01 满宽铺开</strong><span>工作区边距 16–24px</span></div><div class="order-rule"><strong>02 单层滚动</strong><span>根视口锁定，仅内容区滚动</span></div><div class="order-rule"><strong>03 标题克制</strong><span>位置融入顶栏与面包屑</span></div><div class="order-rule"><strong>04 同行等高</strong><span>搜索、筛选、操作统一 36px</span></div><div class="order-rule"><strong>05 严格对齐</strong><span>表头与行共用列宽，操作右对齐，下拉等宽</span></div><div class="order-rule"><strong>06 截断防变形</strong><span>标题单行省略，数字等宽</span></div><div class="order-rule"><strong>07 焦点唯一</strong><span>每个操作场景只留一个主操作</span></div><div class="order-rule"><strong>08 禁止框套框</strong><span>靠底色与轻阴影分层</span></div><div class="order-rule"><strong>09 常态降噪</strong><span>列表操作柔灰常显，卡片悬停浮现</span></div><div class="order-rule"><strong>10 圆角递增</strong><span>浮岛 16 / 卡片 12 / 控件 8</span></div></div></article>
 </div>
 </section></div></section>
@@ -1040,17 +1111,17 @@ SOFTWARE.
 <section class="view-pane" id="pane-icons" role="tabpanel" aria-label="图标库"><div class="l5-scroll scroll-y"><section class="asset-catalog" id="assetIconLibrary" aria-label="44 个通用图标"><div class="island comp-card">
 <header class="asset-catalog-header"><span class="comp-card-title">图标库</span><div aria-label="图标尺寸" class="segmented sm"><button class="seg-tab" data-icon-size="20">20px</button><button class="seg-tab active" data-icon-size="32">32px</button><button class="seg-tab" data-icon-size="48">48px</button></div></header>
 <div class="asset-icon-groups">
-<section class="asset-icon-group"><h3>导航A</h3><div class="asset-icon-tiles"><button class="asset-icon-tile" data-copy-asset="home.png" title="点击复制 home.png"><span class="asset-icon-image"><img alt="首页" src="assets/icons/home.png"/></span><span>首页</span></button><button class="asset-icon-tile" data-copy-asset="sidebar-collapse.png" title="点击复制 sidebar-collapse.png"><span class="asset-icon-image"><img alt="侧栏折叠" src="assets/icons/sidebar-collapse.png"/></span><span>侧栏折叠</span></button><button class="asset-icon-tile" data-copy-asset="canvas.png" title="点击复制 canvas.png"><span class="asset-icon-image"><img alt="画布" src="assets/icons/canvas.png"/></span><span>画布</span></button><button class="asset-icon-tile" data-copy-asset="list.png" title="点击复制 list.png"><span class="asset-icon-image"><img alt="列表" src="assets/icons/list.png"/></span><span>列表</span></button></div></section>
-<section class="asset-icon-group"><h3>导航B</h3><div class="asset-icon-tiles"><button class="asset-icon-tile" data-copy-asset="grid.png" title="点击复制 grid.png"><span class="asset-icon-image"><img alt="网格" src="assets/icons/grid.png"/></span><span>网格</span></button><button class="asset-icon-tile" data-copy-asset="settings.png" title="点击复制 settings.png"><span class="asset-icon-image"><img alt="设置" src="assets/icons/settings.png"/></span><span>设置</span></button><button class="asset-icon-tile" data-copy-asset="search.png" title="点击复制 search.png"><span class="asset-icon-image"><img alt="搜索" src="assets/icons/search.png"/></span><span>搜索</span></button><button class="asset-icon-tile" data-copy-asset="filter.png" title="点击复制 filter.png"><span class="asset-icon-image"><img alt="筛选" src="assets/icons/filter.png"/></span><span>筛选</span></button></div></section>
-<section class="asset-icon-group"><h3>操作A</h3><div class="asset-icon-tiles"><button class="asset-icon-tile" data-copy-asset="add.png" title="点击复制 add.png"><span class="asset-icon-image"><img alt="新增" src="assets/icons/add.png"/></span><span>新增</span></button><button class="asset-icon-tile" data-copy-asset="edit.png" title="点击复制 edit.png"><span class="asset-icon-image"><img alt="编辑" src="assets/icons/edit.png"/></span><span>编辑</span></button><button class="asset-icon-tile" data-copy-asset="delete.png" title="点击复制 delete.png"><span class="asset-icon-image"><img alt="删除" src="assets/icons/delete.png"/></span><span>删除</span></button><button class="asset-icon-tile" data-copy-asset="copy.png" title="点击复制 copy.png"><span class="asset-icon-image"><img alt="复制" src="assets/icons/copy.png"/></span><span>复制</span></button></div></section>
-<section class="asset-icon-group"><h3>操作B</h3><div class="asset-icon-tiles"><button class="asset-icon-tile" data-copy-asset="undo.png" title="点击复制 undo.png"><span class="asset-icon-image"><img alt="撤销" src="assets/icons/undo.png"/></span><span>撤销</span></button><button class="asset-icon-tile" data-copy-asset="redo.png" title="点击复制 redo.png"><span class="asset-icon-image"><img alt="重做" src="assets/icons/redo.png"/></span><span>重做</span></button><button class="asset-icon-tile" data-copy-asset="refresh.png" title="点击复制 refresh.png"><span class="asset-icon-image"><img alt="刷新" src="assets/icons/refresh.png"/></span><span>刷新</span></button><button class="asset-icon-tile" data-copy-asset="export.png" title="点击复制 export.png"><span class="asset-icon-image"><img alt="导出" src="assets/icons/export.png"/></span><span>导出</span></button></div></section>
-<section class="asset-icon-group"><h3>操作C</h3><div class="asset-icon-tiles"><button class="asset-icon-tile" data-copy-asset="download.png" title="点击复制 download.png"><span class="asset-icon-image"><img alt="下载" src="assets/icons/download.png"/></span><span>下载</span></button><button class="asset-icon-tile" data-copy-asset="upload.png" title="点击复制 upload.png"><span class="asset-icon-image"><img alt="上传" src="assets/icons/upload.png"/></span><span>上传</span></button><button class="asset-icon-tile" data-copy-asset="share.png" title="点击复制 share.png"><span class="asset-icon-image"><img alt="分享" src="assets/icons/share.png"/></span><span>分享</span></button><button class="asset-icon-tile" data-copy-asset="more.png" title="点击复制 more.png"><span class="asset-icon-image"><img alt="更多" src="assets/icons/more.png"/></span><span>更多</span></button></div></section>
-<section class="asset-icon-group"><h3>媒体A</h3><div class="asset-icon-tiles"><button class="asset-icon-tile" data-copy-asset="image.png" title="点击复制 image.png"><span class="asset-icon-image"><img alt="图片" src="assets/icons/image.png"/></span><span>图片</span></button><button class="asset-icon-tile" data-copy-asset="video.png" title="点击复制 video.png"><span class="asset-icon-image"><img alt="视频" src="assets/icons/video.png"/></span><span>视频</span></button><button class="asset-icon-tile" data-copy-asset="text.png" title="点击复制 text.png"><span class="asset-icon-image"><img alt="文本" src="assets/icons/text.png"/></span><span>文本</span></button><button class="asset-icon-tile" data-copy-asset="folder.png" title="点击复制 folder.png"><span class="asset-icon-image"><img alt="文件夹" src="assets/icons/folder.png"/></span><span>文件夹</span></button></div></section>
-<section class="asset-icon-group"><h3>媒体B</h3><div class="asset-icon-tiles"><button class="asset-icon-tile" data-copy-asset="document.png" title="点击复制 document.png"><span class="asset-icon-image"><img alt="文档" src="assets/icons/document.png"/></span><span>文档</span></button><button class="asset-icon-tile" data-copy-asset="layers.png" title="点击复制 layers.png"><span class="asset-icon-image"><img alt="图层" src="assets/icons/layers.png"/></span><span>图层</span></button><button class="asset-icon-tile" data-copy-asset="link.png" title="点击复制 link.png"><span class="asset-icon-image"><img alt="链接" src="assets/icons/link.png"/></span><span>链接</span></button><button class="asset-icon-tile" data-copy-asset="ai-generate.png" title="点击复制 ai-generate.png"><span class="asset-icon-image"><img alt="魔法棒 / AI生成" src="assets/icons/ai-generate.png"/></span><span>魔法棒 / AI生成</span></button></div></section>
-<section class="asset-icon-group"><h3>状态A</h3><div class="asset-icon-tiles"><button class="asset-icon-tile" data-copy-asset="success.png" title="点击复制 success.png"><span class="asset-icon-image"><img alt="成功" src="assets/icons/success.png"/></span><span>成功</span></button><button class="asset-icon-tile" data-copy-asset="warning.png" title="点击复制 warning.png"><span class="asset-icon-image"><img alt="警告" src="assets/icons/warning.png"/></span><span>警告</span></button><button class="asset-icon-tile" data-copy-asset="error.png" title="点击复制 error.png"><span class="asset-icon-image"><img alt="错误" src="assets/icons/error.png"/></span><span>错误</span></button><button class="asset-icon-tile" data-copy-asset="info.png" title="点击复制 info.png"><span class="asset-icon-image"><img alt="信息" src="assets/icons/info.png"/></span><span>信息</span></button></div></section>
-<section class="asset-icon-group"><h3>状态B</h3><div class="asset-icon-tiles"><button class="asset-icon-tile" data-copy-asset="lock.png" title="点击复制 lock.png"><span class="asset-icon-image"><img alt="锁定" src="assets/icons/lock.png"/></span><span>锁定</span></button><button class="asset-icon-tile" data-copy-asset="pin.png" title="点击复制 pin.png"><span class="asset-icon-image"><img alt="置顶" src="assets/icons/pin.png"/></span><span>置顶</span></button><button class="asset-icon-tile" data-copy-asset="favorite.png" title="点击复制 favorite.png"><span class="asset-icon-image"><img alt="收藏" src="assets/icons/favorite.png"/></span><span>收藏</span></button><button class="asset-icon-tile" data-copy-asset="help.png" title="点击复制 help.png"><span class="asset-icon-image"><img alt="帮助" src="assets/icons/help.png"/></span><span>帮助</span></button></div></section>
-<section class="asset-icon-group"><h3>窗口</h3><div class="asset-icon-tiles"><button class="asset-icon-tile" data-copy-asset="close.png" title="点击复制 close.png"><span class="asset-icon-image"><img alt="关闭" src="assets/icons/close.png"/></span><span>关闭</span></button><button class="asset-icon-tile" data-copy-asset="minimize.png" title="点击复制 minimize.png"><span class="asset-icon-image"><img alt="最小化" src="assets/icons/minimize.png"/></span><span>最小化</span></button><button class="asset-icon-tile" data-copy-asset="fullscreen.png" title="点击复制 fullscreen.png"><span class="asset-icon-image"><img alt="全屏" src="assets/icons/fullscreen.png"/></span><span>全屏</span></button><button class="asset-icon-tile" data-copy-asset="external-link.png" title="点击复制 external-link.png"><span class="asset-icon-image"><img alt="外部链接" src="assets/icons/external-link.png"/></span><span>外部链接</span></button></div></section>
-<section class="asset-icon-group"><h3>方向</h3><div class="asset-icon-tiles"><button class="asset-icon-tile" data-copy-asset="arrow-up.png" title="点击复制 arrow-up.png"><span class="asset-icon-image"><img alt="上箭头" src="assets/icons/arrow-up.png"/></span><span>上箭头</span></button><button class="asset-icon-tile" data-copy-asset="arrow-down.png" title="点击复制 arrow-down.png"><span class="asset-icon-image"><img alt="下箭头" src="assets/icons/arrow-down.png"/></span><span>下箭头</span></button><button class="asset-icon-tile" data-copy-asset="arrow-left.png" title="点击复制 arrow-left.png"><span class="asset-icon-image"><img alt="左箭头" src="assets/icons/arrow-left.png"/></span><span>左箭头</span></button><button class="asset-icon-tile" data-copy-asset="arrow-right.png" title="点击复制 arrow-right.png"><span class="asset-icon-image"><img alt="右箭头" src="assets/icons/arrow-right.png"/></span><span>右箭头</span></button></div></section>
+<section class="asset-icon-group"><h3>导航A</h3><div class="asset-icon-tiles"><button class="asset-icon-tile" data-copy-asset="home.png" title="点击复制 home.png"><span class="asset-icon-image"><img alt="首页" src="assets/icons/home.png"></span><span>首页</span></button><button class="asset-icon-tile" data-copy-asset="sidebar-collapse.png" title="点击复制 sidebar-collapse.png"><span class="asset-icon-image"><img alt="侧栏折叠" src="assets/icons/sidebar-collapse.png"></span><span>侧栏折叠</span></button><button class="asset-icon-tile" data-copy-asset="canvas.png" title="点击复制 canvas.png"><span class="asset-icon-image"><img alt="画布" src="assets/icons/canvas.png"></span><span>画布</span></button><button class="asset-icon-tile" data-copy-asset="list.png" title="点击复制 list.png"><span class="asset-icon-image"><img alt="列表" src="assets/icons/list.png"></span><span>列表</span></button></div></section>
+<section class="asset-icon-group"><h3>导航B</h3><div class="asset-icon-tiles"><button class="asset-icon-tile" data-copy-asset="grid.png" title="点击复制 grid.png"><span class="asset-icon-image"><img alt="网格" src="assets/icons/grid.png"></span><span>网格</span></button><button class="asset-icon-tile" data-copy-asset="settings.png" title="点击复制 settings.png"><span class="asset-icon-image"><img alt="设置" src="assets/icons/settings.png"></span><span>设置</span></button><button class="asset-icon-tile" data-copy-asset="search.png" title="点击复制 search.png"><span class="asset-icon-image"><img alt="搜索" src="assets/icons/search.png"></span><span>搜索</span></button><button class="asset-icon-tile" data-copy-asset="filter.png" title="点击复制 filter.png"><span class="asset-icon-image"><img alt="筛选" src="assets/icons/filter.png"></span><span>筛选</span></button></div></section>
+<section class="asset-icon-group"><h3>操作A</h3><div class="asset-icon-tiles"><button class="asset-icon-tile" data-copy-asset="add.png" title="点击复制 add.png"><span class="asset-icon-image"><img alt="新增" src="assets/icons/add.png"></span><span>新增</span></button><button class="asset-icon-tile" data-copy-asset="edit.png" title="点击复制 edit.png"><span class="asset-icon-image"><img alt="编辑" src="assets/icons/edit.png"></span><span>编辑</span></button><button class="asset-icon-tile" data-copy-asset="delete.png" title="点击复制 delete.png"><span class="asset-icon-image"><img alt="删除" src="assets/icons/delete.png"></span><span>删除</span></button><button class="asset-icon-tile" data-copy-asset="copy.png" title="点击复制 copy.png"><span class="asset-icon-image"><img alt="复制" src="assets/icons/copy.png"></span><span>复制</span></button></div></section>
+<section class="asset-icon-group"><h3>操作B</h3><div class="asset-icon-tiles"><button class="asset-icon-tile" data-copy-asset="undo.png" title="点击复制 undo.png"><span class="asset-icon-image"><img alt="撤销" src="assets/icons/undo.png"></span><span>撤销</span></button><button class="asset-icon-tile" data-copy-asset="redo.png" title="点击复制 redo.png"><span class="asset-icon-image"><img alt="重做" src="assets/icons/redo.png"></span><span>重做</span></button><button class="asset-icon-tile" data-copy-asset="refresh.png" title="点击复制 refresh.png"><span class="asset-icon-image"><img alt="刷新" src="assets/icons/refresh.png"></span><span>刷新</span></button><button class="asset-icon-tile" data-copy-asset="export.png" title="点击复制 export.png"><span class="asset-icon-image"><img alt="导出" src="assets/icons/export.png"></span><span>导出</span></button></div></section>
+<section class="asset-icon-group"><h3>操作C</h3><div class="asset-icon-tiles"><button class="asset-icon-tile" data-copy-asset="download.png" title="点击复制 download.png"><span class="asset-icon-image"><img alt="下载" src="assets/icons/download.png"></span><span>下载</span></button><button class="asset-icon-tile" data-copy-asset="upload.png" title="点击复制 upload.png"><span class="asset-icon-image"><img alt="上传" src="assets/icons/upload.png"></span><span>上传</span></button><button class="asset-icon-tile" data-copy-asset="share.png" title="点击复制 share.png"><span class="asset-icon-image"><img alt="分享" src="assets/icons/share.png"></span><span>分享</span></button><button class="asset-icon-tile" data-copy-asset="more.png" title="点击复制 more.png"><span class="asset-icon-image"><img alt="更多" src="assets/icons/more.png"></span><span>更多</span></button></div></section>
+<section class="asset-icon-group"><h3>媒体A</h3><div class="asset-icon-tiles"><button class="asset-icon-tile" data-copy-asset="image.png" title="点击复制 image.png"><span class="asset-icon-image"><img alt="图片" src="assets/icons/image.png"></span><span>图片</span></button><button class="asset-icon-tile" data-copy-asset="video.png" title="点击复制 video.png"><span class="asset-icon-image"><img alt="视频" src="assets/icons/video.png"></span><span>视频</span></button><button class="asset-icon-tile" data-copy-asset="text.png" title="点击复制 text.png"><span class="asset-icon-image"><img alt="文本" src="assets/icons/text.png"></span><span>文本</span></button><button class="asset-icon-tile" data-copy-asset="folder.png" title="点击复制 folder.png"><span class="asset-icon-image"><img alt="文件夹" src="assets/icons/folder.png"></span><span>文件夹</span></button></div></section>
+<section class="asset-icon-group"><h3>媒体B</h3><div class="asset-icon-tiles"><button class="asset-icon-tile" data-copy-asset="document.png" title="点击复制 document.png"><span class="asset-icon-image"><img alt="文档" src="assets/icons/document.png"></span><span>文档</span></button><button class="asset-icon-tile" data-copy-asset="layers.png" title="点击复制 layers.png"><span class="asset-icon-image"><img alt="图层" src="assets/icons/layers.png"></span><span>图层</span></button><button class="asset-icon-tile" data-copy-asset="link.png" title="点击复制 link.png"><span class="asset-icon-image"><img alt="链接" src="assets/icons/link.png"></span><span>链接</span></button><button class="asset-icon-tile" data-copy-asset="ai-generate.png" title="点击复制 ai-generate.png"><span class="asset-icon-image"><img alt="魔法棒 / AI生成" src="assets/icons/ai-generate.png"></span><span>魔法棒 / AI生成</span></button></div></section>
+<section class="asset-icon-group"><h3>状态A</h3><div class="asset-icon-tiles"><button class="asset-icon-tile" data-copy-asset="success.png" title="点击复制 success.png"><span class="asset-icon-image"><img alt="成功" src="assets/icons/success.png"></span><span>成功</span></button><button class="asset-icon-tile" data-copy-asset="warning.png" title="点击复制 warning.png"><span class="asset-icon-image"><img alt="警告" src="assets/icons/warning.png"></span><span>警告</span></button><button class="asset-icon-tile" data-copy-asset="error.png" title="点击复制 error.png"><span class="asset-icon-image"><img alt="错误" src="assets/icons/error.png"></span><span>错误</span></button><button class="asset-icon-tile" data-copy-asset="info.png" title="点击复制 info.png"><span class="asset-icon-image"><img alt="信息" src="assets/icons/info.png"></span><span>信息</span></button></div></section>
+<section class="asset-icon-group"><h3>状态B</h3><div class="asset-icon-tiles"><button class="asset-icon-tile" data-copy-asset="lock.png" title="点击复制 lock.png"><span class="asset-icon-image"><img alt="锁定" src="assets/icons/lock.png"></span><span>锁定</span></button><button class="asset-icon-tile" data-copy-asset="pin.png" title="点击复制 pin.png"><span class="asset-icon-image"><img alt="置顶" src="assets/icons/pin.png"></span><span>置顶</span></button><button class="asset-icon-tile" data-copy-asset="favorite.png" title="点击复制 favorite.png"><span class="asset-icon-image"><img alt="收藏" src="assets/icons/favorite.png"></span><span>收藏</span></button><button class="asset-icon-tile" data-copy-asset="help.png" title="点击复制 help.png"><span class="asset-icon-image"><img alt="帮助" src="assets/icons/help.png"></span><span>帮助</span></button></div></section>
+<section class="asset-icon-group"><h3>窗口</h3><div class="asset-icon-tiles"><button class="asset-icon-tile" data-copy-asset="close.png" title="点击复制 close.png"><span class="asset-icon-image"><img alt="关闭" src="assets/icons/close.png"></span><span>关闭</span></button><button class="asset-icon-tile" data-copy-asset="minimize.png" title="点击复制 minimize.png"><span class="asset-icon-image"><img alt="最小化" src="assets/icons/minimize.png"></span><span>最小化</span></button><button class="asset-icon-tile" data-copy-asset="fullscreen.png" title="点击复制 fullscreen.png"><span class="asset-icon-image"><img alt="全屏" src="assets/icons/fullscreen.png"></span><span>全屏</span></button><button class="asset-icon-tile" data-copy-asset="external-link.png" title="点击复制 external-link.png"><span class="asset-icon-image"><img alt="外部链接" src="assets/icons/external-link.png"></span><span>外部链接</span></button></div></section>
+<section class="asset-icon-group"><h3>方向</h3><div class="asset-icon-tiles"><button class="asset-icon-tile" data-copy-asset="arrow-up.png" title="点击复制 arrow-up.png"><span class="asset-icon-image"><img alt="上箭头" src="assets/icons/arrow-up.png"></span><span>上箭头</span></button><button class="asset-icon-tile" data-copy-asset="arrow-down.png" title="点击复制 arrow-down.png"><span class="asset-icon-image"><img alt="下箭头" src="assets/icons/arrow-down.png"></span><span>下箭头</span></button><button class="asset-icon-tile" data-copy-asset="arrow-left.png" title="点击复制 arrow-left.png"><span class="asset-icon-image"><img alt="左箭头" src="assets/icons/arrow-left.png"></span><span>左箭头</span></button><button class="asset-icon-tile" data-copy-asset="arrow-right.png" title="点击复制 arrow-right.png"><span class="asset-icon-image"><img alt="右箭头" src="assets/icons/arrow-right.png"></span><span>右箭头</span></button></div></section>
 </div></div></section></div></section>
 
 <section class="view-pane" id="pane-loaders" role="tabpanel" aria-label="加载动效"><div class="l5-scroll scroll-y"><div class="loader-catalog">
@@ -1064,7 +1135,7 @@ SOFTWARE.
 </div></div><span class="demo-note">克制星光脉冲</span></article>
 <article class="island comp-card"><h2 class="comp-card-title">06 悬浮同步</h2><div class="loader-stage"><div class="sync-pill" role="status"><span class="spinner spinner-14"></span><span>正在同步</span></div></div><span class="demo-note">全局皮肤自动适配</span></article>
 </div></div></section>
-<section class="view-pane" id="pane-illustrations" role="tabpanel" aria-label="插画与空状态"><div class="l5-scroll scroll-y"><div class="island comp-card"><div class="comp-card-title">插画与空状态</div><div class="asset-state-grid"><article class="asset-state-card"><img alt="暂无内容 / 空画布" src="assets/states/empty-canvas.png"/><h3>暂无内容 / 空画布</h3></article><article class="asset-state-card"><img alt="搜索无结果" src="assets/states/no-results.png"/><h3>搜索无结果</h3></article><article class="asset-state-card"><img alt="加载失败 / 网络异常" src="assets/states/network-error.png"/><h3>加载失败 / 网络异常</h3></article><article class="asset-state-card"><img alt="拖拽文件上传区" src="assets/states/drop-upload.png"/><h3>拖拽文件上传区</h3></article><article class="asset-state-card"><img alt="尚未选中对象" src="assets/states/no-selection.png"/><h3>尚未选中对象</h3></article></div></div>
+<section class="view-pane" id="pane-illustrations" role="tabpanel" aria-label="插画与空状态"><div class="l5-scroll scroll-y"><div class="island comp-card"><div class="comp-card-title">插画与空状态</div><div class="asset-state-grid"><article class="asset-state-card"><img alt="暂无内容 / 空画布" src="assets/states/empty-canvas.png"><h3>暂无内容 / 空画布</h3></article><article class="asset-state-card"><img alt="搜索无结果" src="assets/states/no-results.png"><h3>搜索无结果</h3></article><article class="asset-state-card"><img alt="加载失败 / 网络异常" src="assets/states/network-error.png"><h3>加载失败 / 网络异常</h3></article><article class="asset-state-card"><img alt="拖拽文件上传区" src="assets/states/drop-upload.png"><h3>拖拽文件上传区</h3></article><article class="asset-state-card"><img alt="尚未选中对象" src="assets/states/no-selection.png"><h3>尚未选中对象</h3></article></div></div>
 <article class="island comp-card illustration-extras"><h2 class="comp-card-title">危险操作警示</h2><div aria-label="删除操作警示" class="state-illustration danger-illustration" data-asset-bound="inline-svg:modal-danger" data-asset-slot="modal-danger" id="danger-library-art" role="img"><svg aria-hidden="true" fill="none" focusable="false" height="80" viewbox="0 0 160 80" width="160" xmlns="http://www.w3.org/2000/svg">
 <ellipse cx="80" cy="72" fill="var(--bg-subtle)" rx="48" ry="5"></ellipse>
 <path d="M43 10h39l15 15v36a5 5 0 0 1-5 5H43a5 5 0 0 1-5-5V15a5 5 0 0 1 5-5Z" fill="var(--bg-island)" stroke="currentColor" stroke-linejoin="round" stroke-width="1.75"></path>
@@ -1092,7 +1163,7 @@ SOFTWARE.
     </aside>
     <div class="brand-workspace">
       <section class="island brand-live-preview" aria-label="实时微预览"><header class="brand-preview-head"><span class="brand-preview-name"><span class="brand-mini-mark"><span class="brand-monogram"></span></span><strong class="brand-system-title" aria-label="设计母版基线"></strong></span><span class="demo-note">实时联动</span></header><div class="brand-micro-body"><div class="brand-micro-canvas"><span class="brand-canvas-sample">画布预览</span></div><div class="brand-micro-controls"><input class="input" aria-label="换肤预览输入框" placeholder="输入与焦点预览"><div class="comp-row"><span class="status-pill done"><span class="dot"></span>已就绪</span><button class="switch on" type="button" data-switch aria-label="微预览开关"></button></div><button class="btn btn-primary" data-toast="主要操作反馈演示">主要操作</button></div></div></section>
-      <section class="island brand-code-panel" aria-label="主题代码导出"><header class="brand-export-head"><h2>theme-override.css</h2><div class="brand-export-actions"><button class="btn btn-secondary" id="brandReset">恢复默认</button><button class="btn btn-primary" id="brandCopy">一键复制 theme-override.css</button></div></header><textarea class="brand-code" id="brandCode" readonly spellcheck="false" wrap="off" aria-label="theme-override.css 覆盖代码"></textarea><div class="brand-export-foot"><span class="demo-note" id="brandCopyStatus" role="status" aria-live="polite">20 行纯变量覆盖，放在三个基础 CSS 之后。</span><span class="demo-note" id="brandAssetHint" hidden></span></div></section>
+      <section class="island brand-code-panel" aria-label="主题代码导出"><header class="brand-export-head"><h2>theme-override.css</h2><div class="brand-export-actions"><button class="btn btn-secondary" id="brandReset">恢复默认</button><button class="btn btn-primary" id="brandCopy">一键复制 theme-override.css</button></div></header><textarea class="brand-code" id="brandCode" readonly spellcheck="false" wrap="soft" aria-label="theme-override.css 覆盖代码"></textarea><div class="brand-export-foot"><span class="demo-note" id="brandCopyStatus" role="status" aria-live="polite">20 行纯变量覆盖，放在三个基础 CSS 之后。</span><span class="demo-note" id="brandAssetHint" hidden></span></div></section>
     </div>
   </div>
 </section>
@@ -1102,18 +1173,18 @@ SOFTWARE.
   <!-- ========================================================================
        MODAL: 新建资料 (Esc & Backdrop Close, Right-aligned Buttons)
        ======================================================================== -->
-  <div class="modal-mask" id="createModal" aria-hidden="true">
+  <div class="modal-mask" id="createModal" aria-hidden="true" inert="">
     <div class="modal-dialog" role="dialog" aria-modal="true">
       <div class="modal-header">
         <span>新建资料</span>
         <button class="btn-icon" data-close-modal="createModal" aria-label="关闭">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+          <svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"></path></svg>
         </button>
       </div>
       <div class="modal-content">
         <div class="field">
           <label class="field-label" for="createNameInput">名称</label>
-          <input class="input" id="createNameInput" type="text" placeholder="输入资料名称" />
+          <input class="input" id="createNameInput" type="text" placeholder="输入资料名称">
         </div>
         <div style="display:grid; grid-template-columns:1fr 1fr; gap:var(--gap-island);">
           <div class="field">
@@ -1121,7 +1192,7 @@ SOFTWARE.
             <div class="select-box" id="modalTypeSelect" style="width:100%;">
               <button class="select-btn" type="button">
                 <span class="select-val">设计稿</span>
-                <svg class="chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+                <svg class="chevron-icon" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"></path></svg>
               </button>
               <div class="select-dropdown">
                 <button class="select-opt selected" data-val="设计稿"><span>设计稿</span></button>
@@ -1135,7 +1206,7 @@ SOFTWARE.
             <div class="select-box" id="modalStatusSelect" style="width:100%;">
               <button class="select-btn" type="button">
                 <span class="select-val">待审阅</span>
-                <svg class="chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+                <svg class="chevron-icon" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"></path></svg>
               </button>
               <div class="select-dropdown">
                 <button class="select-opt selected" data-val="待审阅"><span>待审阅</span></button>
@@ -1154,12 +1225,12 @@ SOFTWARE.
   </div>
 
   <!-- MODAL: 删除确认 -->
-  <div class="modal-mask" id="deleteModal" aria-hidden="true">
+  <div class="modal-mask" id="deleteModal" aria-hidden="true" inert="">
     <div class="modal-dialog" role="dialog" aria-modal="true" style="width:360px;">
       <div class="modal-header">
         <span>确认删除</span>
         <button class="btn-icon" data-close-modal="deleteModal" aria-label="关闭">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+          <svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"></path></svg>
         </button>
       </div>
       <div class="modal-content" style="padding:calc(var(--gap-inline) * 2.25) var(--pad-panel);">
@@ -1176,21 +1247,10 @@ SOFTWARE.
   <div class="toast-bar" id="toastBar" role="status" aria-live="polite"></div>
 
 <div id="showcaseOverlays">
-  <div class="context-menu" id="extContextMenu" role="menu" aria-label="示例文件操作" aria-hidden="true" inert><button class="ctx-item" data-ext-context-act="rename" role="menuitem"><span class="ctx-item-left"><svg aria-hidden="true" fill="none" focusable="false" height="14" stroke="currentColor" stroke-linecap="round" stroke-width="1.75" viewBox="0 0 24 24" width="14"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"></path></svg>重命名</span><span class="ctx-shortcut">F2</span></button><button class="ctx-item" data-ext-context-act="copy" role="menuitem"><span class="ctx-item-left"><svg aria-hidden="true" fill="none" focusable="false" height="14" stroke="currentColor" stroke-linecap="round" stroke-width="1.75" viewBox="0 0 24 24" width="14"><path d="M12 5v14M5 12h14"></path></svg>创建副本</span><span class="ctx-shortcut">Ctrl D</span></button><div class="ctx-divider" role="separator"></div><button class="ctx-item danger" data-ext-context-act="delete" role="menuitem"><span class="ctx-item-left"><svg aria-hidden="true" fill="none" focusable="false" height="14" stroke="currentColor" stroke-linecap="round" stroke-width="1.75" viewBox="0 0 24 24" width="14"><path d="M3 6h18"></path><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"></path></svg>删除项目</span><span class="ctx-shortcut">Del</span></button></div>
-  <div class="modal-backdrop" id="extSettingsBackdrop" aria-hidden="true" inert></div>
-  <div aria-hidden="true" class="modal-backdrop" id="extDangerModal" inert=""><div aria-labelledby="extDangerTitle" aria-modal="true" class="confirm-card danger-confirm-card" role="dialog"><button aria-label="关闭危险确认" class="btn-icon danger-close" data-ext-close="danger"><svg aria-hidden="true" fill="none" focusable="false" height="16" stroke="currentColor" stroke-linecap="round" stroke-width="1.75" viewbox="0 0 24 24" width="16"><path d="M18 6 6 18M6 6l12 12"></path></svg></button><div class="ext-confirm-body danger-body"><div aria-label="删除操作警示" class="state-illustration danger-illustration" data-asset-bound="inline-svg:modal-danger" data-asset-slot="modal-danger" id="modal-danger-art" role="img"><svg aria-hidden="true" fill="none" focusable="false" height="80" viewbox="0 0 160 80" width="160" xmlns="http://www.w3.org/2000/svg">
-<ellipse cx="80" cy="72" fill="var(--bg-subtle)" rx="48" ry="5"></ellipse>
-<path d="M43 10h39l15 15v36a5 5 0 0 1-5 5H43a5 5 0 0 1-5-5V15a5 5 0 0 1 5-5Z" fill="var(--bg-island)" stroke="currentColor" stroke-linejoin="round" stroke-width="1.75"></path>
-<path d="M82 10v12a3 3 0 0 0 3 3h12M50 33h29M50 41h21M50 49h15" opacity=".55" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75"></path>
-<path d="m108 36 17 29a3 3 0 0 1-2.6 4.5H88.6A3 3 0 0 1 86 65l17-29a3 3 0 0 1 5.2 0Z" fill="var(--bg-subtle)" stroke="currentColor" stroke-linejoin="round" stroke-width="1.75"></path>
-<path d="M105.5 47v10" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path>
-<circle cx="105.5" cy="62" fill="currentColor" r="1.3"></circle>
-</svg>
-</div><h2 id="extDangerTitle">删除示例项目？</h2><p id="extDangerDescription">此操作仅移除演示列表中的条目。</p></div><div class="ext-confirm-foot"><button class="btn btn-secondary" data-ext-close="danger">取消</button><button class="btn btn-danger-solid" id="extDangerConfirm">确认删除</button></div></div></div>
-  <div class="toast-pill frosted" id="extToast" role="status" aria-live="polite"><span class="dot dot-success" id="extToastDot"></span><span id="extToastText"></span></div>
+  <div class="context-menu" id="extContextMenu" role="menu" aria-label="示例文件操作" aria-hidden="true" inert><button class="ctx-item" data-ext-context-act="rename" role="menuitem"><span class="ctx-item-left"><svg aria-hidden="true" fill="none" focusable="false" height="14" stroke="currentColor" stroke-linecap="round" stroke-width="1.75" viewbox="0 0 24 24" width="14"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"></path></svg>重命名</span><span class="ctx-shortcut">F2</span></button><button class="ctx-item" data-ext-context-act="copy" role="menuitem"><span class="ctx-item-left"><svg aria-hidden="true" fill="none" focusable="false" height="14" stroke="currentColor" stroke-linecap="round" stroke-width="1.75" viewbox="0 0 24 24" width="14"><path d="M12 5v14M5 12h14"></path></svg>创建副本</span><span class="ctx-shortcut">Ctrl D</span></button><div class="ctx-divider" role="separator"></div><button class="ctx-item danger" data-ext-context-act="delete" role="menuitem"><span class="ctx-item-left"><svg aria-hidden="true" fill="none" focusable="false" height="14" stroke="currentColor" stroke-linecap="round" stroke-width="1.75" viewbox="0 0 24 24" width="14"><path d="M3 6h18"></path><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"></path></svg>删除项目</span><span class="ctx-shortcut">Del</span></button></div>
   <div class="batch-floating-bar frosted" id="extBatchBar" aria-label="批量操作" aria-hidden="true" inert><span class="num-tabular" id="extBatchCount">已选 0 项</span><span class="batch-divider"></span><button class="btn btn-ghost btn-sm" id="extBatchExport">批量导出</button><button class="btn btn-ghost btn-sm" id="extBatchMove">移动</button><button class="btn btn-danger-soft btn-sm" id="extBatchDelete">删除</button><span class="batch-divider"></span><button class="btn btn-ghost btn-sm" id="extBatchCancel">取消</button></div>
-  <div class="task-dock" id="extTaskDock" data-extension-demo="E09" hidden><div class="task-popover" id="extTaskPopover" aria-hidden="true" inert><div class="task-pop-head"><span>异步任务队列</span><button class="btn btn-secondary btn-sm" id="extTaskAdd">新增任务</button></div><div class="task-pop-list scroll-y" id="extTaskList"></div></div><button class="task-pill-trigger frosted" id="extTaskPill" aria-expanded="false"><span class="spinner" id="extTaskSpinner" hidden></span><span class="num-tabular" id="extTaskText">任务队列</span><svg aria-hidden="true" class="select-chevron chevron-icon" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"></path></svg></button></div>
-  <div class="modal-backdrop" id="extLoginModal" aria-hidden="true" inert><div class="confirm-card" role="dialog" aria-modal="true" aria-labelledby="extLoginTitle"><div class="settings-head"><span id="extLoginTitle">登录演示</span><button class="btn-icon" data-ext-close="login" aria-label="关闭登录"><svg aria-hidden="true" fill="none" focusable="false" height="16" stroke="currentColor" stroke-linecap="round" stroke-width="1.75" viewBox="0 0 24 24" width="16"><path d="M18 6 6 18M6 6l12 12"></path></svg></button></div><div class="ext-confirm-body form-group"><label for="extLoginName">昵称</label><input class="input" id="extLoginName" value="设计师" maxlength="16" autocomplete="off"><span class="demo-note">本地演示，不连接账号服务。</span></div><div class="ext-confirm-foot"><button class="btn btn-secondary" data-ext-close="login">取消</button><button class="btn btn-primary" id="extLoginConfirm">进入演示</button></div></div></div>
+  <div class="task-dock" id="extTaskDock" hidden data-component-id="C16"><div class="task-popover" id="extTaskPopover" aria-hidden="true" inert><div class="task-pop-head"><span>异步任务队列</span><button class="btn btn-secondary btn-sm" id="extTaskAdd">新增任务</button></div><div class="task-pop-list scroll-y" id="extTaskList"></div></div><button class="task-pill-trigger frosted" id="extTaskPill" aria-expanded="false"><span class="spinner" id="extTaskSpinner" hidden></span><span class="num-tabular" id="extTaskText">任务队列</span><svg aria-hidden="true" class="select-chevron chevron-icon" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24"><path d="m6 9 6 6 6-6"></path></svg></button></div>
+  <div class="modal-backdrop" id="extLoginModal" aria-hidden="true" inert><div class="confirm-card" role="dialog" aria-modal="true" aria-labelledby="extLoginTitle"><div class="settings-head"><span id="extLoginTitle">登录演示</span><button class="btn-icon" data-ext-close="login" aria-label="关闭登录"><svg aria-hidden="true" fill="none" focusable="false" height="16" stroke="currentColor" stroke-linecap="round" stroke-width="1.75" viewbox="0 0 24 24" width="16"><path d="M18 6 6 18M6 6l12 12"></path></svg></button></div><div class="ext-confirm-body form-group"><label for="extLoginName">昵称</label><input class="input" id="extLoginName" value="设计师" maxlength="16" autocomplete="off"><span class="demo-note">本地演示，不连接账号服务。</span></div><div class="ext-confirm-foot"><button class="btn btn-secondary" data-ext-close="login">取消</button><button class="btn btn-primary" id="extLoginConfirm">进入演示</button></div></div></div>
 </div>
 
   <script>
@@ -1318,10 +1378,11 @@ document.getElementById('l4ResetBtn').addEventListener('click',()=>queueMicrotas
     /* ========================================================================
        2. TOAST & VIEW / THEME SWITCHING
        ======================================================================== */
-    let toastTimer = null;
-    function showToast(msg) {
+    let toastTimer = null, modalReturnFocus = null, pendingDeleteAction = null;
+    function showToast(msg, type='success') {
       const bar = document.getElementById('toastBar');
       bar.textContent = msg;
+      bar.dataset.tone = type;
       bar.classList.add('show');
       clearTimeout(toastTimer);
       toastTimer = setTimeout(() => bar.classList.remove('show'), 2100);
@@ -1329,8 +1390,8 @@ document.getElementById('l4ResetBtn').addEventListener('click',()=>queueMicrotas
 
     // 新增布局或组件子页只需追加对应 items，并提供同名 pane-*。
     const CONSOLE_GROUPS = [
-      {id:'templates',label:'模板页面',items:[['l1','L1 画布'],['l2','L2 创作首页'],['l3','L3 资源库'],['l4','L4 三栏工作台']]},
-      {id:'components',label:'组件库',items:[['l5','基础组件'],['desktop','桌面扩展'],['loaders','加载动效'],['rules','文字与秩序']]},
+      {id:'templates',label:'模板页面',items:[['l1','L1 画布'],['l2','L2 创作首页'],['l3','L3 资源库'],['l4','L4 三栏工作台'],['l5','L5 设置中心']]},
+      {id:'components',label:'组件库',items:[['core','基础组件'],['loaders','加载动效'],['rules','文字与秩序']]},
       {id:'assets',label:'图标与插画',items:[['icons','图标库'],['illustrations','插画与空状态']]},
       {id:'brand',label:'品牌换肤',items:[['brand','品牌换肤']]}
     ];
@@ -1462,17 +1523,29 @@ document.getElementById('l4ResetBtn').addEventListener('click',()=>queueMicrotas
     function openModal(id) {
       const el = document.getElementById(id);
       if (!el) return;
-      el.classList.add('open');
+      if(id==='deleteModal')pendingDeleteAction=null;
+      modalReturnFocus=document.activeElement;closeAllMenus();
+      el.classList.add('open');el.inert=false;
       el.setAttribute('aria-hidden', 'false');
+      document.querySelectorAll('.app-header,.console-subbar,.app-body').forEach(node=>node.inert=true);
+      el.querySelector('input,button')?.focus({preventScroll:true});
     }
     function closeModal(id) {
       const el = document.getElementById(id);
       if (!el) return;
-      el.classList.remove('open');
+      el.classList.remove('open');el.inert=true;
       el.setAttribute('aria-hidden', 'true');
+      document.querySelectorAll('.app-header,.console-subbar,.app-body').forEach(node=>node.inert=false);
+      if(id==='deleteModal')pendingDeleteAction=null;
+      modalReturnFocus?.focus({preventScroll:true});modalReturnFocus=null;
     }
 
-    document.querySelectorAll('.modal-mask').forEach(mask => {
+    function requestDelete(title,action){
+      document.getElementById('deleteConfirmText').textContent=title;
+      openModal('deleteModal');pendingDeleteAction=action;
+      document.querySelector('#deleteModal .btn-secondary').focus({preventScroll:true});
+    }
+    document.querySelectorAll('.modal-mask').forEach(mask => {mask.inert=true;
       mask.addEventListener('click', e => {
         if (e.target === mask) closeModal(mask.id);
       });
@@ -1481,6 +1554,13 @@ document.getElementById('l4ResetBtn').addEventListener('click',()=>queueMicrotas
       btn.addEventListener('click', () => closeModal(btn.dataset.closeModal));
     });
     document.addEventListener('keydown', e => {
+      const activeModal=document.querySelector('.modal-mask.open');
+      if(activeModal&&e.key==='Tab'){
+        const fields=[...activeModal.querySelectorAll('button,input,[tabindex="0"]')].filter(el=>!el.disabled&&el.offsetWidth>0&&!el.closest('[inert],[hidden]'));
+        const first=fields[0],last=fields.at(-1);
+        if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}
+        else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}
+      }
       if (e.key === 'Escape') {
         document.querySelectorAll('.modal-mask.open').forEach(m => closeModal(m.id));
         closeAllMenus();
@@ -1644,6 +1724,10 @@ document.getElementById('l4ResetBtn').addEventListener('click',()=>queueMicrotas
         head.style.display = 'none';
         body.style.display = 'none';
         grid.style.display = 'grid';
+        if(!list.length){
+          grid.innerHTML='<div class="l3-grid-empty" style="grid-column:1/-1;padding:40px;text-align:center;color:var(--text-tertiary);"><img class="asset-empty-img" src="assets/states/no-results.png" alt="搜索无结果">暂无匹配资料</div>';
+          return;
+        }
         grid.innerHTML = list.map(item => `
           <div class="l3-grid-card">
             <div class="l3-card-media" data-asset-slot="lib-${item.id}" style="background:${item.tint};">
@@ -1736,6 +1820,7 @@ document.getElementById('l4ResetBtn').addEventListener('click',()=>queueMicrotas
     });
 
     document.getElementById('confirmDeleteBtn').addEventListener('click', () => {
+      if(pendingDeleteAction){const action=pendingDeleteAction;closeModal('deleteModal');action();return;}
       if (state.deleteTargetId !== null) {
         state.items = state.items.filter(i => i.id !== state.deleteTargetId);
         state.deleteTargetId = null;
@@ -2032,9 +2117,18 @@ function applyMasterTheme(theme,notify=true){
   $('l1CollapseAiBtn').addEventListener('click',()=>{const collapsed=panel.classList.contains('collapsed');resizer.setAttribute('aria-disabled',String(collapsed));resizer.tabIndex=collapsed?-1:0;});
   function treeCollapsed(on){document.querySelector('.l4-layout').classList.toggle('tree-collapsed',on);$('l4TreePane').inert=on;$('l4TreePane').setAttribute('aria-hidden',String(on));$('l4TreeReveal').hidden=!on;$('l4TreeCollapse').setAttribute('aria-expanded',String(!on));$('l4TreeReveal').setAttribute('aria-expanded',String(!on));(on?$('l4TreeReveal'):$('l4TreeCollapse')).focus({preventScroll:true});}
   $('l4TreeCollapse').addEventListener('click',()=>treeCollapsed(true));$('l4TreeReveal').addEventListener('click',()=>treeCollapsed(false));
-  bindPopover('globalNoticeBox','globalNoticeBtn');bindPopover('globalUserBox','globalUserBtn');
-  ['globalNoticeBox','globalUserBox'].forEach(id=>{const sync=()=>{const on=$(id).classList.contains('open');$(id).querySelector('.global-tool').setAttribute('aria-expanded',String(on));const panel=$(id).querySelector('.popover-panel');panel.inert=!on;panel.setAttribute('aria-hidden',String(!on));};new MutationObserver(sync).observe($(id),{attributes:true,attributeFilter:['class']});sync();});
-  $('globalNoticeRead').addEventListener('click',()=>{$('globalUnreadDot').hidden=true;document.querySelectorAll('.global-notice .dot').forEach(dot=>dot.hidden=true);showToast('通知已读');});
+  document.querySelectorAll('.product-header').forEach(header=>{
+    ['Notice','User'].forEach(kind=>{
+      const box=header.querySelector('[data-product-field="global'+kind+'Box"]');
+      const button=header.querySelector('[data-product-field="global'+kind+'Btn"]');
+      bindPopover(box.id,button.id);
+      const sync=()=>{const on=box.classList.contains('open');button.setAttribute('aria-expanded',String(on));const panel=box.querySelector('.popover-panel');panel.inert=!on;panel.setAttribute('aria-hidden',String(!on));};
+      new MutationObserver(sync).observe(box,{attributes:true,attributeFilter:['class']});sync();
+    });
+    header.querySelector('[data-product-field="globalNoticeRead"]').addEventListener('click',()=>{
+      document.querySelectorAll('.product-header .notification-dot,.product-header .global-notice .dot').forEach(dot=>dot.hidden=true);showToast('通知已读');
+    });
+  });
   $('globalThemeBtn').addEventListener('click',()=>applyMasterTheme(document.documentElement.dataset.theme==='S1'?'S2':'S1'));
   let detailId=null,listScroll=0,gridScroll=0;
   function openDetail(id){
@@ -2049,7 +2143,7 @@ function applyMasterTheme(theme,notify=true){
   $('l3DetailBack').addEventListener('click',()=>returnToList());document.querySelectorAll('[data-detail-return]').forEach(b=>b.addEventListener('click',()=>returnToList()));
   document.querySelector('.l3-sidebar').addEventListener('click',e=>{if(e.target.closest('.l3-cat-btn')&&detailId!==null)returnToList(false);},true);
   let previousView=document.querySelector('.view-pane.active').id.slice(5),origin='l3';
-  const labels={l1:'画布',l2:'创作首页',l3:'资源库',l4:'三栏工作台',l5:'基础组件',desktop:'桌面扩展',rules:'文字与秩序',icons:'图标库',loaders:'加载动效',illustrations:'插画与空状态',brand:'品牌换肤'};
+  const labels={l1:'画布',l2:'创作首页',l3:'资源库',l4:'三栏工作台',l5:'设置中心',core:'基础组件',rules:'文字与秩序',icons:'图标库',loaders:'加载动效',illustrations:'插画与空状态',brand:'品牌换肤'};
   window.addEventListener('master-viewchange',e=>{if((e.detail==='l1'||e.detail==='l4')&&previousView!==e.detail&&!['l1','l4'].includes(previousView))origin=previousView;previousView=e.detail;['l1WorkspaceBack','l4WorkspaceBack'].forEach(id=>{$(id).dataset.tip='返回'+labels[origin];$(id).setAttribute('aria-label','返回'+labels[origin]);});});
   ['l1WorkspaceBack','l4WorkspaceBack'].forEach(id=>$(id).addEventListener('click',()=>switchView(origin)));
   $('l3DetailOpenCanvas').addEventListener('click',()=>{const item=state.items.find(i=>i.id===detailId);state.l1ResourceAsset=item?.asset;document.querySelector('#pane-l1 .active-crumb').textContent=item?.name||'未命名';bindAssetSlots();switchView('l1');showL1Frame('已从资源详情打开画布');});
@@ -2067,16 +2161,13 @@ function applyMasterTheme(theme,notify=true){
   let rows=[{id:1,name:'春季主视觉',type:'设计稿',status:'待审阅',date:'2026-12-09'},{id:2,name:'浅色浮岛视觉规范',type:'设计稿',status:'已完成',date:'2026-12-09'},{id:3,name:'商品精修棚拍方案',type:'图片',status:'已完成',date:'2026-12-08'},{id:4,name:'桌面背景材质包',type:'素材',status:'草稿',date:'2026-12-07'}];
   const selected=new Set(),tasks=[{id:1,name:'规范文档整理',status:'done',progress:100},{id:2,name:'示例文件同步',status:'failed',progress:30}];
   let taskId=3,taskTimer=null,fallbackMode='empty',savedSettings=null;
-  function isDesktop(){return $('pane-desktop').classList.contains('active');}
+  function isCore(){return $('pane-core').classList.contains('active');}
   function expanded(el,on){el.classList.toggle('open',on);el.setAttribute('aria-hidden',String(!on));el.inert=!on;}
-  function notice(text,type='success'){
-    $('extToastText').textContent=text;$('extToastDot').className='dot dot-'+type;
-    $('extToast').classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('extToast').classList.remove('show'),2200);
-  }
+  function notice(text,type='success'){showToast(text,type);}
   function syncFloating(){
-    const visible=isDesktop();$('extTaskDock').hidden=!visible;$('extBatchBar').hidden=!visible;
+    const visible=isCore();$('extTaskDock').hidden=!visible;$('extBatchBar').hidden=!visible;
     const batch=visible&&selected.size>0;$('extBatchBar').classList.toggle('visible',batch);$('extBatchBar').setAttribute('aria-hidden',String(!batch));$('extBatchBar').inert=!batch;
-    if(!visible){expanded($('extContextMenu'),false);expanded($('extTaskPopover'),false);$('extTaskPill').setAttribute('aria-expanded','false');}
+    if(!visible){closeContext();expanded($('extTaskPopover'),false);$('extTaskPill').setAttribute('aria-expanded','false');}
   }
   window.addEventListener('master-viewchange',e=>{modelOpen(false);closeAllMenus();syncFloating();history.replaceState(null,'','#'+e.detail);});
   function settingsPane(name){document.querySelectorAll('[data-ext-pane]').forEach(p=>p.classList.toggle('active',p.dataset.extPane===name));document.querySelectorAll('[data-ext-setting]').forEach(b=>{const on=b.dataset.extSetting===name;b.classList.toggle('active',on);b.setAttribute('aria-pressed',String(on));});}
@@ -2088,34 +2179,45 @@ function applyMasterTheme(theme,notify=true){
   $('extModelSelect').addEventListener('click',e=>{e.stopPropagation();const b=e.target.closest('[data-ext-model]');if(b){setModel(b.dataset.extModel);modelOpen(false);$('extModelTrigger').focus();}else if(e.target.closest('.select-trigger')){const on=!$('extModelSelect').classList.contains('open');closeAllMenus($('extModelSelect'));modelOpen(on);}});
   $('extModelSelect').addEventListener('keydown',e=>{const opts=[...$('extModelSelect').querySelectorAll('[data-ext-model]')];if(e.key==='Escape'){e.stopPropagation();modelOpen(false);$('extModelTrigger').focus();}else if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();modelOpen(true);let i=opts.indexOf(document.activeElement);i=e.key==='ArrowDown'?(i+1)%opts.length:(i<0?opts.length-1:(i+opts.length-1)%opts.length);opts[i].focus();}});
   ['extAutoSave','extKeepHistory'].forEach(id=>$(id).addEventListener('click',()=>{const on=!$(id).classList.contains('on');$(id).classList.toggle('on',on);$(id).setAttribute('aria-checked',String(on));}));
-  function readSettings(){return {key:$('extKeyInput').value,model:$('extModelSelect').querySelector('.ext-select-value').textContent,directory:$('extDirectory').value,auto:$('extAutoSave').classList.contains('on'),history:$('extKeepHistory').classList.contains('on')};}
-  function loadSettings(s){$('extKeyInput').value=s.key;setModel(s.model);$('extDirectory').value=s.directory;[['extAutoSave',s.auto],['extKeepHistory',s.history]].forEach(([id,on])=>{$(id).classList.toggle('on',on);$(id).setAttribute('aria-checked',String(on));});}
+  function runtimeNumber(id,maximum,fallback){
+    const input=$(id),number=Number(input.value);
+    const value=input.value.trim()&&Number.isFinite(number)?Math.min(maximum,Math.max(1,Math.round(number))):fallback;
+    input.value=String(value);return value;
+  }
+  [['extRequestTimeout',300,60],['extConcurrency',16,3]].forEach(([id,max,fallback])=>$(id).addEventListener('blur',()=>runtimeNumber(id,max,fallback)));
+  function readSettings(){return {key:$('extKeyInput').value,model:$('extModelSelect').querySelector('.ext-select-value').textContent,directory:$('extDirectory').value,timeout:runtimeNumber('extRequestTimeout',300,60),concurrency:runtimeNumber('extConcurrency',16,3),auto:$('extAutoSave').classList.contains('on'),history:$('extKeepHistory').classList.contains('on')};}
+  function loadSettings(s){$('extKeyInput').value=s.key;setModel(s.model);$('extDirectory').value=s.directory;$('extRequestTimeout').value=s.timeout??60;$('extConcurrency').value=s.concurrency??3;[['extAutoSave',s.auto],['extKeepHistory',s.history]].forEach(([id,on])=>{$(id).classList.toggle('on',on);$(id).setAttribute('aria-checked',String(on));});}
   savedSettings=readSettings();
   $('extDirectorySwitch').addEventListener('click',()=>{$('extDirectory').value=$('extDirectory').value.endsWith('归档')?'E:\\设计资料':'E:\\设计资料\\归档';notice('已切换示例目录');});
   $('extThemeToggle').addEventListener('click',()=>applyMasterTheme(document.documentElement.dataset.theme==='S1'?'S2':'S1'));
   function closeModalPreview(){
     if(!modal)return;const previous=modal;expanded(previous,false);modal=null;
-    if(previous.id==='extSettingsBackdrop'){$('extSettingsHost').append($('extSettingsFrame'));$('extSettingsFrame').removeAttribute('role');$('extSettingsFrame').removeAttribute('aria-modal');$('extSettingsClose').hidden=true;}
     document.querySelectorAll('.app-header,.console-subbar,.app-body').forEach(el=>el.inert=false);returnFocus?.focus({preventScroll:true});returnFocus=null;
   }
   function openModalPreview(el,focus){
-    if(modal)closeModalPreview();returnFocus=document.activeElement;modelOpen(false);closeAllMenus();expanded($('extContextMenu'),false);
+    if(modal)closeModalPreview();returnFocus=document.activeElement;modelOpen(false);closeAllMenus();closeContext();
     modal=el;expanded(el,true);document.querySelectorAll('.app-header,.console-subbar,.app-body').forEach(node=>node.inert=true);focus?.focus({preventScroll:true});
   }
-  function openSettings(){
-    $('extSettingsBackdrop').append($('extSettingsFrame'));$('extSettingsFrame').setAttribute('role','dialog');$('extSettingsFrame').setAttribute('aria-modal','true');$('extSettingsFrame').setAttribute('aria-label','工作台设置');$('extSettingsClose').hidden=false;
-    openModalPreview($('extSettingsBackdrop'),$('extSettingsClose'));
+  function openSettings(){switchView('l5');}
+  const productFields=name=>document.querySelectorAll('[data-product-field="'+name+'"]');
+  productFields('globalSettingsBtn').forEach(button=>button.addEventListener('click',openSettings));
+  function renderIdentity(name=''){
+    productFields('globalUserName').forEach(el=>el.textContent=name||'尚未登录');
+    productFields('globalLoginStart').forEach(el=>el.textContent=name?'退出演示':'登录演示');
+    productFields('globalAvatarInitial').forEach(el=>{el.textContent=name[0]||'';el.hidden=!name;});
+    productFields('globalUserIcon').forEach(el=>el.hidden=!!name);
   }
-  $('extSettingsLaunch').addEventListener('click',openSettings);$('globalSettingsBtn').addEventListener('click',openSettings);
-  $('globalLoginStart').addEventListener('click',()=>{closeAllMenus();if(loggedIn){loggedIn=false;$('globalUserName').textContent='尚未登录';$('globalLoginStart').textContent='登录演示';$('globalAvatarInitial').hidden=true;$('globalUserIcon').hidden=false;notice('已退出演示身份');}else openModalPreview($('extLoginModal'),$('extLoginName'));});
-  $('extLoginConfirm').addEventListener('click',()=>{const name=$('extLoginName').value.trim();if(!name)return $('extLoginName').focus();loggedIn=true;$('globalUserName').textContent=name;$('globalLoginStart').textContent='退出演示';$('globalAvatarInitial').textContent=name[0];$('globalAvatarInitial').hidden=false;$('globalUserIcon').hidden=true;closeModalPreview();notice('已使用演示身份');});
+  productFields('globalLoginStart').forEach(button=>button.addEventListener('click',()=>{
+    closeAllMenus();if(loggedIn){loggedIn=false;renderIdentity();notice('已退出演示身份');}
+    else openModalPreview($('extLoginModal'),$('extLoginName'));
+  }));
+  $('extLoginConfirm').addEventListener('click',()=>{const name=$('extLoginName').value.trim();if(!name)return $('extLoginName').focus();loggedIn=true;renderIdentity(name);closeModalPreview();notice('已使用演示身份');});
   $('extSettingsSave').addEventListener('click',()=>{savedSettings=readSettings();closeModalPreview();notice('演示设置已保存');});
   $('extSettingsCancel').addEventListener('click',()=>{loadSettings(savedSettings);closeModalPreview();notice('已撤销表单修改');});
-  $('extSettingsReset').addEventListener('click',()=>{loadSettings({key:'demo-local-preview-key',model:'DeepSeek-V3',directory:'E:\\设计资料',auto:true,history:true});settingsPane('model');notice('已恢复演示默认值');});
+  $('extSettingsReset').addEventListener('click',()=>{loadSettings({key:'demo-local-preview-key',model:'DeepSeek-V3',timeout:60,concurrency:3,directory:'E:\\设计资料',auto:true,history:true});settingsPane('model');notice('已恢复演示默认值');});
   document.querySelectorAll('[data-ext-close]').forEach(b=>b.addEventListener('click',closeModalPreview));
   document.querySelectorAll('#showcaseOverlays .modal-backdrop').forEach(el=>el.addEventListener('click',e=>{if(e.target===el)closeModalPreview();}));
-  function askDanger(title,action){$('extDangerTitle').textContent=title;dangerAction=action;openModalPreview($('extDangerModal'),$('extDangerModal').querySelector('.btn-secondary'));}
-  $('extDangerConfirm').addEventListener('click',()=>{const action=dangerAction;dangerAction=()=>{};closeModalPreview();action();});
+  function askDanger(title,action){requestDelete(title,action);}
   $('extDangerLaunch').addEventListener('click',()=>askDanger('删除示例项目？',()=>notice('示例项目已删除')));
   document.querySelectorAll('[data-ext-toast]').forEach(b=>b.addEventListener('click',()=>{const t=b.dataset.extToast;notice(({success:'设置已保存',warn:'存在同名示例文件',danger:'演示连接失败，请重试'})[t],t);}));
   document.querySelectorAll('[data-ext-notice]').forEach(b=>b.addEventListener('click',()=>notice(b.dataset.extNotice)));
@@ -2127,11 +2229,16 @@ function applyMasterTheme(theme,notify=true){
   $('extDropzone').addEventListener('dragleave',()=>$('extDropzone').classList.remove('drag-over'));
   $('extDropzone').addEventListener('drop',e=>{e.preventDefault();$('extDropzone').classList.remove('drag-over');addFiles(e.dataTransfer.files);});
   $('extFileList').addEventListener('click',e=>{const b=e.target.closest('[data-ext-remove-file]');if(b){files=files.filter(f=>f.id!==Number(b.dataset.extRemoveFile));renderFiles();}});
+  function closeContext(restoreFocus=false){
+    const wasOpen=$('extContextMenu').classList.contains('open');
+    expanded($('extContextMenu'),false);
+    if(wasOpen&&restoreFocus&&contextTarget?.isConnected)contextTarget.focus({preventScroll:true});
+  }
   function openContext(card,x,y){contextTarget=card;expanded($('extContextMenu'),true);const menu=$('extContextMenu');menu.style.left=Math.max(12,Math.min(x,innerWidth-menu.offsetWidth-12))+'px';menu.style.top=Math.max(12,Math.min(y,innerHeight-menu.offsetHeight-12))+'px';}
   $('extContextCards').addEventListener('contextmenu',e=>{const card=e.target.closest('[data-ext-context]');if(card){e.preventDefault();openContext(card,e.clientX,e.clientY);}});
   $('extContextCards').addEventListener('keydown',e=>{const card=e.target.closest('[data-ext-context]');if(card&&(e.key==='ContextMenu'||(e.shiftKey&&e.key==='F10'))){e.preventDefault();const r=card.getBoundingClientRect();openContext(card,r.left+16,r.bottom+4);$('extContextMenu').querySelector('button').focus();}});
   $('extContextTrigger').addEventListener('click',e=>{e.stopPropagation();const card=$('extContextCards').querySelector('[data-ext-context]');if(!card)return notice('暂无示例项目','warn');const r=e.currentTarget.getBoundingClientRect();openContext(card,r.right-196,r.bottom+8);});
-  $('extContextMenu').addEventListener('click',e=>{const b=e.target.closest('[data-ext-context-act]');if(!b||!contextTarget)return;const card=contextTarget;expanded($('extContextMenu'),false);
+  $('extContextMenu').addEventListener('click',e=>{const b=e.target.closest('[data-ext-context-act]');if(!b||!contextTarget)return;const card=contextTarget;closeContext(true);
     if(b.dataset.extContextAct==='delete')askDanger('删除 '+card.dataset.extContext+'？',()=>{card.remove();notice('示例项目已删除');});
     if(b.dataset.extContextAct==='copy'){const copy=card.cloneNode(true),name=card.dataset.extContext.replace(/(\.[^.]+)$/,' 副本$1');copy.dataset.extContext=name;copy.querySelector('.truncate').textContent=name;card.after(copy);notice('已创建示例副本');}
     if(b.dataset.extContextAct==='rename'){const label=card.querySelector('.truncate'),input=document.createElement('input');input.className='input';input.value=card.dataset.extContext;label.replaceWith(input);input.focus();input.select();let done=false;const finish=save=>{if(done)return;done=true;const name=save&&input.value.trim()?input.value.trim():card.dataset.extContext;card.dataset.extContext=name;label.textContent=name;input.replaceWith(label);card.focus();};input.addEventListener('keydown',ev=>{if(ev.key==='Enter')finish(true);if(ev.key==='Escape'){ev.stopPropagation();finish(false);}});input.addEventListener('blur',()=>finish(true));}
@@ -2181,18 +2288,18 @@ function applyMasterTheme(theme,notify=true){
   $('normDensity').addEventListener('click',e=>{const b=e.target.closest('[data-norm-density]');if(!b)return;$('normList').classList.toggle('compact',b.dataset.normDensity==='compact');$('normDensity').querySelectorAll('button').forEach(o=>{const on=o===b;o.classList.toggle('active',on);o.setAttribute('aria-pressed',String(on));});});
   $('normTableBody').addEventListener('click',e=>{const b=e.target.closest('[data-norm-act]');if(!b)return;const row=normRows.find(r=>r.id===Number(b.dataset.id));if(b.dataset.normAct==='copy'){normRows.push({...row,id:normId++,name:row.name+' 副本'});renderNorm();}else if(b.dataset.normAct==='delete')askDanger('删除此规范示例？',()=>{normRows=normRows.filter(r=>r!==row);renderNorm();});else{const text=b.closest('.l3-row').querySelector('.l3-title-cell .truncate'),input=document.createElement('input');input.className='input';input.value=row.name;text.replaceWith(input);input.focus();input.select();let done=false;const finish=save=>{if(done)return;done=true;if(save&&input.value.trim())row.name=input.value.trim();renderNorm();};input.addEventListener('blur',()=>finish(true));input.addEventListener('keydown',ev=>{if(ev.key==='Enter')finish(true);if(ev.key==='Escape'){ev.stopPropagation();finish(false);}});}});
   document.querySelectorAll('[data-rule-swatch]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-rule-swatch]').forEach(o=>o.setAttribute('aria-pressed',String(o===b)));notice('调色盘：'+rootToken('--swatch-'+b.dataset.ruleSwatch));}));
-  document.addEventListener('click',e=>{if(!e.target.closest('#extModelSelect'))modelOpen(false);if(!e.target.closest('#extContextMenu')&&!e.target.closest('#extContextTrigger'))expanded($('extContextMenu'),false);if(!e.target.closest('#extTaskDock,#extTaskLaunch,#extTaskStart,#extBatchExport'))taskOpen(false);});
+  document.addEventListener('click',e=>{if(!e.target.closest('#extModelSelect'))modelOpen(false);if(!e.target.closest('#extContextMenu')&&!e.target.closest('#extContextTrigger'))closeContext();if(!e.target.closest('#extTaskDock,#extTaskLaunch,#extTaskStart,#extBatchExport'))taskOpen(false);});
   document.addEventListener('keydown',e=>{
-    if(e.key==='Escape'){if(modal){e.preventDefault();closeModalPreview();}modelOpen(false);expanded($('extContextMenu'),false);taskOpen(false);}
+    if(e.key==='Escape'){if(modal){e.preventDefault();closeModalPreview();}modelOpen(false);closeContext(true);taskOpen(false);}
     if(modal&&e.key==='Tab'){const focusable=[...modal.querySelectorAll('button,input,textarea,select,[tabindex="0"]')].filter(el=>el.offsetWidth>0&&!el.disabled&&!el.closest('[inert],[hidden]'));if(!focusable.length)return;const first=focusable[0],last=focusable.at(-1);if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}}
   });
-  window.addEventListener('resize',()=>expanded($('extContextMenu'),false));
+  window.addEventListener('resize',()=>closeContext());
   renderFiles();renderBatch();renderTasks();renderNorm();
-  const aliases={'l5/core':'l5','l5/desktop':'desktop','l5/rules':'rules'};
+  const aliases={'l5/core':'core','l5/desktop':'core',desktop:'core','l5/rules':'rules'};
   function routeFromHash(){const requested=location.hash.slice(1),view=aliases[requested]||requested;switchView(CONSOLE_GROUPS.some(group=>group.items.some(([id])=>id===view))?view:'l1');}
   window.addEventListener('hashchange',routeFromHash);routeFromHash();
   document.body.dataset.showcaseReady='true';
-  window.MASTER_SHOWCASE={openSettings,closeModal:closeModalPreview,state:()=>({section:({l5:'core',desktop:'desktop',rules:'rules'})[document.querySelector('.view-pane.active')?.id.slice(5)]||null,files:files.length,selected:selected.size,rows:rows.length,tasks:tasks.map(t=>({id:t.id,status:t.status,progress:t.progress})),modal:modal?.id||null})};
+  window.MASTER_SHOWCASE={openSettings,closeModal:closeModalPreview,state:()=>({section:({core:'core',l5:'settings',rules:'rules'})[document.querySelector('.view-pane.active')?.id.slice(5)]||null,files:files.length,selected:selected.size,rows:rows.length,tasks:tasks.map(t=>({id:t.id,status:t.status,progress:t.progress})),modal:modal?.id||null})};
 })();
 
 
@@ -2262,7 +2369,7 @@ function applyMasterTheme(theme,notify=true){
     Object.entries(scheme(root.dataset.theme)).forEach(([key,value])=>root.style.setProperty(key,value));
     root.style.setProperty('--brand-name',cssString(brand.name));root.style.setProperty('--brand-symbol',brand.logo?'""':'"UI"');
     root.style.setProperty('--brand-logo',brand.logo?'url('+cssString(brand.logo.url)+')':'none');root.style.setProperty('--brand-logo-surface',brand.logo?'transparent':'var(--accent)');
-    document.querySelectorAll('.brand-system-title').forEach(el=>el.setAttribute('aria-label',brand.name));document.querySelector('.brand-badge').setAttribute('aria-label',brand.name+' Logo');
+    document.querySelectorAll('.brand-system-title').forEach(el=>el.setAttribute('aria-label',brand.name));document.querySelectorAll('.brand-badge').forEach(el=>el.setAttribute('aria-label',brand.name+' Logo'));
     document.title=brand.name+' · 设计系统控制台';
     if($('brandNameInput').value!==brand.name&&document.activeElement!==$('brandNameInput'))$('brandNameInput').value=brand.name;
     document.querySelectorAll('[data-brand-preset]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.brandPreset===brand.preset)));
