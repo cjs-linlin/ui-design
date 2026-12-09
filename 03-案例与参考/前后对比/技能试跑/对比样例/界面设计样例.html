@@ -1,0 +1,833 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>组件评审台</title>
+<style>
+:root {
+  color-scheme: light;
+  --surface: #ffffff;
+  --page: #f3f5f9;
+  --chrome: #ffffff;
+  --queue: #ffffff;
+  --ink: #212b3d;
+  --muted: #59657a;
+  --line: #dde3ed;
+  --control: #c5cedd;
+  --wash: #f1f4fa;
+  --hover: #f2f5fb;
+  --selected: #e9effe;
+  --accent: #2c52c7;
+  --on-accent: #ffffff;
+  --focus: #3b62d7;
+  --canvas: #f6f8fc;
+  --sample-ink: #253347;
+  --sample-muted: #59657a;
+  --sample-line: #c6d0e0;
+  --sample-bg: #ffffff;
+  --review-bg: #fff2d9;
+  --review-fg: #754a07;
+  --approved-bg: #e2f3e9;
+  --approved-fg: #245c40;
+  --revise-bg: #fae6e7;
+  --revise-fg: #882d35;
+  --radius: 8px;
+  --row-height: 60px;
+  font-family: "Segoe UI Variable Text", "Segoe UI", "PingFang SC", "Microsoft YaHei UI", sans-serif;
+  font-size: 14px;
+  line-height: 1.48;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+  min-height: 100dvh;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  accent-color: var(--accent);
+}
+button, input, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+button:disabled { cursor: default; }
+button, input, textarea { min-width: 0; }
+button:focus-visible, input:focus-visible, textarea:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+::selection { background: var(--selected); color: var(--ink); }
+svg { width: 18px; height: 18px; display: block; fill: currentColor; flex: none; }
+.sprite { position: absolute; width: 0; height: 0; pointer-events: none; }
+h1, h2, h3, p, ul { margin: 0; }
+.app-header {
+  min-height: 54px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 7px 22px;
+  background: var(--chrome);
+  border-bottom: 1px solid var(--line);
+}
+.app-header h1, .header-end, .release { display: flex; align-items: center; gap: 9px; }
+.app-header h1 { font-size: 16px; font-weight: 700; }
+.mark { display: grid; place-items: center; background: var(--accent); color: var(--on-accent); width: 30px; height: 30px; border-radius: 8px; flex: none; }
+.release { font-size: 12px; color: var(--muted); white-space: nowrap; }
+.release span, .index, .item-meta, #queue-count { font-variant-numeric: tabular-nums; }
+.icon-button { display: grid; place-items: center; border: 0; background: transparent; border-radius: 6px; width: 36px; height: 36px; padding: 0; }
+.icon-button:hover { background: var(--hover); }
+
+.workbench {
+  display: grid;
+  grid-template-columns: minmax(255px, .72fr) minmax(0, 1.28fr);
+  gap: 16px;
+  padding: 16px;
+  min-height: 0;
+}
+.queue, .inspection {
+  min-width: 0;
+  min-height: 0;
+  overflow: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--control) transparent;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+.queue { background: var(--queue); }
+.queue-head { padding: 16px 15px 12px; }
+.queue h2 { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 14px; margin-bottom: 12px; }
+#queue-count { color: var(--muted); font-weight: 500; font-size: 12px; }
+.search {
+  background: var(--surface);
+  border: 1px solid var(--control);
+  border-radius: 7px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-inline: 9px;
+  min-height: 39px;
+}
+.search svg { color: var(--muted); width: 17px; height: 17px; }
+.search input {
+  border: 0;
+  background: transparent;
+  flex: 1;
+  min-height: 35px;
+  padding: 0 4px;
+  border-radius: 4px;
+  width: 100%;
+}
+.search:focus-within { border-color: var(--focus); }
+.search input:focus-visible { outline-offset: -2px; }
+.search input::placeholder, textarea::placeholder, .demo-input::placeholder { color: var(--muted); opacity: 1; }
+kbd {
+  font: inherit;
+  display: grid;
+  place-items: center;
+  border-radius: 4px;
+  border: 1px solid var(--line);
+  background: var(--wash);
+  color: var(--muted);
+  width: 19px;
+  height: 21px;
+  flex: none;
+}
+.filters, .sample-variants { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
+.filters { margin-top: 10px; }
+.filters button, .sample-variants button {
+  font-size: 12px;
+  padding: 4px 8px;
+  min-height: 32px;
+  background: transparent;
+  color: var(--muted);
+  border: 1px solid transparent;
+  border-radius: 5px;
+  white-space: nowrap;
+}
+.filters button:hover, .sample-variants button:hover { background: var(--hover); }
+.filters button[aria-pressed="true"], .sample-variants button[aria-pressed="true"] {
+  background: var(--selected);
+  color: var(--ink);
+  font-weight: 650;
+}
+.queue-labels { display: none; }
+.record-list { list-style: none; padding: 0 9px 10px; display: grid; gap: 2px; }
+.record {
+  display: grid;
+  grid-template-columns: 35px minmax(0,1fr) auto;
+  gap: 9px;
+  width: 100%;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  text-align: left;
+  align-items: center;
+  min-height: var(--row-height);
+  padding: 6px 8px;
+}
+.record:hover { background: var(--hover); }
+.record[aria-current="true"] { background: var(--selected); }
+.record-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 7px;
+  display: grid;
+  place-items: center;
+  background: var(--wash);
+  color: var(--ink);
+}
+.record-icon svg { width: 18px; height: 18px; }
+.record-main { min-width: 0; display: grid; gap: 2px; }
+.record-main strong { font-size: 13px; font-weight: 670; }
+.index { color: var(--muted); font-size: 11px; white-space: nowrap; }
+.status {
+  color: var(--review-fg);
+  background: var(--review-bg);
+  font-weight: 620;
+  font-size: 11px;
+  padding: 3px 7px;
+  border-radius: 5px;
+  white-space: nowrap;
+}
+.status[data-value="approved"] { background: var(--approved-bg); color: var(--approved-fg); }
+.status[data-value="revise"] { background: var(--revise-bg); color: var(--revise-fg); }
+.queue-empty { padding: 35px 13px; display: grid; justify-items: center; gap: 12px; text-align: center; }
+.queue-empty > svg { width: 26px; height: 26px; color: var(--muted); }
+.queue-empty strong { font-size: 13px; font-weight: 610; }
+.empty-detail { color: var(--muted); text-align: center; padding: 45px 14px; }
+
+.inspection-content {
+  min-height: 100%;
+  display: grid;
+  grid-template-rows: auto minmax(170px,1fr) auto auto;
+  gap: 16px;
+  padding: 21px 22px;
+}
+.item-head { min-width: 0; }
+.item-meta { display: flex; flex-wrap: wrap; gap: 4px 12px; color: var(--muted); font-size: 12px; }
+.item-title { margin: 4px 0 5px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; }
+.item-title h2 { font-weight: 720; font-size: 23px; line-height: 1.26; }
+.item-head > p { color: var(--muted); font-size: 13px; }
+.specimen {
+  position: relative;
+  display: grid;
+  grid-template-rows: auto minmax(50px,1fr) auto;
+  background: var(--canvas);
+  color: var(--sample-ink);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  min-height: 172px;
+  padding: 12px;
+}
+.specimen-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 3px 8px;
+}
+.specimen-head h3, .acceptance h3 { font-size: 13px; font-weight: 680; }
+.sample-variants button { color: var(--sample-muted); }
+.sample-point { display: grid; place-items: center; min-width: 0; padding: 12px 4px; }
+
+.demo-scene { width: min(100%, 367px); }
+.example-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--sample-line);
+}
+.example-toolbar strong { font-size: 13px; font-weight: 690; }
+.example-toolbar .demo-button { min-height: 34px; font-size: 12px; padding: 5px 8px; }
+#example-results { list-style: none; padding: 0; }
+#example-results li {
+  min-height: 29px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 3px 10px;
+  font-size: 12px;
+  line-height: 1.35;
+  padding-block: 5px;
+}
+#example-results li + li { border-top: 1px solid color-mix(in srgb, var(--sample-line) 50%, transparent); }
+.example-state { display: flex; align-items: center; gap: 5px; color: var(--sample-muted); }
+.example-state svg { width: 13px; height: 13px; }
+
+.sample-note { color: var(--sample-muted); text-align: center; font-size: 12px; }
+.demo-button, .demo-input {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 42px;
+  border: 1px solid var(--sample-line);
+  border-radius: 7px;
+  padding: 8px 13px;
+  background: var(--sample-bg);
+  color: var(--sample-ink);
+  max-width: 100%;
+  white-space: nowrap;
+}
+.demo-button svg { width: 17px; height: 17px; }
+.demo-button:hover:not(:disabled), .demo-button[aria-pressed="true"], .demo-button[aria-expanded="true"] { filter: brightness(.95); }
+.demo-button:disabled, .demo-input:disabled { opacity: .56; }
+.demo-input { width: min(240px, 100%); }
+.demo-input::placeholder { color: var(--sample-muted); }
+.acceptance { display: grid; gap: 6px; }
+.acceptance ul { list-style: none; padding: 0; color: var(--muted); display: grid; gap: 4px; }
+.acceptance li { display: flex; align-items: center; gap: 7px; font-size: 13px; }
+.acceptance li svg { width: 15px; height: 15px; color: var(--accent); }
+#review-note { color: var(--revise-fg); background: var(--revise-bg); padding: 7px 9px; border-radius: 6px; overflow-wrap: anywhere; }
+.approval, .dialog-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
+.primary, .secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  border-radius: 7px;
+  min-height: 40px;
+  padding: 7px 12px;
+  font-weight: 640;
+  font-size: 13px;
+  line-height: 1.2;
+}
+.primary { border: 1px solid transparent; background: var(--accent); color: var(--on-accent); }
+.secondary { border: 1px solid var(--control); background: var(--surface); color: var(--ink); }
+.primary:not(:disabled):hover { filter: brightness(.93); }
+.secondary:not(:disabled):hover { background: var(--hover); }
+.primary:disabled, .secondary:disabled { opacity: .62; }
+.primary[aria-busy="true"] > svg { display: none; }
+.primary[aria-busy="true"]::before {
+  content: "";
+  width: 14px;
+  height: 14px;
+  border: 2px solid currentColor;
+  border-inline-end-color: transparent;
+  border-radius: 50%;
+  animation: spin .7s linear infinite;
+  flex: none;
+}
+@keyframes spin { to { transform: rotate(1turn); } }
+
+.specimen-menu, dialog {
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--control);
+  border-radius: 10px;
+}
+.specimen-menu {
+  position: fixed;
+  inset: auto;
+  margin: 0;
+  width: 194px;
+  max-width: calc(100vw - 20px);
+  padding: 7px;
+  box-shadow: 0 9px 24px #151b3021;
+}
+.specimen-menu[data-above="true"] { translate: 0 -100%; }
+.specimen-menu label {
+  display: flex;
+  align-items: center;
+  min-height: 38px;
+  gap: 7px;
+  padding-inline: 4px;
+  border-radius: 5px;
+}
+.specimen-menu label:hover { background: var(--hover); }
+.specimen-menu input { width: 16px; height: 16px; }
+.specimen-menu button { min-height: 34px; margin-top: 4px; width: 100%; }
+dialog { width: min(390px, calc(100% - 28px)); padding: 18px; }
+dialog::backdrop { background: #11182766; }
+dialog form { display: grid; gap: 9px; }
+dialog h2 { font-size: 17px; margin-bottom: 3px; }
+dialog label { color: var(--muted); font-size: 13px; }
+textarea { width: 100%; background: var(--surface); border: 1px solid var(--control); border-radius: 6px; padding: 8px; resize: vertical; }
+#change-error { color: var(--revise-fg); font-size: 13px; }
+.dialog-actions { margin-top: 6px; }
+.toast {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  position: fixed;
+  z-index: 3;
+  left: 15px;
+  bottom: 15px;
+  max-width: calc(100% - 30px);
+  padding: 10px 13px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 8px 22px #1c23481a;
+  font-size: 13px;
+}
+.toast svg { color: var(--approved-fg); }
+
+@media (min-width: 690px) {
+  body { height: 100dvh; overflow: hidden; }
+}
+@media (min-width: 690px) and (max-width: 800px) {
+  .workbench { gap: 9px; padding: 9px; grid-template-columns: minmax(246px, .8fr) minmax(0, 1.2fr); }
+  .inspection-content { padding: 17px 15px; }
+}
+@media (max-width: 689px) {
+  .workbench { grid-template-columns: minmax(0,1fr); gap: 10px; padding: 10px; align-content: start; }
+  .app-header { padding-inline: 12px; }
+  .queue { max-height: 340px; }
+  .record { min-height: 49px; }
+  .inspection-content { padding: 15px; gap: 14px; }
+  .filters button, .sample-variants button, .primary, .secondary { min-height: 44px; }
+  .search, .search input, .example-toolbar .demo-button, .demo-button, .demo-input,
+  .specimen-menu label, .specimen-menu button { min-height: 44px; }
+  .reset { width: 44px; height: 44px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .primary[aria-busy="true"]::before { animation: none; border-inline-end-color: currentColor; }
+}
+:root {
+  --proof-paper: #fdfcff;
+  --index-tray: #f0eff7;
+  --proof-board: #24213c;
+  --proof-action: #543bb4;
+  --surface: var(--proof-paper);
+  --queue: var(--index-tray);
+  --chrome: #f8f7fc;
+  --page: var(--proof-paper);
+  --ink: #29243a;
+  --muted: #5b5571;
+  --line: #e3deee;
+  --control: #c9c0dc;
+  --wash: #eae6f5;
+  --hover: #eae5f7;
+  --selected: #e0d9f5;
+  --accent: var(--proof-action);
+  --focus: #6350b5;
+  --canvas: var(--proof-board);
+  --sample-ink: #f1edff;
+  --sample-muted: #d0c7ea;
+  --sample-line: #7e71a1;
+  --sample-bg: #34294f;
+  --row-height: 56px;
+}
+.workbench { grid-template-columns: minmax(250px, .55fr) minmax(0,1.45fr); padding: 0; gap: 0; }
+.queue, .inspection { border: 0; border-radius: 0; }
+.queue-head { padding: 16px 14px 11px; }
+.record-list { padding-inline: 10px; }
+.record { grid-template-columns: 30px minmax(0,1fr) auto; }
+.record-icon { width: 29px; height: 29px; background: transparent; }
+.record .status { background: transparent; padding-inline: 2px; }
+.inspection-content { gap: 16px; padding: clamp(16px, 3vw, 38px); padding-bottom: 20px; }
+.item-title h2 { font-size: 25px; }
+.specimen {
+  border: 0;
+  border-radius: 11px;
+  --focus: #c5bbfe;
+  outline: 1px solid #190f282c;
+  outline-offset: -1px;
+  padding: 15px 17px;
+}
+.sample-variants button:is(:hover, [aria-pressed="true"]) { color: #fff; background: #494062; }
+.demo-button { box-shadow: 0 6px 15px #15112760; }
+.acceptance ul { gap: 5px; }
+@media(max-width:689px) {
+  .workbench { grid-template-columns: minmax(0,1fr); }
+  .inspection-content { padding: 14px; }
+}
+</style>
+</head>
+<body data-variant="interface">
+<!--
+Phosphor Icons — https://github.com/phosphor-icons/core
+Selected regular and duotone SVGs, embedded as symbols.
+MIT License
+
+Copyright (c) 2023 Phosphor Icons
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+-->
+<svg xmlns="http://www.w3.org/2000/svg" class="sprite" aria-hidden="true">
+  <symbol id="i-stack-simple" viewBox="0 0 256 256"><path d="M12,111l112,64a8,8,0,0,0,7.94,0l112-64a8,8,0,0,0,0-13.9l-112-64a8,8,0,0,0-7.94,0l-112,64A8,8,0,0,0,12,111ZM128,49.21,223.87,104,128,158.79,32.13,104ZM246.94,140A8,8,0,0,1,244,151L132,215a8,8,0,0,1-7.94,0L12,151A8,8,0,0,1,20,137.05l108,61.74,108-61.74A8,8,0,0,1,246.94,140Z"/></symbol>
+  <symbol id="i-magnifying-glass" viewBox="0 0 256 256"><path d="M229.66,218.34l-50.07-50.06a88.11,88.11,0,1,0-11.31,11.31l50.06,50.07a8,8,0,0,0,11.32-11.32ZM40,112a72,72,0,1,1,72,72A72.08,72.08,0,0,1,40,112Z"/></symbol>
+  <symbol id="i-table" viewBox="0 0 256 256"><path d="M224,48H32a8,8,0,0,0-8,8V192a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A8,8,0,0,0,224,48ZM40,112H80v32H40Zm56,0H216v32H96ZM216,64V96H40V64ZM40,160H80v32H40Zm176,32H96V160H216v32Z"/></symbol>
+  <symbol id="i-sliders-horizontal" viewBox="0 0 256 256"><path d="M40,88H73a32,32,0,0,0,62,0h81a8,8,0,0,0,0-16H135a32,32,0,0,0-62,0H40a8,8,0,0,0,0,16Zm64-24A16,16,0,1,1,88,80,16,16,0,0,1,104,64ZM216,168H199a32,32,0,0,0-62,0H40a8,8,0,0,0,0,16h97a32,32,0,0,0,62,0h17a8,8,0,0,0,0-16Zm-48,24a16,16,0,1,1,16-16A16,16,0,0,1,168,192Z"/></symbol>
+  <symbol id="i-check" viewBox="0 0 256 256"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></symbol>
+  <symbol id="i-check-circle" viewBox="0 0 256 256"><path d="M173.66,98.34a8,8,0,0,1,0,11.32l-56,56a8,8,0,0,1-11.32,0l-24-24a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35A8,8,0,0,1,173.66,98.34ZM232,128A104,104,0,1,1,128,24,104.11,104.11,0,0,1,232,128Zm-16,0a88,88,0,1,0-88,88A88.1,88.1,0,0,0,216,128Z"/></symbol>
+  <symbol id="i-warning-circle" viewBox="0 0 256 256"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,192a88,88,0,1,1,88-88A88.1,88.1,0,0,1,128,216Zm-8-80V80a8,8,0,0,1,16,0v56a8,8,0,0,1-16,0Zm20,36a12,12,0,1,1-12-12A12,12,0,0,1,140,172Z"/></symbol>
+  <symbol id="i-sidebar-simple" viewBox="0 0 256 256"><path d="M216,40H40A16,16,0,0,0,24,56V200a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A16,16,0,0,0,216,40ZM40,56H80V200H40ZM216,200H96V56H216V200Z"/></symbol>
+  <symbol id="i-arrow-counter-clockwise" viewBox="0 0 256 256"><path d="M224,128a96,96,0,0,1-94.71,96H128A95.38,95.38,0,0,1,62.1,197.8a8,8,0,0,1,11-11.63A80,80,0,1,0,71.43,71.39a3.07,3.07,0,0,1-.26.25L44.59,96H72a8,8,0,0,1,0,16H24a8,8,0,0,1-8-8V56a8,8,0,0,1,16,0V85.8L60.25,60A96,96,0,0,1,224,128Z"/></symbol>
+</svg>
+
+<header class="app-header">
+  <h1><span class="mark" aria-hidden="true"><svg><use href="#i-stack-simple"></use></svg></span>组件评审台</h1>
+  <div class="header-end">
+    <span class="release">组件库 <span>v0.9</span></span>
+    <button type="button" class="icon-button reset" id="reset" title="重置样例" aria-label="重置样例"><svg aria-hidden="true"><use href="#i-arrow-counter-clockwise"></use></svg></button>
+  </div>
+</header>
+
+<main class="workbench">
+  <section class="queue" aria-labelledby="queue-title">
+    <div class="queue-head">
+      <h2 id="queue-title">评审队列 <span id="queue-count"></span></h2>
+      <div class="search">
+        <svg aria-hidden="true"><use href="#i-magnifying-glass"></use></svg>
+        <input type="search" id="query" placeholder="搜索组件 / 编号" aria-label="搜索组件">
+        <kbd aria-hidden="true">/</kbd>
+      </div>
+      <div class="filters" id="filters" role="group" aria-label="评审状态">
+        <button type="button" data-status="all">全部</button>
+        <button type="button" data-status="review">待评审</button>
+        <button type="button" data-status="approved">已通过</button>
+        <button type="button" data-status="revise">需修改</button>
+      </div>
+    </div>
+    <div class="queue-labels" aria-hidden="true"><span>组件 / 版本</span><span>评审状态</span></div>
+    <ul class="record-list" id="record-list" aria-label="组件"></ul>
+    <div class="queue-empty" id="queue-empty" hidden>
+      <svg aria-hidden="true"><use href="#i-magnifying-glass"></use></svg>
+      <strong>没有匹配的组件</strong>
+      <button type="button" class="secondary" id="clear-filter">清空筛选</button>
+    </div>
+  </section>
+
+  <section class="inspection" aria-labelledby="item-title">
+    <div id="inspection-content" class="inspection-content">
+      <div class="item-head">
+        <div class="item-meta"><span id="item-id"></span><span id="item-version"></span><span class="item-family" id="item-family"></span></div>
+        <div class="item-title"><h2 id="item-title"></h2><span id="item-status"></span></div>
+        <p id="item-description"></p>
+      </div>
+
+      <div class="specimen" aria-labelledby="specimen-title">
+        <div class="specimen-head">
+          <h3 id="specimen-title">组件样张</h3>
+          <div class="sample-variants" role="group" aria-label="样张状态">
+            <button type="button" data-example="default" aria-pressed="true">默认</button>
+            <button type="button" data-example="disabled" aria-pressed="false">禁用</button>
+          </div>
+        </div>
+        <div class="sample-point" id="sample-point"></div>
+        <span class="sample-note" id="sample-note"></span>
+      </div>
+
+      <div class="acceptance">
+        <h3>验收要点</h3>
+        <ul id="checklist"></ul>
+        <p id="review-note" hidden></p>
+      </div>
+
+      <div class="approval">
+        <button type="button" class="secondary" id="request-changes">退回修改</button>
+        <button type="button" class="primary" id="approve"><svg aria-hidden="true"><use href="#i-check"></use></svg><span>通过评审</span></button>
+      </div>
+    </div>
+    <div class="empty-detail" id="empty-detail" hidden>选择一个组件开始评审。</div>
+  </section>
+</main>
+
+<div popover id="specimen-menu" class="specimen-menu" aria-label="筛选选项">
+  <label><input type="checkbox" value="enabled">启用时可见</label>
+  <label><input type="checkbox" value="keyboard">支持键盘</label>
+  <button type="button" id="done-filter" class="secondary">完成</button>
+</div>
+
+<dialog id="change-dialog" aria-labelledby="change-title">
+  <form id="change-form" novalidate>
+    <h2 id="change-title">退回修改</h2>
+    <label for="reason">修改原因</label>
+    <textarea id="reason" rows="3" placeholder="例如：按钮聚焦后边框不够清晰" aria-describedby="change-error" required></textarea>
+    <p id="change-error" role="alert" hidden>请填写需要修改的内容。</p>
+    <div class="dialog-actions">
+      <button type="button" class="secondary" id="cancel-change">取消</button>
+      <button type="submit" class="primary">确认退回</button>
+    </div>
+  </form>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-atomic="true" hidden><svg aria-hidden="true"><use href="#i-check-circle"></use></svg><span id="toast-text"></span></div>
+<script>
+(function () {
+  "use strict";
+
+  const records = [
+    {id:"UI-014", name:"筛选触发器", family:"列表 · 筛选", version:"v0.9.2", status:"review", icon:"sliders-horizontal", demo:"筛选状态", type:"filter", description:"在列表中按属性收窄范围。触发按钮显示已选条件数。", checks:["关闭后焦点回到触发按钮", "条件变更后更新按钮计数"]},
+    {id:"UI-020", name:"命令搜索框", family:"导航 · 搜索", version:"v0.9.1", status:"review", icon:"magnifying-glass", demo:"输入关键字", type:"search", description:"让键盘用户直接定位组件或操作。", checks:["键盘搜索可达", "空结果有明确说明"]},
+    {id:"UI-026", name:"轻量通知", family:"反馈 · 状态", version:"v0.8.4", status:"approved", icon:"check-circle", demo:"保存示例", type:"toast", description:"在不遮挡工作区的情况下确认操作已生效。", checks:["反馈包含实际动作", "辅助技术可读通知"]},
+    {id:"UI-031", name:"紧凑模式开关", family:"设置 · 偏好", version:"v0.8.3", status:"review", icon:"table", demo:"紧凑模式", type:"toggle", description:"为高频使用者节省纵向空间，呈现当前选中状态。", checks:["勾选状态清楚", "禁用状态阻止操作"]},
+    {id:"UI-036", name:"双栏切换按钮", family:"导航 · 布局", version:"v0.8.1", status:"revise", icon:"sidebar-simple", demo:"显示侧栏", type:"toggle", description:"临时展开工作区的详情栏。", checks:["按钮标签稳定", "状态与视觉表现一致"]},
+    {id:"UI-041", name:"错误提示条", family:"反馈 · 恢复", version:"v0.7.9", status:"approved", icon:"warning-circle", demo:"模拟失败", type:"error", description:"说明当前操作失败的原因，给出明确的重试入口。", checks:["错误能够重新操作", "错误信息可通过文字识别"]}
+  ];
+
+  const labels = {review:"待评审",approved:"已通过",revise:"需修改"};
+  const byId = (id) => document.getElementById(id);
+  const query = byId("query");
+  const list = byId("record-list");
+  const menu = byId("specimen-menu");
+  const dialog = byId("change-dialog");
+  const toast = byId("toast");
+  const pass = byId("approve");
+  const revise = byId("request-changes");
+  const statusButtons = [...byId("filters").querySelectorAll("button")];
+  const exampleButtons = [...document.querySelectorAll("[data-example]")];
+  const pending = new Set();
+  let selectedId = records[0].id;
+  let activeFilter = "all";
+  let exampleState = "default";
+  let exampleButton;
+  let confirmId;
+  let toastTimer;
+
+  const icon = (name) => '<svg aria-hidden="true"><use href="#i-' + name + '"></use></svg>';
+  const node = (markup) => {
+    const template = document.createElement("template");
+    template.innerHTML = markup.trim();
+    return template.content.firstElementChild;
+  };
+
+  function statusLabel(status) {
+    return '<span class="status" data-value="' + status + '">' + labels[status] + '</span>';
+  }
+
+  function render() {
+    const keyword = query.value.trim().toLocaleLowerCase();
+    const visible = records.filter((entry) => (activeFilter === "all" || entry.status === activeFilter) &&
+      [entry.name, entry.id, entry.family].some((value) => value.toLocaleLowerCase().includes(keyword)));
+    const nextId = visible.find((entry) => entry.id === selectedId)?.id || visible[0]?.id;
+    if (selectedId !== nextId) exampleState = "default";
+    selectedId = nextId;
+
+    list.replaceChildren(...visible.map((entry) => node(
+      '<li><button type="button" class="record" data-id="' + entry.id + '" aria-current="' + (entry.id === selectedId) + '">' +
+      '<span class="record-icon">' + icon(entry.icon) + '</span><span class="record-main"><strong>' + entry.name + '</strong>' +
+      '<span class="index">' + entry.id + ' <span aria-hidden="true">·</span> ' + entry.version + '</span></span>' +
+      statusLabel(entry.status) + '</button></li>'
+    )));
+    byId("queue-count").textContent = visible.length;
+    byId("queue-empty").hidden = Boolean(visible.length);
+    statusButtons.forEach((button) => button.setAttribute("aria-pressed", String(activeFilter === button.dataset.status)));
+    renderDetail();
+  }
+
+  function renderDetail() {
+    const entry = records.find((item) => item.id === selectedId);
+    byId("inspection-content").hidden = !entry;
+    byId("empty-detail").hidden = Boolean(entry);
+    if (!entry) return;
+
+    byId("item-id").textContent = entry.id;
+    byId("item-version").textContent = entry.version;
+    byId("item-family").textContent = entry.family;
+    byId("item-title").textContent = entry.name;
+    byId("item-status").innerHTML = statusLabel(entry.status);
+    byId("item-description").textContent = entry.description;
+    byId("checklist").replaceChildren(...entry.checks.map((check) => node('<li>' + icon("check") + '<span>' + check + '</span></li>')));
+    const note = byId("review-note");
+    note.hidden = !entry.note;
+    note.textContent = entry.note || "";
+    const busy = pending.has(entry.id);
+    pass.disabled = busy || entry.status === "approved";
+    pass.setAttribute("aria-busy", String(busy));
+    pass.querySelector("span").textContent = busy ? "正在通过" : entry.status === "approved" ? "已通过" : "通过评审";
+    revise.disabled = busy || entry.status === "revise";
+    renderExample(entry);
+  }
+
+  function updateSpecimenList() {
+    const selected = new Set([...menu.querySelectorAll("input:checked")].map((input) => input.value));
+    const examples = [
+      {name:"筛选触发器", enabled:true, keyboard:true},
+      {name:"角色选择器", enabled:true, keyboard:false},
+      {name:"批量编辑", enabled:false, keyboard:true}
+    ];
+    const matches = examples.filter((item) => [...selected].every((condition) => item[condition]));
+    byId("example-results").replaceChildren(...matches.map((item) => node(
+      '<li><span>' + item.name + '</span><span class="example-state">' +
+      icon(item.enabled ? "check-circle" : "warning-circle") +
+      (item.enabled ? "已启用" : "未启用") + '</span></li>'
+    )));
+  }
+
+  function renderExample(entry) {
+    if (menu.matches(":popover-open")) menu.hidePopover();
+    exampleButtons.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.example === exampleState)));
+    const area = byId("sample-point");
+    const note = byId("sample-note");
+    const disabled = exampleState === "disabled";
+    note.textContent = disabled ? "当前样张不可操作" : "可直接操作";
+    if (entry.type === "search") {
+      exampleButton = node('<input type="search" class="demo-input" aria-label="样张搜索" placeholder="' + entry.demo + '">');
+      exampleButton.addEventListener("input", () => {
+        const sought = exampleButton.value.trim();
+        note.textContent = sought ? (records.some((item) => item.name.includes(sought)) ? "找到匹配组件" : "未找到匹配组件") : "可直接操作";
+      });
+    } else {
+      exampleButton = node('<button type="button" class="demo-button">' + icon(entry.icon) + '<span></span></button>');
+      exampleButton.querySelector("span").textContent = entry.demo;
+      if (entry.type === "filter") {
+        menu.querySelectorAll("input").forEach((input) => { input.checked = false; });
+        exampleButton.setAttribute("aria-expanded","false");
+        exampleButton.setAttribute("aria-controls", menu.id);
+        exampleButton.addEventListener("click", (event) => {
+          menu.classList.toggle("from-keyboard", event.detail === 0);
+          if (menu.matches(":popover-open")) menu.hidePopover();
+          else {
+            const box = exampleButton.getBoundingClientRect();
+            const above = box.bottom + 175 > window.innerHeight && box.top > 175;
+            menu.dataset.above = String(above);
+            menu.style.left = Math.max(10, Math.min(box.left, window.innerWidth - 207)) + "px";
+            menu.style.top = (above ? box.top - 8 : box.bottom + 8) + "px";
+            menu.showPopover({source:exampleButton});
+          }
+        });
+      } else if (entry.type === "toggle") {
+        exampleButton.setAttribute("aria-pressed", "false");
+        exampleButton.addEventListener("click", () => {
+          const on = exampleButton.getAttribute("aria-pressed") === "false";
+          exampleButton.setAttribute("aria-pressed", String(on));
+          note.textContent = on ? "已开启" : "已关闭";
+        });
+      } else {
+        exampleButton.addEventListener("click", () => {
+          if (entry.type === "toast") announce("样例已保存");
+          else {
+            const retry = exampleButton.dataset.retry === "true";
+            note.textContent = retry ? "重试成功" : "保存失败 · 点击重试";
+            exampleButton.dataset.retry = String(!retry);
+            exampleButton.querySelector("span").textContent = retry ? entry.demo : "重试";
+          }
+        });
+      }
+    }
+    exampleButton.disabled = disabled;
+    if (entry.type === "filter") {
+      const scene = node('<div class="demo-scene"><div class="example-toolbar"><strong>可用组件</strong></div><ul id="example-results" aria-label="筛选结果"></ul></div>');
+      scene.querySelector(".example-toolbar").append(exampleButton);
+      area.replaceChildren(scene);
+      updateSpecimenList();
+    } else {
+      area.replaceChildren(exampleButton);
+    }
+  }
+
+  function announce(message) {
+    clearTimeout(toastTimer);
+    byId("toast-text").textContent = message;
+    toast.hidden = false;
+    toastTimer = setTimeout(() => { toast.hidden = true; }, 3100);
+  }
+
+  byId("filters").addEventListener("click", (event) => {
+    const target = event.target.closest("[data-status]");
+    if (!target) return;
+    activeFilter = target.dataset.status;
+    render();
+  });
+  query.addEventListener("input", render);
+  list.addEventListener("click", (event) => {
+    const target = event.target.closest("[data-id]");
+    if (!target) return;
+    selectedId = target.dataset.id;
+    exampleState = "default";
+    render();
+    list.querySelector('[data-id="' + selectedId + '"]').focus({preventScroll:true});
+  });
+  byId("clear-filter").addEventListener("click", () => {
+    query.value = "";
+    activeFilter = "all";
+    render();
+    query.focus();
+  });
+  byId("reset").addEventListener("click", () => location.reload());
+  exampleButtons.forEach((button) => button.addEventListener("click", () => {
+    exampleState = button.dataset.example;
+    renderDetail();
+  }));
+
+  menu.addEventListener("change", () => {
+    const count = menu.querySelectorAll("input:checked").length;
+    exampleButton.querySelector("span").textContent = count ? "筛选状态 (" + count + ")" : "筛选状态";
+    updateSpecimenList();
+  });
+  menu.addEventListener("toggle", () => {
+    if (exampleButton.hasAttribute("aria-expanded")) exampleButton.setAttribute("aria-expanded", String(menu.matches(":popover-open")));
+  });
+  byId("done-filter").addEventListener("click", () => {
+    menu.hidePopover();
+    exampleButton.focus();
+  });
+
+  pass.addEventListener("click", () => {
+    const entry = records.find((item) => item.id === selectedId);
+    pending.add(entry.id);
+    renderDetail();
+    setTimeout(() => {
+      entry.status = "approved";
+      entry.note = "";
+      pending.delete(entry.id);
+      announce(entry.name + "已通过评审");
+      render();
+    }, 560);
+  });
+  revise.addEventListener("click", () => {
+    confirmId = selectedId;
+    byId("reason").value = "";
+    byId("reason").removeAttribute("aria-invalid");
+    byId("change-error").hidden = true;
+    dialog.showModal();
+    byId("reason").focus();
+  });
+  byId("cancel-change").addEventListener("click", () => dialog.close());
+  byId("change-form").addEventListener("submit", (event) => {
+    event.preventDefault();
+    const input = byId("reason");
+    const message = input.value.trim();
+    if (!message) {
+      byId("change-error").hidden = false;
+      input.setAttribute("aria-invalid","true");
+      input.focus();
+      return;
+    }
+    const entry = records.find((item) => item.id === confirmId);
+    entry.status = "revise";
+    entry.note = message;
+    dialog.close();
+    announce(entry.name + "已退回修改");
+    render();
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "/" && !event.ctrlKey && !event.metaKey && !event.altKey &&
+      !event.target.matches("input,textarea,[contenteditable]") && !dialog.open && !menu.matches(":popover-open")) {
+      event.preventDefault();
+      query.focus();
+    }
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>

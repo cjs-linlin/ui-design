@@ -1,0 +1,268 @@
+consistency  http://localhost/<trial>/taste.html
+--quick: not checked: scroll-linked (stepping), scroll-reveal (the reveal walk; IntersectionObserver reveals are read), hover-spill, hidden-visual, loop-pause, forms, reduced-motion, the dead-IntersectionObserver walk (hidden content is read with scripts off and under reduced motion), hover-move, hidden-content (--no-hidden), visual-caption (--no-visuals), visual-empty (--no-visuals), effect-kind (--no-visuals), hero-enter (--no-visuals), moment-none (--no-visuals), off-viewport at 320 (no phone width in --widths). Still told: IntersectionObserver reveals (scroll-reveal), held sections (pinned) and CSS scroll timelines (scroll-linked); faults inside held or [data-big-scene] sections are WARNs
+
+1440x900  1 screens  31 FAIL  10 WARN
+  FAIL hero-fill       main.workbench > section.inspection  "筛选触发器"
+       the next section shows on the first screen: it starts at 78px on a 900px screen (the hero ends at 884px)  [1440-01-hero-fill.jpg]
+       fix: let the hero fill the first screen alone (min-height: 100svh, less above it): nothing of the next section on load
+  FAIL flush           button.record > span.record-main > span.index > span  "·"
+       section.queue and section.inspection run together: -447px between their content, on one ground  [1440-02-flush.jpg]
+       fix: give the section its padding at the edge where the ground changes (the closing call keeps a clear gap above the footer)
+  FAIL no-visual       main.workbench > section.inspection  "筛选触发器"
+       no picture, effect or mock in this section; a feature section needs a visual  [1440-03-no-visual.jpg]
+       fix: give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits
+  FAIL button-styles   (one screen)
+       4 button styles on one screen: soft, fill #394535 ("筛选触发器 UI-014 · v0.9.2 待评审"); soft, fill #f4f6ed, outline #747f70 ("筛选状态"); soft, fill #202320, outline #343a33 ("退回修改"); soft, fill #d8ef89 ("通过评审"); the odd ones out: "退回修改", "通过评审"  [1440-04-button-styles.jpg]
+       fix: one primary and one secondary button: one shape, one height per size, one label size
+  FAIL button-styles   (the page)
+       4 button styles on the page: soft, fill #394535 x1 ("筛选触发器 UI-014 · v0.9.2 待评审"); soft, fill #f4f6ed, outline #747f70 x1 ("筛选状态"); soft, fill #202320, outline #343a33 x1 ("退回修改"); soft, fill #d8ef89 x1 ("通过评审")  [1440-05-button-styles.jpg]
+       fix: one primary and one secondary button: one shape, one height per size, one label size
+  FAIL heading-scale   h2#item-title  "筛选触发器"
+       an h2 at 24px, as large as the h1 (16px) or larger  [1440-06-heading-scale.jpg]
+       fix: size headings by level: the h1 largest, one size per level, each level below the one above
+  FAIL heading-scale   h2#item-title  "筛选触发器"
+       h2 headings in 2 sizes, 14px ("评审队列 6") to 24px (x1.71)  [1440-07-heading-scale.jpg]
+       fix: size headings by level: the h1 largest, one size per level, each level below the one above
+  FAIL off-grid        ul#checklist > li:nth-of-type(1) > span  "关闭后焦点回到触发按钮"
+       left edge at 41px, 22px off the page margin at 19px (7 elements, like h3); 1 more in this section off the grid too (span at 41px)  [1440-08-off-grid.jpg]
+       fix: move it onto the page margin, or the column edge its section uses
+  FAIL empty-area      main.workbench > section.inspection  "筛选触发器"
+       69% of the section is empty: 256px of empty rows between its content, 38% beside content that covers under half the container, in its 814px of rows (WARN over 35%, FAIL over 50%)  [1440-09-empty-area.jpg]
+       fix: fill the section: a picture or a second column beside the words, or more of its own content; the section stays one or two screens tall (T-height)
+  FAIL field-label     input#query
+       a input[type=search] without a label you can see: only a placeholder ("搜索组件 / 编号") names it  [1440-10-field-label.jpg]
+       fix: put a <label for> with the field's name above it (references/system.md, Forms); a placeholder is no label
+  FAIL run-on          h2#queue-title  "评审队列 6"
+       "评审队列 | 6": the heading runs its first sentence into the grey second one with no stop  [1440-11-run-on.jpg]
+       fix: end the heading's first sentence with a full stop before its grey second one ("Rooms and prices. Breakfast included.")
+  WARN copy-headline   header.app-header > h1  "组件评审台"
+       "组件评审台": no category known to check it against (pass --category, or write the <title> as "Name: what it is for whom")  [1440-12-copy-headline.jpg]
+       fix: put the category noun in the h1 (and who it is for, or where), in 2 to 8 words
+  WARN copy-headline   header.app-header > h1  "组件评审台"
+       the h1 has 0 words (2 to 8 read at a glance)  [1440-13-copy-headline.jpg]
+       fix: put the category noun in the h1 (and who it is for, or where), in 2 to 8 words
+  WARN copy-buttons    ul#record-list > li:nth-of-type(1) > button.record  "筛选触发器 UI-014 · v0.9.2 待评审"
+       "筛选触发器 UI-014 · v0.9.2 待评审" does not start with a verb (book, buy, try, start, get, see...)  [1440-14-copy-buttons.jpg]
+       fix: label buttons with a verb and what the visitor gets ("Book a room", "Start free trial")
+  WARN copy-actions    (the page)
+       the main action "筛选触发器 UI-014 · v0.9.2 待评审" does not read word for word the same in the closing section
+       fix: few actions, one wording: at most 2 in the hero, the main action word for word in nav, hero and close
+  WARN section-gaps    main.workbench > section.queue / main.workbench > section.inspection
+       the sections overlap by 447px  [1440-15-section-gaps.jpg]
+       fix: use one gap between sections (all within 25% of each other)
+  WARN hole            div#inspection-content > div.specimen  "组件样张 默认 禁用 可用组件 筛选状态 筛选触发器 已启用 角色选择器 已启用"
+       an empty band 180px tall across the card (32% of its height), with content above and below it  [1440-16-hole.jpg]
+       fix: close the empty space: move the content together, or give the space the visual it lacks
+  WARN empty-area      main.workbench > section.queue  "评审队列 6"
+       39% of the section is empty: 320px under its last (button.record), in its 814px of rows (WARN over 35%, FAIL over 50%)  [1440-17-empty-area.jpg]
+       fix: fill the section: a picture or a second column beside the words, or more of its own content; the section stays one or two screens tall (T-height)
+  WARN skip-link       button#reset  "重置样例"
+       the first Tab stop is "重置样例", not a skip link: a keyboard user tabs through the whole nav on every visit
+       fix: add the starter's skip link as the header's first child: <a class="skip-link" href="#top">Skip to content</a>
+  WARN page-meta       head  "组件评审台"
+       no <meta name="description">: a search result and a shared link show a scrap of the page instead
+       fix: write a <title> "Name: what it is for whom or where" and a one-sentence description in other words (starter.html)
+  WARN share-meta      head
+       the head lacks og:title, og:description, og:image, twitter:card, an icon, theme-color: a shared link shows no picture or title of its own
+       fix: copy the head block of starter.html: og tags, twitter:card, the icon and theme-color (references/system.md, Head)
+  FAIL hero-screen     main.workbench > section.queue  "评审队列 6 / 全部 待评审 已通过 需修改 组件 / 版本评审状态 筛选触发"
+       the hero ends at 884px on a 900px screen, 16px above the fold: it ends at the fold, 1px either way (SR-1)  [1440-rhythm-01-hero-screen.jpg]
+       fix: make the hero exactly one screen (height: 100svh, its content fitted inside), never taller or shorter
+  FAIL hero-screen     main.workbench > section.inspection  "UI-014v0.9.2列表 · 筛选 筛选触发器待评审 在列表中按属性收窄范围"
+       830px of the next section shows on the first screen (from 70px on a 900px screen): nothing below the hero shows at load (SR-1)
+       fix: end the hero at the fold so nothing of the next section shows at load (hero height: 100svh)
+  FAIL section-height  main.workbench > section.inspection  "UI-014v0.9.2列表 · 筛选 筛选触发器待评审 在列表中按属性收窄范围"
+       the section is 814px tall (0.9 screens), 86px short of one screen (900px): every section after the hero is one screen or two, 2px either way (SR-2)  [1440-rhythm-02-section-height.jpg]
+       fix: set the section to one screen or two (height: calc(var(--h,1) * 100vh), --h 1 or 2) and cut or split its content to fit
+  FAIL section-height  main.workbench > section.queue  "评审队列 6 / 全部 待评审 已通过 需修改 组件 / 版本评审状态 筛选触发"
+       the section starts at 70px, 70px below the screen grid (0 x 900px): sections start on whole screens (SR-2)
+       fix: make every section above it exactly one or two screens tall, so this one starts on a whole screen
+  FAIL section-height  main.workbench > section.inspection  "UI-014v0.9.2列表 · 筛选 筛选触发器待评审 在列表中按属性收窄范围"
+       the section starts at 70px, 70px below the screen grid (0 x 900px): sections start on whole screens (SR-2)
+       fix: make every section above it exactly one or two screens tall, so this one starts on a whole screen
+  FAIL section-height  main.workbench > section.inspection  "UI-014v0.9.2列表 · 筛选 筛选触发器待评审 在列表中按属性收窄范围"
+       the section's content does not fit it: its lowest content ends 805px below its top, past 742px (the section less 72px of bottom padding) (SR-2)
+       fix: fit the content above the section's bottom padding (--padb), or make it two screens (.g2) in two groups
+  FAIL one-section     h2#item-title  "筛选触发器"
+       the screen at scroll 0px (stride 0) shows 814px of section 2 and the heading of section 2 whole and the content of 2 sections, over 24px each beside section 1: a screen shows one section (another may peek 8px, 24px WARN) (SR-4)  [1440-rhythm-03-one-section.jpg]
+       fix: make each section exactly one screen or two, so a screen shows one section and no neighbour peeks
+  FAIL one-heading     h2#queue-title  "评审队列 6"
+       the hero holds an h2 (1): its heading is the h1, and an h2 opens the next section (SR-5)  [1440-rhythm-04-one-heading.jpg]
+       fix: give each section one h2, first in its .wrap, and the hero only its h1
+  FAIL one-heading     h2#item-title  "筛选触发器"
+       headings of two sections show whole on one screen at 1 of 1 scroll positions (100%; at scroll 0px), here with "评审队列 6": at most 3% on a desktop (SR-5)
+       fix: make the sections one screen tall so their headings sit a screen apart and two never share one
+  FAIL container-edges main.workbench > section.inspection  "UI-014v0.9.2列表 · 筛选 筛选触发器待评审 在列表中按属性收窄范围"
+       the content of section 2 runs 19px from the left and 492px from the right (read from its outermost blocks: no .wrap): 19 and 492px are not one margin; the margin is 64-120px at 1440px (one container, equal margins, 2px either way) (SR-6)  [1440-rhythm-05-container-edges.jpg]
+       fix: use one container on every section and the nav (.wrap): one margin left and right, 64-120px on a desktop, 16-24px on a phone
+  FAIL container-edges header.app-header  "组件评审台 组件库 v0.9"
+       the nav's content runs 58px from the left and 19px from the right (read from its outermost blocks: no .wrap): the page's container starts at 19px; 58 and 19px are not one margin; the margin is 64-120px at 1440px (one container, equal margins, 2px either way) (SR-6)
+       fix: use one container on every section and the nav (.wrap): one margin left and right, 64-120px on a desktop, 16-24px on a phone
+  FAIL container-edges header.app-header  "组件评审台 组件库 v0.9"
+       a <header> at the top of the page, outside header.nav, main, footer.closing and nav.actionbar (SR-6)
+       fix: build the page as header.nav, a main of sections (each one in-flow .wrap plus background layers) and footer.closing
+  FAIL container-edges main.workbench > section.queue  "评审队列 6 / 全部 待评审 已通过 需修改 组件 / 版本评审状态 筛选触发"
+       the section needs exactly one in-flow child .wrap (it has 2 in-flow children, 0 .wrap) (and 1 more like it: "UI-014v0.9.2列表 · 筛选 筛选触发") (SR-6)
+       fix: build the page as header.nav, a main of sections (each one in-flow .wrap plus background layers) and footer.closing
+  FAIL container-edges button#reset  "重置样例"
+       "重置样例" runs 1385-1421px, outside the container lines of the nav at 19-948px: full width is for background layers and grounds only (SR-6)
+       fix: keep it inside the container lines (.wrap): full width is for background layers and grounds only
+  FAIL container-edges ul#record-list > li:nth-of-type(1) > button.record  "筛选触发器UI-014 · v0.9.2待评审"
+       "筛选触发器UI-014 · v0.9.2待评审" runs 971-1412px, outside the container lines of section 1 at 19-948px: full width is for background layers and grounds only (and 44 more like it: "命令搜索框UI-020 · v0.9.1待评审", "轻量通知UI-026 · v0.8.4已通过", "紧凑模式开关UI-031 · v0.8.3待评审") (SR-6)
+       fix: keep it inside the container lines (.wrap): full width is for background layers and grounds only
+  FAIL container-edges span#queue-count  "6"
+       1 text block starts on a left line at x 1041, 1022px from the container's left: text starts on the container's left, or on one split line (x 416, 496, 575) (and 8 more like it: x 977, "评审队列 6", x 971) (SR-6)
+       fix: start the text on the container's left, or on the one split line every split shares
+  FAIL container-edges span#sample-note  "可直接操作"
+       "可直接操作" is set centred across 905px, over half the 929px container: text that wide is set left (SR-6)
+       fix: set the text left (text-align: start)
+  FAIL row-lines       ul#record-list > li:nth-of-type(1) > button.record  "筛选触发器UI-014 · v0.9.2待评审"
+       "筛选触发器UI-014 · v0.9.2待评审" ends at 1412px, past the container's right line at 948px (SR-7)  [1440-rhythm-06-row-lines.jpg]
+       fix: end it at the container's right line
+  FAIL row-lines       ul#record-list > li:nth-of-type(2) > button.record  "命令搜索框UI-020 · v0.9.1待评审"
+       "命令搜索框UI-020 · v0.9.1待评审" ends at 1412px, past the container's right line at 948px (SR-7)
+       fix: end it at the container's right line
+  FAIL row-lines       ul#record-list > li:nth-of-type(3) > button.record  "轻量通知UI-026 · v0.8.4已通过"
+       "轻量通知UI-026 · v0.8.4已通过" ends at 1412px, past the container's right line at 948px (and 30 more like it: "紧凑模式开关UI-031 · v0.8.3待评审", "待评审", "待评审") (SR-7)
+       fix: end it at the container's right line
+
+390x844  2 screens  13 FAIL  1 WARN
+  FAIL hero-fill       main.workbench > section.inspection  "筛选触发器"
+       the next section shows on the first screen: it starts at 423px on a 844px screen (the hero ends at 409px)  [390-01-hero-fill.jpg]
+       fix: let the hero fill the first screen alone (min-height: 100svh, less above it): nothing of the next section on load
+  FAIL overlap-text    h2#item-title  "筛选触发器"
+       lies over the text "双栏切换按钮" (span.record-main > strong)  [390-02-overlap-text.jpg]
+       fix: move the box off the text (or the text off the box)
+  FAIL overlap-text    div#inspection-content > div.specimen  "组件样张 默认 禁用 可用组件 筛选状态 筛选触发器 已启用 角色选择器 已启用"
+       lies over the text "UI-041 · v0.7.9" (span.record-main > span.index)  [390-03-overlap-text.jpg]
+       fix: move the box off the text (or the text off the box)
+  FAIL cut-text        li:nth-of-type(4) > button.record > span.record-main > strong  "紧凑模式开关"
+       runs past the edge of its box main.workbench > section.queue  [390-04-cut-text.jpg]
+       fix: give the text room: no overflow clipping a line, no line past its box
+  FAIL no-visual       main.workbench > section.queue  "评审队列 6"
+       no picture, effect or mock in this section; a feature section needs a visual  [390-05-no-visual.jpg]
+       fix: give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits
+  FAIL text-only       main.workbench > section.inspection  "筛选触发器"
+       the closing section is only text: no picture, icon, mock or effect in it  [390-13-text-only.jpg]
+       fix: give the section a visual: a photograph that fits, the real icons, or a UI fragment on a ground
+  FAIL button-styles   (one screen)
+       4 button styles on one screen: soft, fill #394535 ("筛选触发器 UI-014 · v0.9.2 待评审"); soft, fill #f4f6ed, outline #747f70 ("筛选状态"); soft, fill #202320, outline #343a33 ("退回修改"); soft, fill #d8ef89 ("通过评审"); the odd ones out: "退回修改", "通过评审"  [390-14-button-styles.jpg]
+       fix: one primary and one secondary button: one shape, one height per size, one label size
+  FAIL button-styles   (the page)
+       4 button styles on the page: soft, fill #394535 x1 ("筛选触发器 UI-014 · v0.9.2 待评审"); soft, fill #f4f6ed, outline #747f70 x1 ("筛选状态"); soft, fill #202320, outline #343a33 x1 ("退回修改"); soft, fill #d8ef89 x1 ("通过评审")  [390-06-button-styles.jpg]
+       fix: one primary and one secondary button: one shape, one height per size, one label size
+  FAIL heading-scale   h2#item-title  "筛选触发器"
+       an h2 at 24px, as large as the h1 (16px) or larger  [390-07-heading-scale.jpg]
+       fix: size headings by level: the h1 largest, one size per level, each level below the one above
+  FAIL heading-scale   h2#item-title  "筛选触发器"
+       h2 headings in 2 sizes, 14px ("评审队列 6") to 24px (x1.71)  [390-08-heading-scale.jpg]
+       fix: size headings by level: the h1 largest, one size per level, each level below the one above
+  FAIL off-grid        ul#record-list > li:nth-of-type(1) > button.record  "筛选触发器 UI-014 · v0.9.2 待评审"
+       left edge at 20px, 6px off a common edge of its section at 26px (3 elements, like button:nth-of-type(1))  [390-09-off-grid.jpg]
+       fix: move it onto the page margin, or the column edge its section uses
+  FAIL off-grid        h3#specimen-title  "组件样张"
+       left edge at 23px, 12px off a common edge of its section at 11px (4 elements, like p#item-description); 2 more in this section off the grid too (span at 33px, span at 33px)  [390-10-off-grid.jpg]
+       fix: move it onto the page margin, or the column edge its section uses
+  FAIL text-contrast   li:nth-of-type(6) > button.record > span.record-main > span.index  "UI-041 · v0.7.9"
+       a caption, label or muted line in #bdc6b9 on #e7ebdf reads 1.45:1 (needs 4.5:1)  [390-11-text-contrast.jpg]
+       fix: body text in the ink at 7:1 or more; grey (4.5:1 or more) only for captions and labels
+  WARN off-grid        h2#item-title  "筛选触发器"
+       the section's heading starts at 11px, 49px off the page margin (60px), and no other section starts there  [390-12-off-grid.jpg]
+       fix: move it onto the page margin, or the column edge its section uses
+
+checks
+  PASS assets                 PASS shader-lint            PASS gl-fallback            
+  PASS empty-visual           FAIL hero-fill              FAIL flush                  
+  PASS placeholder            PASS sample-label           PASS caption                
+  PASS credit-wall            PASS nav                    PASS nav-covers             
+  PASS spill                  SKIP off-viewport           PASS fold-card              
+  SKIP hover-spill            FAIL overlap-text           PASS collide                
+  PASS tap-size               PASS row-gap                FAIL cut-text               
+  PASS fold-cut               PASS marquee                SKIP scroll-linked          
+  SKIP scroll-reveal          PASS pinned                 SKIP loop-pause             
+  SKIP reduced-motion         SKIP hidden-content         PASS webgl                  
+  FAIL no-visual              FAIL text-only              PASS card-visual            
+  SKIP hidden-visual          PASS card-family            PASS card-layout            
+  PASS nesting                PASS effect-repeat          PASS ui-fit                 
+  PASS ui-centre              PASS dark-ground            FAIL button-styles          
+  PASS button-shape           PASS same-action            PASS button-picture         
+  PASS cta                    PASS pricing-tiers          WARN copy-headline          
+  PASS copy-fact              PASS copy-headings          WARN copy-buttons           
+  WARN copy-actions           FAIL heading-scale          PASS stagger                
+  PASS top-stagger            FAIL off-grid               PASS col-edge               
+  PASS right-edge             PASS centre-axis            PASS tilt                   
+  PASS contrast               FAIL text-contrast          PASS body-size              
+  PASS busy-ground            WARN section-gaps           PASS proximity              
+  WARN hole                   PASS links                  SKIP forms                  
+  PASS photo-upscale          PASS photo-set              PASS photo-credit           
+  PASS nav-family             PASS nav-labels             PASS link-styles            
+  PASS heading-align          PASS label-centre           PASS fake-button            
+  PASS stranded-action        PASS orphan                 PASS unit-break             
+  PASS tab-wrap               PASS effects-fit            PASS fade-cut               
+  PASS photo-weight           PASS copy-length            PASS nav-current            
+  PASS progress-bar           PASS photo-repeat           PASS button-contrast        
+  PASS photo-print            PASS grounds                PASS split-align            
+  PASS fact-agree             PASS fold-action            PASS action-count           
+  PASS one-screen             SKIP hover                  SKIP hover-move             
+  PASS product-shown          PASS same-object            PASS font-load              
+  SKIP visual-caption         SKIP visual-empty           SKIP effect-kind            
+  SKIP hero-enter             SKIP moment-none            PASS street-number          
+  PASS postcode               PASS coordinates            PASS company-number         
+  PASS phone-number           FAIL hero-screen            FAIL section-height         
+  PASS section-air            FAIL one-section            FAIL one-heading            
+  FAIL container-edges        FAIL row-lines              PASS split-pair             
+  PASS motion-layer           PASS count-text             PASS loop-cycle             
+  PASS section-tile           FAIL empty-area             PASS a11y-name              
+  PASS img-alt                FAIL field-label            PASS heading-order          
+  PASS tabindex               PASS focus-ring             PASS focus-visible          
+  PASS focus-hidden           WARN skip-link              PASS menu-toggle            
+  PASS lang                   WARN page-meta              WARN share-meta             
+  PASS action-repeat          PASS map-link               PASS open-now               
+  PASS assumed                FAIL run-on                 PASS form-fields            
+  PASS form-send              
+
+total  44 FAIL  11 WARN  (crops and report.json in C:\Users\Lenovo\AppData\Local\Temp\taste-skill-consistency\127.0.0.1-15018-taste.html)
+
+  [1440] load: 2.7 s
+  [1440] prescroll: 0.9 s
+  [1440] pageInfo: 1.3 s
+  [1440] audit: 0.0 s
+  [1440] hero+extras: 0.3 s
+  [1440] walk: 1.4 s
+  [1440] seams+lint+held: 0.6 s
+  [1440] no-visual..buttons: 0.4 s
+  [1440] address: 0 matches, 0 findings
+  [1440] address: 0.2 s
+  [1440] motion-hooks: 0.0 s
+  [1440] tiles: #1 main.workbench > section.queue top 70 h 814
+  [1440] tiles: #2 main.workbench > section.inspection top 70 h 814 read
+  [1440] tiles: 2 sections, header 0px, 1 off one or two screens
+  [1440] tiles: 4.1 s
+  [1440] area: main.workbench > section.queue: 39% empty (above 0px, below 320px, beside 0px² of 459x814)
+  [1440] area: main.workbench > section.inspection: 69% empty (above 0px, below 0px, beside 290048px² of 929x814)
+  [1440] area: 0.0 s
+  [1440] basics: 2.7 s
+  [1440] hover+loops+forms: 0.0 s
+  [1440] rhythm: load 3.8 s
+  [1440] rhythm: measure 0.0 s
+  [1440] rhythm: 1440x900: nav 0px, bar 0px, 2 sections, 1 screens, container 19-948 (inferred: most common block content edges (no .wrap)), 0 rows, 0 splits
+  [1440] rhythm: crops 0.8 s
+  [390] load: 2.3 s
+  [390] prescroll: 1.0 s
+  [390] pageInfo: 1.2 s
+  [390] audit: 0.0 s
+  [390] hero+extras: 0.0 s
+  [390] walk: 2.3 s
+  [390] seams+lint+held: 0.6 s
+  [390] no-visual..buttons: 0.9 s
+  [390] address: 0 matches, 0 findings
+  [390] address: 0.2 s
+  [390] tiles: #1 main.workbench > section.queue top 69 h 340 read
+  [390] tiles: #2 main.workbench > section.inspection top 423 h 497 read
+  [390] tiles: 2 sections, header 0px, 2 off one or two screens
+  [390] tiles: 4.8 s
+  [390] area: main.workbench > section.queue: 0% empty (above 0px, below 0px, beside 0px² of 368x340)
+  [390] area: main.workbench > section.inspection: 0% empty (above 0px, below 0px, beside 0px² of 368x497)
+  [390] area: 0.0 s
+  [390] basics: 0.3 s
+  [390] hover+loops+forms: 0.0 s

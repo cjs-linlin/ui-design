@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UI 技能试验 · 组件评审台</title>
+<style>
+:root {
+  --paper: #f4f2ed;
+  --white: #fcfbf8;
+  --ink: #202721;
+  --muted: #555e55;
+  --line: #d9ddd2;
+  --accent: #254e3e;
+  --tint: #e2eade;
+  --gutter: clamp(16px, 3vw, 48px);
+  font-family: "Segoe UI Variable Text", "Segoe UI", "PingFang SC", "Microsoft YaHei UI", sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+}
+* { box-sizing: border-box; }
+html { scrollbar-width: thin; scrollbar-color: #9fa79b var(--paper); }
+body { margin: 0; color: var(--ink); background: var(--paper); }
+[hidden] { display: none !important; }
+.shell { width: min(1570px, calc(100% - 2 * var(--gutter))); margin-inline: auto; }
+a { color: var(--accent); text-underline-offset: .20em; }
+button { font: inherit; color: inherit; cursor: pointer; }
+a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.mast {
+  min-height: 61px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px 15px;
+  border-bottom: 1px solid var(--line);
+}
+.mast h1 { font-size: 22px; line-height: 1.2; font-weight: 700; margin: 0; }
+.mast a { font-size: 12px; }
+.toolbar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 7px 13px; padding-block: 12px; }
+.switches { display: flex; flex-wrap: wrap; gap: 5px; }
+.switches button {
+  min-height: 34px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: transparent;
+  padding: 5px 10px;
+  white-space: nowrap;
+  font-size: 13px;
+}
+.switches button:hover { background: #eeeee6; }
+.switches button[aria-selected="true"] { color: var(--accent); border-color: #c6d1bf; background: var(--tint); font-weight: 690; }
+#open-sample { white-space: nowrap; font-size: 12px; }
+.trial-board {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) minmax(228px,260px);
+  gap: clamp(17px, 2vw, 28px);
+  align-items: start;
+}
+.live-shell { background: var(--white); border-radius: 11px; border: 1px solid var(--line); overflow: hidden; }
+iframe {
+  display: block;
+  width: 100%;
+  height: clamp(545px, calc(100dvh - 169px), 760px);
+  border: 0;
+  background: var(--white);
+}
+.review { padding-top: 4px; min-width: 0; }
+.review h2 { margin: 0 0 9px; font-size: 21px; font-weight: 700; line-height: 1.23; letter-spacing: -.01em; }
+.review h3 { margin: 0 0 5px; font-size: 12px; font-weight: 700; color: var(--accent); }
+.review p { margin: 0; font-size: 13px; line-height: 1.68; }
+.reading + .reading { margin-top: 17px; }
+.reading #method { color: var(--muted); }
+.reading #result { margin-top: 3px; }
+.quick-compare { margin-top: 10px; border-collapse: collapse; font-size: 11px; width: 100%; table-layout: fixed; }
+.quick-compare th, .quick-compare td { text-align: left; border-bottom: 1px solid var(--line); padding: 5px 3px 5px 0; overflow-wrap: anywhere; }
+.quick-compare th { color: var(--muted); }
+.source { margin-top: 17px; border-top: 1px solid var(--line); padding-top: 9px; color: var(--muted); }
+.source .source-links, #case-evidence { display: flex; flex-wrap: wrap; gap: 4px 13px; font-size: 12px; }
+.source p { margin-top: 6px; font-size: 11px; color: var(--muted); }
+#case-evidence { margin-top: 8px; }
+#test-notes { margin-top: 13px; margin-bottom: 26px; border-top: 1px solid var(--line); color: var(--muted); font-size: 12px; }
+#test-notes summary { cursor: pointer; width: max-content; padding: 8px 0 5px; color: var(--ink); }
+#test-notes p { max-width: 78ch; margin: 5px 0 9px; }
+#test-notes ul { display: flex; flex-wrap: wrap; gap: 4px 16px; list-style: none; padding: 0; margin: 4px 0 9px; }
+@media (max-width: 950px) {
+  .trial-board { grid-template-columns: minmax(0,1fr); gap: 15px; }
+  .review { max-width: 690px; }
+  iframe { height: clamp(600px, calc(100dvh - 130px), 790px); }
+}
+@media (max-width: 560px) {
+  .mast { min-height: 56px; }
+  .mast h1 { font-size: 19px; }
+  .switches button { min-height: 38px; padding-inline: 7px; font-size: 12px; }
+  .toolbar { padding-block: 8px; }
+  .trial-board { gap: 13px; }
+  iframe { height: 680px; }
+}
+</style>
+</head>
+<body>
+  <header class="mast shell">
+    <h1>UI 技能试验</h1>
+    <a href="#test-notes" id="jump-to-notes">查看试验记录</a>
+  </header>
+
+  <main class="shell">
+    <div class="toolbar">
+      <div class="switches" id="cases" role="tablist" aria-label="技能对照"></div>
+      <a id="open-sample" target="_blank" rel="noopener">单独打开样例 <span aria-hidden="true">↗</span></a>
+    </div>
+
+    <section class="trial-board" id="case-panel" role="tabpanel">
+      <div class="live-shell"><iframe id="sample" title="可操作的组件评审台"></iframe></div>
+      <aside class="review" aria-labelledby="case-title">
+        <h2 id="case-title"></h2>
+        <section class="reading" aria-labelledby="test-label">
+          <h3 id="test-label">试跑方式</h3>
+          <p id="method"></p>
+        </section>
+        <section class="reading" aria-labelledby="result-label">
+          <h3 id="result-label">观察到的变化</h3>
+          <p id="result"></p>
+          <table class="quick-compare" id="motion-table" hidden aria-label="交互前后对照">
+            <thead><tr><th scope="col">动作</th><th scope="col">基准</th><th scope="col">应用后</th></tr></thead>
+            <tbody>
+              <tr><td>按压按钮</td><td>原尺寸</td><td>缩至 97%</td></tr>
+              <tr><td>鼠标打开筛选</td><td>瞬时</td><td>160ms，从按钮侧展开</td></tr>
+              <tr><td>键盘打开筛选</td><td>瞬时</td><td>瞬时</td></tr>
+            </tbody>
+          </table>
+          <div id="case-evidence" hidden></div>
+        </section>
+        <section class="reading" aria-labelledby="fit-label">
+          <h3 id="fit-label">对 UI 库的用处</h3>
+          <p id="fit"></p>
+        </section>
+        <div class="source" id="skill-source" hidden>
+          <div class="source-links">
+            <a id="local-skill" target="_blank" rel="noopener">本地 SKILL.md</a>
+            <a id="upstream" target="_blank" rel="noopener noreferrer">上游项目 <span aria-hidden="true">↗</span></a>
+          </div>
+          <p id="revision"></p>
+        </div>
+      </aside>
+    </section>
+
+    <details id="test-notes">
+      <summary>统一测试与证据</summary>
+      <p>同一个 Codex 在同一套样例数据和交互上逐项应用技能。桌面与手机使用本机 Chrome 检查，验证了搜索、空态恢复、样张筛选、禁用、提交中反馈、通过和退回修改。可从基准切换到各技能试跑，逐一操作。</p>
+      <p>Interface Design 和 Emil Design Engineering 通过本地说明指导实现。UI/UX Pro Max、Impeccable 和 Taste Skill 同时实际运行了上游工具。样例使用系统字体和 Phosphor 图标。</p>
+      <ul>
+        <li><a href="验证证据/界面对比.jpg" target="_blank" rel="noopener">六个样例的实测截图</a></li>
+        <li><a href="验证证据/浏览器检查.json" target="_blank" rel="noopener">浏览器验证</a></li>
+        <li><a href="../../../../../.archive/Design-System/Skill-Trials/Evidence/skill-sources.json" target="_blank" rel="noopener">下载版本与格式检查</a></li>
+      </ul>
+    </details>
+  </main>
+
+  <noscript><p class="shell">启用 JavaScript 后即可切换试跑样例。</p></noscript>
+  <script type="application/json" id="case-data">[{"id":"base","title":"基准样例","short":"基准","method":"同样的六条组件记录和评审流程，用常规双栏与默认控件呈现。","result":"提供可操作的对照项。切到 Emil 对比按压和浮层，切到 Impeccable 对比字号、边框和层次。","fit":"用它比较每项方法带来的具体变化。"},{"id":"interface","title":"Interface Design","package":{"name":"interface-design","repo":"Dammyjay93/interface-design","revision":"2f9be3206855bcb2d1d0af262c8bae25cba6658d","license":"MIT"},"method":"把组件样张作为视觉焦点，按评审顺序组织索引、样张、验收与决策。","result":"窄索引与独立样张形成清楚的主次。常用控件集中在工作面，版本与验收信息各有位置。","fit":"适合作为产品界面的主设计方法。共享控件的尺寸、间距和状态可从这套做法提炼。"},{"id":"impeccable","title":"Impeccable","package":{"name":"impeccable","repo":"pbakaus/impeccable","revision":"2fc5e1459efbbf06d92c7306517c286bf12490cf","license":"Apache-2.0"},"method":"使用 Polish 并实际扫描两版已渲染界面，保持组件数据和审批路径一致。","result":"提高版本文字和标题层级，去掉选中项侧线和嵌套边框。渲染扫描的命中项由 9 条降为 0 条。","fit":"适合打磨已有组件和核对交付。扫描结果可用来追踪具体问题。","links":[["渲染扫描结果","验证证据/精修工具渲染检查.json"]]},{"id":"pro","title":"UI/UX Pro Max","package":{"name":"ui-ux-pro-max","repo":"nextlevelbuilder/ui-ux-pro-max-skill","revision":"b73ee96f8d4ff7bbc279c52dadcd907ffe23629c","license":"MIT"},"method":"运行官方搜索，查询高密度工作台建议、UX 要点和 CSS Token。","result":"样例采用生成的青绿底色、橙色主操作和扁平列表，保留清晰的空态、禁用和加载反馈。","fit":"适合查色板、Token 与状态设计。此次搜索还给出了官网首屏方案，工作台应按任务挑选建议。","links":[["设计建议原始输出","验证证据/专业设计输出.md"],["CSS Token 输出","验证证据/专业设计变量.css"]]},{"id":"taste","title":"Taste Skill","package":{"name":"design-taste-frontend","repo":"Leonxlnx/taste-skill","revision":"d1a2bb41d927083ac7118f60cfc9cdf711810ea0","license":"MIT"},"method":"应用视觉构图建议，再用官方 2.5.1 检查器对这套工作台做桌面和手机快速检查。","result":"把工作面放在左侧，索引放在右侧。检查器找到浅色样张焦点过弱和手机触控区域过小，已修复。它仍要求官网式独占首屏。","fit":"视觉方向可单独参考。完整检查流程更适合对外网站；源码中的 hooks 字段触发了本机严格格式校验提示。","links":[["官方快速检查记录","验证证据/审美工具浏览器检查.txt"]]},{"id":"emil","title":"Emil Design Engineering","short":"Emil","package":{"name":"emil-design-eng","repo":"emilkowalski/skills","revision":"64eb3deb9a5fbfa041faf783e0bc3fd635872e9c","license":"MIT"},"method":"沿用基准布局，给按压、筛选浮层与反馈提示加入有目的的交互细节。","result":"已验证鼠标和键盘的差异，以及开启减少动态效果后移除位移动效。","fit":"适合作为组件交互的精修准则，尤其是浮层、按压和操作结果反馈。"}]</script>
+  <script>
+(function() {
+  "use strict";
+  const byId = (id) => document.getElementById(id);
+  const cases = JSON.parse(byId("case-data").textContent);
+  const switches = byId("cases");
+  const panel = byId("case-panel");
+  const iframe = byId("sample");
+  const source = byId("skill-source");
+  const evidence = byId("case-evidence");
+  let active = 0;
+
+  const tabs = cases.map((item, i) => {
+    const tab = document.createElement("button");
+    tab.type = "button";
+    tab.id = "case-" + item.id;
+    tab.textContent = item.short || item.title;
+    tab.setAttribute("role", "tab");
+    tab.setAttribute("aria-controls", panel.id);
+    tab.addEventListener("click", () => select(i));
+    switches.append(tab);
+    return tab;
+  });
+
+  function select(index) {
+    active = (index + cases.length) % cases.length;
+    const item = cases[active];
+    tabs.forEach((tab, position) => {
+      tab.tabIndex = position === active ? 0 : -1;
+      tab.setAttribute("aria-selected", String(position === active));
+    });
+    panel.setAttribute("aria-labelledby",tabs[active].id);
+    const sampleFiles = { base: "对比样例/基础样例.html", emil: "对比样例/动效工程样例.html", impeccable: "对比样例/精修样例.html", interface: "对比样例/界面设计样例.html", pro: "对比样例/专业设计样例.html", taste: "对比样例/审美设计样例.html" };
+    const sample = sampleFiles[item.id];
+    if (iframe.getAttribute("src") !== sample) iframe.src = sample;
+    iframe.title = item.title + " · 可操作的组件评审台";
+    byId("open-sample").href = sample;
+    byId("case-title").textContent = item.title;
+    byId("method").textContent = item.method;
+    byId("result").textContent = item.result;
+    byId("fit").textContent = item.fit;
+    byId("motion-table").hidden = item.id !== "emil";
+    const links = item.links || [];
+    evidence.hidden = !links.length;
+    evidence.replaceChildren(...links.map(([label,url]) => {
+      const link = document.createElement("a");
+      link.textContent = label;
+      link.href = url;
+      link.target = "_blank";
+      link.rel = "noopener";
+      return link;
+    }));
+    source.hidden = !item.package;
+    if (item.package) {
+      byId("local-skill").href = item.package.name === "design-taste-frontend"
+        ? "../../../../../.archive/Design-System/Skill-Trials/Sources/design-taste-frontend/SKILL.md"
+        : "../../../vendor/" + item.package.name + "/SKILL.md";
+      byId("upstream").href = "https://github.com/" + item.package.repo + "/tree/" + item.package.revision;
+      byId("revision").textContent = item.package.license + " · " + item.package.revision.slice(0, 8);
+    }
+  }
+
+  switches.addEventListener("keydown", (event) => {
+    const steps = { ArrowLeft: active - 1, ArrowRight: active + 1, Home: 0, End: cases.length - 1 };
+    if (!Object.hasOwn(steps, event.key)) return;
+    event.preventDefault();
+    select(steps[event.key]);
+    tabs[active].focus();
+  });
+  byId("jump-to-notes").addEventListener("click", () => { byId("test-notes").open = true; });
+  select(1);
+})();
+  </script>
+</body>
+</html>

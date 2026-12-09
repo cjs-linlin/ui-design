@@ -1,0 +1,4 @@
+interface:
+  display_name: "UI 设计"
+  short_description: "按个人偏好设计可编辑 Pen 原型与可操作 HTML，支持界面优化和实测验收"
+  default_prompt: "使用 $ui-design 按我的个人偏好制作原型，先明确核心操作和交付形式，再完成设计与实际检查。"
