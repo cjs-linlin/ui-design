@@ -25,31 +25,68 @@
     const box=$('frameShell');if(!box.hidden)box.style.setProperty('--preview-scale',String(Math.max(.1,Math.min(box.clientWidth/1440,box.clientHeight/900))));
   }
   new ResizeObserver(scalePreviews).observe($('previewStage'));
+  const BACKGROUNDS_PER_PAGE=14,backgroundButtons=[];let backgroundPage=0;
+  function revealBackground(){backgroundPage=Math.floor(Math.max(0,Theme.BACKGROUNDS.findIndex(bg=>bg.id===state.backgroundId))/BACKGROUNDS_PER_PAGE);}
+  function renderBackgroundGrid(){
+    const locked=saving||saved,focused=document.activeElement,prev=$('backgroundPrev'),next=$('backgroundNext'),pages=Math.ceil((backgroundButtons.length+1)/BACKGROUNDS_PER_PAGE);
+    backgroundPage=Math.max(0,Math.min(backgroundPage,pages-1));
+    backgroundButtons.forEach((button,index)=>button.hidden=Math.floor(index/BACKGROUNDS_PER_PAGE)!==backgroundPage);
+    $('backgroundUpload').hidden=Math.floor(backgroundButtons.length/BACKGROUNDS_PER_PAGE)!==backgroundPage;
+    $('backgroundPageLabel').textContent=(backgroundPage+1)+' / '+pages;$('strengthInput').disabled=locked||state.pattern!=='image';$('backgroundClear').disabled=locked||(state.pattern!=='image'&&!state.background);
+    prev.disabled=locked||backgroundPage===0;next.disabled=locked||backgroundPage===pages-1;
+    if(focused===prev&&prev.disabled&&!next.disabled)next.focus();else if(focused===next&&next.disabled&&!prev.disabled)prev.focus();
+  }
   function render(send=true){
-    const model=currentPreview();$('miniPreview').dataset.theme=state.theme;
+    const model=currentPreview();$('miniPreview').dataset.theme=state.theme;variables($('configSidebar'),{'--picker-accent':state.primary});
     variables($('miniPreview'),{...model.common,...model.schemes[state.theme]});$('miniTitle').setAttribute('aria-label',state.name);
     if(document.activeElement!==$('nameInput'))$('nameInput').value=state.name;
     document.querySelectorAll('[data-key]').forEach(b=>press(b,state[b.dataset.key]===b.dataset.value));
     document.querySelectorAll('[data-preset]').forEach(b=>press(b,state.preset===b.dataset.preset));
     document.querySelectorAll('[data-color]').forEach(b=>press(b,state.primary===b.dataset.color));
-    document.querySelectorAll('[data-background]').forEach(b=>press(b,!state.background&&state.backgroundId===b.dataset.background));
+    document.querySelectorAll('[data-background]').forEach(b=>press(b,state.pattern==='image'&&!state.background&&state.backgroundId===b.dataset.background));
     document.querySelectorAll('#themeModes [data-theme]').forEach(b=>press(b,state.theme===b.dataset.theme));
     document.querySelectorAll('[data-view]').forEach(b=>{const on=b.dataset.view===view;press(b,on);b.setAttribute('aria-selected',String(on));});
-    $('backgroundOptions').hidden=state.pattern!=='image';$('strengthInput').value=Math.round(state.strength*100);$('strengthOutput').textContent=Math.round(state.strength*100)+'%';$('colorInput').value=state.primary;
-    for(const key of ['logo','background']){$(key+'Remove').hidden=!state[key];$(key+'Name').hidden=!state[key];$(key+'Name').textContent=state[key]?.name||'';}
+    $('backgroundOptions').hidden=false;$('strengthInput').value=Math.round(state.strength*100);$('strengthOutput').textContent=Math.round(state.strength*100)+'%';$('colorInput').value=state.primary;
+    for(const key of ['logo','background']){
+      const file=state[key],thumb=$(key==='logo'?'logoThumb':'backgroundThumb');$(key+'Remove').hidden=!file;thumb.hidden=!file;
+      if(file)thumb.src=file.data;else thumb.removeAttribute('src');
+    }
+    $('logoFallback').hidden=!!state.logo;$('logoUpload').title=state.logo?state.logo.name+'（点击更换）':'上传 Logo';
+    $('logoUpload').setAttribute('aria-label',state.logo?'更换 Logo':'上传 Logo');
+    $('backgroundUploadIcon').hidden=!!state.background;$('backgroundUploadLabel').textContent=state.background?'自定义背景':'上传背景';
+    $('backgroundUpload').title=state.background?state.background.name+'（点击更换）':'上传背景图';$('backgroundUpload').setAttribute('aria-label',state.background?'自定义背景，点击更换':'上传背景图');press($('backgroundUpload'),!!state.background&&state.pattern==='image');
     $('selectionSummary').textContent=(Theme.PRESETS[state.preset]?.label||'自定义风格')+' · '+labels.material[state.material]+' · '+labels.nav[state.nav]+' · '+labels.density[state.density];
-    $('applyBtn').disabled=saving||saved||pending>0||!connected;
+    renderBackgroundGrid();$('applyBtn').disabled=saving||saved||pending>0||!connected;
     if(send)sendPreview();
   }
+  const configButtons=[...document.querySelectorAll('[data-config-tab]')],configScroll=new Map();let configTab='presets';
+  function setConfigTab(id,focus=false){
+    const button=configButtons.find(b=>b.dataset.configTab===id);if(!button)return;
+    const previous=$('config-panel-'+configTab);configScroll.set(configTab,previous.scrollTop);configTab=id;
+    configButtons.forEach(b=>{const on=b===button;b.classList.toggle('active',on);b.setAttribute('aria-selected',String(on));b.tabIndex=on?0:-1;});
+    document.querySelectorAll('[data-config-panel]').forEach(panel=>panel.hidden=panel.dataset.configPanel!==id);
+    $('config-panel-'+id).scrollTop=configScroll.get(id)||0;if(focus)button.focus();
+  }
+  $('configTabs').addEventListener('click',event=>{const b=event.target.closest('[data-config-tab]');if(b)setConfigTab(b.dataset.configTab);});
+  $('configTabs').addEventListener('keydown',event=>{
+    const b=event.target.closest('[data-config-tab]');if(!b||!['ArrowLeft','ArrowRight','Home','End'].includes(event.key))return;event.preventDefault();
+    const index=configButtons.indexOf(b),next=event.key==='Home'?0:event.key==='End'?configButtons.length-1:(index+(event.key==='ArrowRight'?1:-1)+configButtons.length)%configButtons.length;
+    setConfigTab(configButtons[next].dataset.configTab,true);
+  });
+  setConfigTab('presets');
   function customize(){state.preset='custom';render();}
   for(const [id,preset] of Object.entries(Theme.PRESETS)){
     const b=element('button','brand-preset');b.type='button';b.dataset.preset=id;
     const palette=element('span','brand-preset-palette');for(const color of [preset.primary,Theme.NEUTRALS[preset.neutral].light[0],preset.nav==='dark'?'#202A38':Theme.NEUTRALS[preset.neutral].light[2]]){const dot=element('i');dot.style.background=color;palette.append(dot);}
     b.title=preset.label;b.append(palette,element('span','brand-preset-name',preset.label));$('presetList').append(b);
-    b.addEventListener('click',()=>{uploadRequests.background++;state={...state,...preset,preset:id,background:null};render();});
+    b.addEventListener('click',()=>{uploadRequests.background++;state={...state,...preset,preset:id,background:null};revealBackground();render();});
   }
+  document.querySelectorAll('[data-key="neutral"]').forEach(button=>{const dot=element('span','picker-neutral-dot');dot.style.background=Theme.NEUTRALS[button.dataset.value].light[2];dot.setAttribute('aria-hidden','true');button.prepend(dot);});
   for(const color of Theme.COLORS){const b=element('button','quick-color-swatch');b.type='button';b.style.background=color;b.dataset.color=color;b.setAttribute('aria-label','品牌色 '+color);$('colorList').insertBefore(b,$('colorList').lastElementChild);b.addEventListener('click',()=>{state.primary=color;customize();});}
-  for(const background of Theme.BACKGROUNDS){const b=element('button','brand-background-tile');b.type='button';b.dataset.background=background.id;b.setAttribute('aria-label',background.label);const img=element('img');img.src=Theme.svgURL(background.svg);img.alt='';b.append(img,element('span','',background.label));$('backgroundList').append(b);b.addEventListener('click',()=>{uploadRequests.background++;state.background=null;state.backgroundId=background.id;state.pattern='image';customize();});}
+  for(const background of Theme.BACKGROUNDS){const b=element('button','brand-background-tile');b.type='button';b.dataset.background=background.id;b.setAttribute('aria-label',background.label);const img=element('img');img.src=Theme.svgURL(background.svg);img.alt='';b.append(img,element('span','',background.label));$('backgroundList').insertBefore(b,$('backgroundUpload'));backgroundButtons.push(b);b.addEventListener('click',()=>{uploadRequests.background++;state.background=null;state.backgroundId=background.id;state.pattern='image';customize();});}
+  $('backgroundClear').addEventListener('click',()=>{uploadRequests.background++;state.background=null;state.pattern='solid';customize();backgroundButtons.find(button=>!button.hidden)?.focus();});
+  $('backgroundPrev').addEventListener('click',()=>{backgroundPage--;renderBackgroundGrid();});
+  $('backgroundNext').addEventListener('click',()=>{backgroundPage++;renderBackgroundGrid();});
   document.querySelectorAll('[data-key]').forEach(b=>b.addEventListener('click',()=>{state[b.dataset.key]=b.dataset.value;if(b.dataset.key==='pattern')uploadRequests.background++;customize();}));
   document.querySelectorAll('#themeModes [data-theme]').forEach(b=>b.addEventListener('click',()=>{state.theme=b.dataset.theme;render();}));
   $('nameInput').addEventListener('input',()=>{state.name=$('nameInput').value.trim()||'我的工作台';render();});
@@ -86,9 +123,9 @@
       try{const result=await loadImage(file,max);if(request!==uploadRequests[key])return;state[key]=result;if(key==='background')state.pattern='image';customize();}
       catch(e){toast(e.message||'无法识别图片');}finally{pending--;render();}
     });
-    $(key+'Remove').addEventListener('click',()=>{uploadRequests[key]++;state[key]=null;customize();});
+    $(key+'Remove').addEventListener('click',()=>{uploadRequests[key]++;state[key]=null;if(key==='background')backgroundPage=Math.floor(backgroundButtons.length/BACKGROUNDS_PER_PAGE);customize();$(key+'Upload').focus();});
   }
-  $('resetBtn').addEventListener('click',()=>{uploadRequests.logo++;uploadRequests.background++;state=Theme.defaultState();render();toast('已恢复默认风格');});
+  $('resetBtn').addEventListener('click',()=>{uploadRequests.logo++;uploadRequests.background++;state=Theme.defaultState();revealBackground();render();toast('已恢复默认风格');});
   async function api(route,body){
     const response=await fetch(new URL('/api/'+route,location.href),{method:body===undefined?'GET':'POST',headers:{'X-Style-Picker-Token':token,'Content-Type':'application/json'},...(body===undefined?{}:{body:JSON.stringify(body)})});
     const result=await response.json();if(!response.ok||!result.ok&&route!=='session')throw new Error(result.error||'保存失败');return result;

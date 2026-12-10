@@ -26,7 +26,11 @@ test('twelve presets export both themes and map to fourteen palette colors',asyn
   assert.equal(Object.keys(Theme.PRESETS).length,12);assert.equal(Theme.COLORS.length,14);assert.equal(new Set(Theme.COLORS).size,14);
   assert.equal(new Set(Object.values(Theme.PRESETS).map(p=>p.primary)).size,12);
   for(const p of Object.values(Theme.PRESETS))assert.ok(Theme.COLORS.includes(p.primary));
-  for(const bg of Theme.BACKGROUNDS)assert.equal(bg.svg,await readFile(path.join(MASTER,'assets/backgrounds',bg.id+'.svg'),'utf8'));
+  assert.equal(Theme.BACKGROUNDS.length,17);assert.equal(new Set(Theme.BACKGROUNDS.map(bg=>bg.id)).size,17);
+  for(const bg of Theme.BACKGROUNDS){
+    assert.equal(bg.svg,await readFile(path.join(MASTER,'assets/backgrounds',bg.id+'.svg'),'utf8'));
+    const pack=Theme.createPackage({...Theme.defaultState(),pattern:'image',backgroundId:bg.id});assert.equal(pack.assets.length,1);assert.equal(pack.assets[0].text,bg.svg);assert.ok(pack.css.includes(pack.assets[0].path));
+  }
   for(const id of Object.keys(Theme.PRESETS)){
     const pack=Theme.createPackage(choice(id));
     assert.match(pack.css,/\[data-theme="S2"\]/);assert.equal(pack.spec.confirmed,true);
