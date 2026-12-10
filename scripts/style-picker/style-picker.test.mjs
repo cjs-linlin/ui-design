@@ -22,14 +22,27 @@ async function temp(t){
 const quiet=()=>{};
 function request(picker,route,state,headers={}){return fetch(picker.origin+'/api/'+route,{method:state===undefined?'GET':'POST',headers:{'X-Style-Picker-Token':picker.token,'Content-Type':'application/json',...headers},...(state===undefined?{}:{body:JSON.stringify(state)})});}
 
-test('six presets export both themes; offline backgrounds preserve canonical bytes',async()=>{
+test('twelve presets export both themes and map to fourteen palette colors',async()=>{
+  assert.equal(Object.keys(Theme.PRESETS).length,12);assert.equal(Theme.COLORS.length,14);assert.equal(new Set(Theme.COLORS).size,14);
+  assert.equal(new Set(Object.values(Theme.PRESETS).map(p=>p.primary)).size,12);
+  for(const p of Object.values(Theme.PRESETS))assert.ok(Theme.COLORS.includes(p.primary));
   for(const bg of Theme.BACKGROUNDS)assert.equal(bg.svg,await readFile(path.join(MASTER,'assets/backgrounds',bg.id+'.svg'),'utf8'));
   for(const id of Object.keys(Theme.PRESETS)){
     const pack=Theme.createPackage(choice(id));
     assert.match(pack.css,/\[data-theme="S2"\]/);assert.equal(pack.spec.confirmed,true);
     assert.equal(pack.spec.primary,Theme.PRESETS[id].primary);assert.equal(pack.spec.material,Theme.PRESETS[id].material);
+    for(const [key,target] of [['nav','navigation'],['neutral','neutral'],['density','density'],['radius','radius']])assert.equal(pack.spec[target],Theme.PRESETS[id][key]);
+    if(Theme.PRESETS[id].pattern==='image'){assert.equal(pack.spec.background.preset,Theme.PRESETS[id].backgroundId);assert.ok(pack.assets.some(a=>a.path===pack.spec.background.path));assert.ok(pack.css.includes(pack.spec.background.path));}
     assert.ok(!/blob:|data:image/.test(pack.css));assert.ok(pack.spec.radii.island>=pack.spec.radii.card);
     assert.ok(pack.css.includes('--h-md: '+pack.spec.controlHeights.md+'px'));
+  }
+});
+test('palette foreground remains readable on normal and hover backgrounds in both themes',()=>{
+  const luminance=hex=>hex.slice(1).match(/../g).map(x=>parseInt(x,16)/255).map(x=>x<=.04045?x/12.92:((x+.055)/1.055)**2.4).reduce((n,x,i)=>n+x*[.2126,.7152,.0722][i],0);
+  const contrast=(a,b)=>{const x=luminance(a),y=luminance(b);return(Math.max(x,y)+.05)/(Math.min(x,y)+.05);};
+  for(const color of Theme.COLORS){
+    const pack=Theme.createPackage({...choice(),preset:'custom',primary:color});
+    for(const theme of ['S1','S2']){const tokens=pack.spec.tokens[theme];for(const bg of ['--accent-primary','--accent-hover'])assert.ok(contrast(tokens['--accent-fg'],tokens[bg])>=4.5,color+' '+theme+' '+bg);}
   }
 });
 test('invalid state, unsafe SVG and oversized upload are rejected',()=>{

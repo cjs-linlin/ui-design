@@ -45,7 +45,7 @@
   for(const [id,preset] of Object.entries(Theme.PRESETS)){
     const b=element('button','brand-preset');b.type='button';b.dataset.preset=id;
     const palette=element('span','brand-preset-palette');for(const color of [preset.primary,Theme.NEUTRALS[preset.neutral].light[0],preset.nav==='dark'?'#202A38':Theme.NEUTRALS[preset.neutral].light[2]]){const dot=element('i');dot.style.background=color;palette.append(dot);}
-    b.append(palette,document.createTextNode(preset.label));$('presetList').append(b);
+    b.title=preset.label;b.append(palette,element('span','brand-preset-name',preset.label));$('presetList').append(b);
     b.addEventListener('click',()=>{uploadRequests.background++;state={...state,...preset,preset:id,background:null};render();});
   }
   for(const color of Theme.COLORS){const b=element('button','quick-color-swatch');b.type='button';b.style.background=color;b.dataset.color=color;b.setAttribute('aria-label','品牌色 '+color);$('colorList').insertBefore(b,$('colorList').lastElementChild);b.addEventListener('click',()=>{state.primary=color;customize();});}
