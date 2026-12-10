@@ -1,4 +1,4 @@
 interface:
   display_name: "UI 设计"
-  short_description: "基于设计母版与换肤基线快速出可操作 HTML，支持定制 Pen 原型及现有界面优化验收"
-  default_prompt: "使用 $ui-design：新项目先确认品牌换肤并落地 theme-override.css（明确沿用默认或已有皮肤可跳过），再按复杂度选母版 HTML 或定制 Pen；已有页面直接优化，按确认范围完成设计与实测验收。"
+  short_description: "新页面先选风格再画 Pen；已有 Pen 原地优化，已有页面代码直接修改并实测验收"
+  default_prompt: "使用 $ui-design 先判断三条互斥路径：从零新页面先自动运行风格选择器并等待确认（明确沿用默认或已有皮肤可跳过），读取 theme-spec.json 与 theme-override.css 后确认目标 .pen，渲染确认再出 HTML；已有 Pen 原地优化，不另建文件或重选皮肤；已有代码直接修改并用 ego-browser 验收，不画 Pen、不拉选择器。"
