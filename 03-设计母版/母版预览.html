@@ -57,7 +57,7 @@ SOFTWARE.
 <body>
   <!-- TOP HEADER BAR (52px) -->
   <header class="app-header" aria-label="母版展示器">
-    <nav class="segmented sm" id="mainViewTabs" role="tablist" aria-label="设计系统一级导航"><button class="seg-tab active" id="category-templates" data-category="templates" role="tab" aria-selected="true" tabindex="0">模板页面</button><button class="seg-tab" id="category-components" data-category="components" role="tab" aria-selected="false" tabindex="-1">组件库</button><button class="seg-tab" id="category-assets" data-category="assets" role="tab" aria-selected="false" tabindex="-1">图标与插画</button><button class="seg-tab" id="category-brand" data-category="brand" role="tab" aria-selected="false" tabindex="-1">品牌换肤</button></nav>
+    <nav class="segmented sm" id="mainViewTabs" role="tablist" aria-label="设计系统一级导航"><button class="seg-tab active" id="category-templates" data-category="templates" role="tab" aria-selected="true" tabindex="0">模板页面</button><button class="seg-tab" id="category-components" data-category="components" role="tab" aria-selected="false" tabindex="-1">组件库</button><button class="seg-tab" id="category-assets" data-category="assets" role="tab" aria-selected="false" tabindex="-1">图标与插画</button></nav>
 
     <div class="console-subbar" id="consoleSubbar"><nav class="segmented sm" id="consoleSubTabs" role="tablist" aria-label="模板页面子导航"></nav></div>
 
@@ -946,20 +946,20 @@ SOFTWARE.
 
   </header>
 
-  <div class="template-content settings-page"><div id="extSettingsHost">
-<div class="settings-modal-frame" id="extSettingsFrame">
-<div class="settings-head"><span>工作台设置</span></div>
-<div class="settings-body">
+  <div class="template-content settings-page"><div class="settings-workspace" id="extSettingsHost">
+<aside class="island settings-sidebar" aria-label="工作台设置导航"><h2 class="settings-sidebar-title">工作台设置</h2>
 <nav aria-label="设置分类" class="settings-nav">
 <button aria-pressed="true" class="settings-nav-btn active" data-ext-setting="model"><svg aria-hidden="true" fill="none" focusable="false" height="15" stroke="currentColor" stroke-linecap="round" stroke-width="1.75" viewbox="0 0 24 24" width="15"><path d="m21 2-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0 3 3L22 7l-3-3m-3.5 3.5L19 4"></path></svg>模型与接口</button>
 <button aria-pressed="false" class="settings-nav-btn" data-ext-setting="storage"><svg aria-hidden="true" fill="none" focusable="false" height="15" stroke="currentColor" stroke-linecap="round" stroke-width="1.75" viewbox="0 0 24 24" width="15"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path></svg>本地存储</button>
 <button aria-pressed="false" class="settings-nav-btn" data-ext-setting="appearance"><svg aria-hidden="true" fill="none" focusable="false" height="15" stroke="currentColor" stroke-linecap="round" stroke-width="1.75" viewbox="0 0 24 24" width="15"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>外观与快捷键</button>
-</nav>
+</nav></aside>
+<section class="island settings-panel" id="extSettingsFrame" aria-labelledby="extSettingsGroupTitle">
+<header class="settings-panel-head"><h2 id="extSettingsGroupTitle">模型与接口</h2><p id="extSettingsGroupDescription">配置连接、默认模型与任务参数。</p></header>
 <div class="settings-content">
 <div class="settings-pane active" data-ext-pane="model">
 <div class="form-group"><label class="form-label-row" for="extKeyInput"><span>API 密钥</span><span class="status-pill" id="extConnectionState"><span class="dot dot-neutral"></span>未检测</span></label><div class="composite-row"><div class="input-affix-wrap"><input autocomplete="off" class="input" id="extKeyInput" spellcheck="false" type="password" value="demo-local-preview-key"><button aria-label="显示密钥" aria-pressed="false" class="input-affix-btn" id="extKeyToggle"><svg aria-hidden="true" fill="none" focusable="false" height="15" stroke="currentColor" stroke-linecap="round" stroke-width="1.75" viewbox="0 0 24 24" width="15"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"></path><circle cx="12" cy="12" r="3"></circle></svg></button></div><button class="btn btn-secondary" id="extConnectionTest">测试连接</button></div></div>
 <div class="form-group"><label class="form-label-row" for="extModelTrigger">默认对话模型</label><div class="select-box ext-model-select" id="extModelSelect"><button aria-expanded="false" aria-haspopup="listbox" class="select-trigger" id="extModelTrigger"><span class="ext-select-value">DeepSeek-V3</span><svg aria-hidden="true" class="select-chevron chevron-icon" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24"><path d="m6 9 6 6 6-6"></path></svg></button><div aria-label="默认对话模型" class="select-menu" inert="" role="listbox"><button aria-selected="true" class="select-item selected" data-ext-model="DeepSeek-V3" role="option">DeepSeek-V3</button><button aria-selected="false" class="select-item" data-ext-model="GPT-4.1" role="option">GPT-4.1</button><button aria-selected="false" class="select-item" data-ext-model="Claude Sonnet" role="option">Claude Sonnet</button></div></div></div>
-<div class="form-group"><label class="form-label-row" for="extRequestTimeout">请求超时</label><div class="input-affix-wrap settings-number-control"><input class="input" id="extRequestTimeout" type="number" inputmode="numeric" min="1" max="300" step="1" value="60"><span class="settings-number-unit" aria-hidden="true">秒</span></div></div><div class="form-group"><label class="form-label-row" for="extConcurrency">最大并发</label><div class="input-affix-wrap settings-number-control"><input class="input" id="extConcurrency" type="number" inputmode="numeric" min="1" max="16" step="1" value="3"><span class="settings-number-unit" aria-hidden="true">个</span></div></div><div class="form-row-between"><label for="extAutoSave">自动保存草稿</label><button aria-checked="true" aria-label="自动保存草稿" class="switch on" id="extAutoSave" role="switch"></button></div>
+<div class="settings-number-grid"><div class="form-group"><label class="form-label-row" for="extRequestTimeout">请求超时</label><div class="input-affix-wrap settings-number-control"><input class="input" id="extRequestTimeout" type="number" inputmode="numeric" min="1" max="300" step="1" value="60"><span class="settings-number-unit" aria-hidden="true">秒</span></div></div><div class="form-group"><label class="form-label-row" for="extConcurrency">最大并发</label><div class="input-affix-wrap settings-number-control"><input class="input" id="extConcurrency" type="number" inputmode="numeric" min="1" max="16" step="1" value="3"><span class="settings-number-unit" aria-hidden="true">个</span></div></div></div><div class="form-row-between"><label for="extAutoSave">自动保存草稿</label><button aria-checked="true" aria-label="自动保存草稿" class="switch on" id="extAutoSave" role="switch"></button></div>
 </div>
 <div class="settings-pane" data-ext-pane="storage">
 <div class="form-group"><label class="form-label-row" for="extDirectory">保存目录</label><div class="composite-row"><div class="input-affix-wrap"><input class="input" id="extDirectory" readonly value="E:\设计资料"></div><button class="btn btn-secondary" id="extDirectorySwitch">切换示例</button></div></div>
@@ -967,9 +967,8 @@ SOFTWARE.
 </div>
 <div class="settings-pane" data-ext-pane="appearance"><div class="form-group"><span class="form-label-row">快捷键</span><div class="form-row-between"><span>打开搜索</span><kbd class="shortcut-key">Ctrl K</kbd></div><div class="form-row-between"><span>关闭浮层</span><kbd class="shortcut-key">Esc</kbd></div></div><button class="btn btn-secondary ext-fit" id="extThemeToggle">切换主题（立即生效）</button></div>
 </div>
-</div>
 <div class="settings-foot"><button class="btn btn-ghost" id="extSettingsReset">恢复默认</button><div class="comp-row"><button class="btn btn-secondary" id="extSettingsCancel">取消</button><button class="btn btn-primary" id="extSettingsSave">保存设置</button></div></div>
-</div>
+</section>
 </div>
 </div></section><!-- ======================================================================
          VIEW 5: 组件与动效 (11 Core Components & 6 Loaders)
@@ -1146,27 +1145,7 @@ SOFTWARE.
 </svg>
 </div><span class="demo-note">内联 SVG 占位 · modal-danger；替换时保留槽位与透明背景。</span></article>
 </div></section>
-<section class="view-pane" id="pane-brand" role="tabpanel" aria-labelledby="category-brand">
-  <div class="brand-layout">
-    <aside class="island brand-config scroll-y" aria-label="品牌配置">
-      <section class="brand-field-group"><h2>快捷预设皮肤</h2><div class="brand-presets" id="brandPresetList"></div></section>
-      <section class="brand-field-group"><h2>品牌标识</h2><label class="field"><span class="field-label">系统名称</span><input class="input" id="brandNameInput" value="设计母版基线" maxlength="24" autocomplete="off"></label><div class="brand-file-row"><button class="btn btn-secondary" id="brandLogoUpload">上传 Logo</button><button class="btn btn-ghost btn-sm" id="brandLogoRemove" hidden>移除</button></div><input type="file" id="brandLogoFile" accept="image/png,image/jpeg,image/webp,image/svg+xml" hidden><span class="demo-note truncate" id="brandLogoName" hidden></span></section>
-      <section class="brand-field-group"><h2>交互主色</h2><div class="brand-color-row" id="brandColors"><label class="quick-color-swatch custom-color-control" title="自定义品牌色"><svg aria-hidden="true" fill="none" focusable="false" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
-<path d="M12 22a1 1 0 0 1 0-20 10 9 0 0 1 10 9 5 5 0 0 1-5 5h-2.25a1.75 1.75 0 0 0-1.4 2.8l.3.4a1.75 1.75 0 0 1-1.4 2.8z"></path>
-<circle cx="13.5" cy="6.5" fill="currentColor" r=".5"></circle>
-<circle cx="17.5" cy="10.5" fill="currentColor" r=".5"></circle>
-<circle cx="6.5" cy="12.5" fill="currentColor" r=".5"></circle>
-<circle cx="8.5" cy="7.5" fill="currentColor" r=".5"></circle>
-</svg><input type="color" id="brandColorPicker" aria-label="自定义品牌色" value="#18181b"></label></div></section>
-      <section class="brand-field-group"><h2>画布底纹与背景</h2><div class="brand-patterns" id="brandPatterns"><button class="brand-option active" data-brand-pattern="solid">纯色</button><button class="brand-option" data-brand-pattern="dots">微点阵</button><button class="brand-option" data-brand-pattern="gradient">淡渐变</button><button class="brand-option" data-brand-pattern="image">背景图</button></div><div class="brand-file-row"><button class="btn btn-secondary" id="brandBackgroundUpload">上传背景图</button><button class="btn btn-ghost btn-sm" id="brandBackgroundRemove" hidden>移除</button></div><input type="file" id="brandBackgroundFile" accept="image/png,image/jpeg,image/webp,image/svg+xml" hidden><span class="demo-note truncate" id="brandBackgroundName" hidden></span></section>
-      <section class="brand-field-group"><h2>圆角气质</h2><div class="segmented brand-radius" id="brandRadius"><button class="seg-tab" data-brand-radius="sharp">偏锐利</button><button class="seg-tab active" data-brand-radius="standard">标准浮岛</button><button class="seg-tab" data-brand-radius="round">柔和圆润</button></div></section>
-    </aside>
-    <div class="brand-workspace">
-      <section class="island brand-live-preview" aria-label="实时微预览"><header class="brand-preview-head"><span class="brand-preview-name"><span class="brand-mini-mark"><span class="brand-monogram"></span></span><strong class="brand-system-title" aria-label="设计母版基线"></strong></span><span class="demo-note">实时联动</span></header><div class="brand-micro-body"><div class="brand-micro-canvas"><span class="brand-canvas-sample">画布预览</span></div><div class="brand-micro-controls"><input class="input" aria-label="换肤预览输入框" placeholder="输入与焦点预览"><div class="comp-row"><span class="status-pill done"><span class="dot"></span>已就绪</span><button class="switch on" type="button" data-switch aria-label="微预览开关"></button></div><button class="btn btn-primary" data-toast="主要操作反馈演示">主要操作</button></div></div></section>
-      <section class="island brand-code-panel" aria-label="主题代码导出"><header class="brand-export-head"><h2>theme-override.css</h2><div class="brand-export-actions"><button class="btn btn-secondary" id="brandReset">恢复默认</button><button class="btn btn-primary" id="brandCopy">一键复制 theme-override.css</button></div></header><textarea class="brand-code" id="brandCode" readonly spellcheck="false" wrap="soft" aria-label="theme-override.css 覆盖代码"></textarea><div class="brand-export-foot"><span class="demo-note" id="brandCopyStatus" role="status" aria-live="polite">20 行纯变量覆盖，放在三个基础 CSS 之后。</span><span class="demo-note" id="brandAssetHint" hidden></span></div></section>
-    </div>
-  </div>
-</section>
+
 
   </main>
 
@@ -1392,8 +1371,7 @@ document.getElementById('l4ResetBtn').addEventListener('click',()=>queueMicrotas
     const CONSOLE_GROUPS = [
       {id:'templates',label:'模板页面',items:[['l1','L1 画布'],['l2','L2 创作首页'],['l3','L3 资源库'],['l4','L4 三栏工作台'],['l5','L5 设置中心']]},
       {id:'components',label:'组件库',items:[['core','基础组件'],['loaders','加载动效'],['rules','文字与秩序']]},
-      {id:'assets',label:'图标与插画',items:[['icons','图标库'],['illustrations','插画与空状态']]},
-      {id:'brand',label:'品牌换肤',items:[['brand','品牌换肤']]}
+      {id:'assets',label:'图标与插画',items:[['icons','图标库'],['illustrations','插画与空状态']]}
     ];
     const consoleLastView = new Map(CONSOLE_GROUPS.map(group=>[group.id,group.items[0][0]]));
     function syncConsoleNav(viewId) {
@@ -1406,9 +1384,9 @@ document.getElementById('l4ResetBtn').addEventListener('click',()=>queueMicrotas
         button.setAttribute('aria-controls','pane-'+consoleLastView.get(button.dataset.category));
       });
       const subnav=document.getElementById('consoleSubTabs');
-      document.getElementById('consoleSubbar').hidden=group.id==='brand';
+      document.getElementById('consoleSubbar').hidden=false;
       if(subnav.dataset.category!==group.id){
-        subnav.replaceChildren(...(group.id==='brand'?[]:group.items.map(([id,label])=>{
+        subnav.replaceChildren(...(group.items.map(([id,label])=>{
           const button=document.createElement('button');button.className='seg-tab';button.id='subtab-'+id;
           button.dataset.view=id;button.textContent=label;button.setAttribute('role','tab');button.setAttribute('aria-controls','pane-'+id);return button;
         })));
@@ -2143,7 +2121,7 @@ function applyMasterTheme(theme,notify=true){
   $('l3DetailBack').addEventListener('click',()=>returnToList());document.querySelectorAll('[data-detail-return]').forEach(b=>b.addEventListener('click',()=>returnToList()));
   document.querySelector('.l3-sidebar').addEventListener('click',e=>{if(e.target.closest('.l3-cat-btn')&&detailId!==null)returnToList(false);},true);
   let previousView=document.querySelector('.view-pane.active').id.slice(5),origin='l3';
-  const labels={l1:'画布',l2:'创作首页',l3:'资源库',l4:'三栏工作台',l5:'设置中心',core:'基础组件',rules:'文字与秩序',icons:'图标库',loaders:'加载动效',illustrations:'插画与空状态',brand:'品牌换肤'};
+  const labels={l1:'画布',l2:'创作首页',l3:'资源库',l4:'三栏工作台',l5:'设置中心',core:'基础组件',rules:'文字与秩序',icons:'图标库',loaders:'加载动效',illustrations:'插画与空状态'};
   window.addEventListener('master-viewchange',e=>{if((e.detail==='l1'||e.detail==='l4')&&previousView!==e.detail&&!['l1','l4'].includes(previousView))origin=previousView;previousView=e.detail;['l1WorkspaceBack','l4WorkspaceBack'].forEach(id=>{$(id).dataset.tip='返回'+labels[origin];$(id).setAttribute('aria-label','返回'+labels[origin]);});});
   ['l1WorkspaceBack','l4WorkspaceBack'].forEach(id=>$(id).addEventListener('click',()=>switchView(origin)));
   $('l3DetailOpenCanvas').addEventListener('click',()=>{const item=state.items.find(i=>i.id===detailId);state.l1ResourceAsset=item?.asset;document.querySelector('#pane-l1 .active-crumb').textContent=item?.name||'未命名';bindAssetSlots();switchView('l1');showL1Frame('已从资源详情打开画布');});
@@ -2170,7 +2148,13 @@ function applyMasterTheme(theme,notify=true){
     if(!visible){closeContext();expanded($('extTaskPopover'),false);$('extTaskPill').setAttribute('aria-expanded','false');}
   }
   window.addEventListener('master-viewchange',e=>{modelOpen(false);closeAllMenus();syncFloating();history.replaceState(null,'','#'+e.detail);});
-  function settingsPane(name){document.querySelectorAll('[data-ext-pane]').forEach(p=>p.classList.toggle('active',p.dataset.extPane===name));document.querySelectorAll('[data-ext-setting]').forEach(b=>{const on=b.dataset.extSetting===name;b.classList.toggle('active',on);b.setAttribute('aria-pressed',String(on));});}
+  const settingsGroups={model:['模型与接口','配置连接、默认模型与任务参数。'],storage:['本地存储','管理保存位置与历史版本。'],appearance:['外观与快捷键','调整界面主题，查看常用快捷键。']};
+  function settingsPane(name){
+    const group=settingsGroups[name];if(!group)return;
+    document.querySelectorAll('[data-ext-pane]').forEach(p=>p.classList.toggle('active',p.dataset.extPane===name));
+    document.querySelectorAll('[data-ext-setting]').forEach(b=>{const on=b.dataset.extSetting===name;b.classList.toggle('active',on);b.setAttribute('aria-pressed',String(on));});
+    $('extSettingsGroupTitle').textContent=group[0];$('extSettingsGroupDescription').textContent=group[1];
+  }
   document.querySelectorAll('[data-ext-setting]').forEach(b=>b.addEventListener('click',()=>settingsPane(b.dataset.extSetting)));
   $('extKeyToggle').addEventListener('click',()=>{const shown=$('extKeyInput').type==='password';$('extKeyInput').type=shown?'text':'password';$('extKeyToggle').setAttribute('aria-pressed',String(shown));$('extKeyToggle').setAttribute('aria-label',shown?'隐藏密钥':'显示密钥');});
   $('extConnectionTest').addEventListener('click',()=>{const ok=!!$('extKeyInput').value.trim();$('extConnectionState').innerHTML=`<span class="dot dot-${ok?'success':'warn'}"></span>${ok?'演示成功':'未填写'}`;notice(ok?'连接反馈演示：成功':'请先填写示例密钥',ok?'success':'warn');});
@@ -2303,134 +2287,35 @@ function applyMasterTheme(theme,notify=true){
 })();
 
 
-// 品牌覆盖层只修改当前文档根变量；基础 Token、组件和加载样式文件保持独立。
-(() => {
-  const $=id=>document.getElementById(id),root=document.documentElement;
-  const PRESETS={
-    charcoal:{label:'极简炭黑',primary:'#18181B',radius:'standard',pattern:'dots',light:['#F5F6F8','#F3F4F6','#EBEDF0'],dark:['#0B0C0E','#1C1F24','#242830']},
-    warm:{label:'暖米轻奢',primary:'#846C50',radius:'round',pattern:'gradient',light:['#F7F4EF','#F1ECE4','#E9E2D8'],dark:['#14110E','#242019','#302A22']},
-    tech:{label:'科技蓝灰',primary:'#425D7A',radius:'sharp',pattern:'dots',light:['#F2F5F8','#EAF0F5','#E1E8EF'],dark:['#0D1218','#1B242F','#263241']},
-    forest:{label:'低饱和森绿',primary:'#46634E',radius:'standard',pattern:'solid',light:['#F1F5F1','#EAF0EA','#E0E9E1'],dark:['#0F1510','#1B271E','#28372B']}
-  };
-  const RADII={sharp:['10px','8px','6px'],standard:['16px','12px','8px'],round:['24px','16px','12px']};
-  const COLORS=['#18181B','#846C50','#425D7A','#46634E','#8D5860','#6D6280'];
-  const defaultState=()=>({palette:'charcoal',preset:'charcoal',name:'设计母版基线',primary:'#18181B',radius:'standard',pattern:'dots',logo:null,background:null});
-  let brand=defaultState(),logoRequest=0,backgroundRequest=0;
-  const hexRgb=hex=>hex.slice(1).match(/../g).map(value=>parseInt(value,16));
-  const rgbHex=rgb=>'#'+rgb.map(value=>Math.round(value).toString(16).padStart(2,'0')).join('').toUpperCase();
-  const mix=(hex,target,amount)=>rgbHex(hexRgb(hex).map((value,index)=>value+(hexRgb(target)[index]-value)*amount));
-  const rgba=(hex,alpha)=>'rgba('+hexRgb(hex).join(',')+','+alpha+')';
-  const luminance=hex=>hexRgb(hex).map(v=>v/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4).reduce((sum,v,index)=>sum+v*[.2126,.7152,.0722][index],0);
-  function accentForeground(hex){
-    const value=luminance(hex),dark=(value+.05)/(luminance('#111827')+.05),light=1.05/(value+.05);
-    if(Math.max(dark,light)<4.5)return '#000000';return dark>=light?'#111827':'#FFFFFF';
-  }
-  const cssString=value=>JSON.stringify(String(value)).replace(/\u007f/g,'').replace(/</g,'\\3C ');
-  function scheme(theme,exporting=false){
-    const dark=theme==='S2',palette=PRESETS[brand.palette],neutral=brand.palette==='charcoal'&&brand.primary==='#18181B';
-    const accent=neutral?(dark?'#F4F4F5':'#18181B'):(dark?mix(brand.primary,'#FFFFFF',.60):brand.primary);
-    const [canvas,subtle,hover]=palette[dark?'dark':'light'],[islandRadius,cardRadius,controlRadius]=RADII[brand.radius];
-    const values={
-      '--accent-primary':accent,'--accent':'var(--accent-primary)',
-      '--accent-hover':neutral?(dark?'#E4E4E7':'#27272A'):mix(accent,dark?'#FFFFFF':'#000000',dark?.12:.10),
-      '--accent-fg':accentForeground(accent),
-      '--focus-ring':rgba(accent,dark?.14:.08),
-      '--selection-bg':neutral&&dark?'rgba(255,255,255,.18)':rgba(accent,dark?.18:.12),
-      '--selection-text':neutral?(dark?'#F4F4F5':'#18181B'):'var(--text-primary)',
-      '--bg-canvas':canvas,'--bg-subtle':subtle,'--bg-hover':hover,
-      '--radius-island':islandRadius,'--radius-card':cardRadius,'--radius-control':controlRadius,
-      '--canvas-background':'none','--canvas-background-size':'auto'
-    };
-    if(brand.pattern==='dots'){
-      values['--canvas-background']='radial-gradient(var(--dot-grid) 1px,transparent 1px)';values['--canvas-background-size']='20px 20px';
-    }else if(brand.pattern==='gradient'){
-      values['--canvas-background']='linear-gradient(135deg,'+rgba(accent,dark?.07:.035)+',transparent 55%,'+rgba(accent,dark?.04:.02)+')';
-    }else if(brand.pattern==='image'&&brand.background){
-      const source=exporting?'./assets/brand-background.'+brand.background.ext:brand.background.url;
-      const soft=rgba(canvas,dark?.88:.86);values['--canvas-background']='linear-gradient('+soft+','+soft+'),url('+cssString(source)+')';values['--canvas-background-size']='cover';
-    }
-    return values;
-  }
-  const declarations=(values,keys)=>'  '+keys.map(key=>key+': '+values[key]+';').join(' ');
-  function exportTheme(){
-    const logo=brand.logo?'url('+cssString('./assets/brand-logo.'+brand.logo.ext)+')':'none';
-    const lines=[':root {','  --brand-name: '+cssString(brand.name)+'; --brand-logo: '+logo+';','  --brand-symbol: '+(brand.logo?'""':'"UI"')+'; --brand-logo-surface: '+(brand.logo?'transparent':'var(--accent)')+';','}'];
-    for(const [selector,theme] of [[':root, [data-theme="S1"]','S1'],['[data-theme="S2"]','S2']]){
-      const values=scheme(theme,true);lines.push(selector+' {',
-        declarations(values,['--accent-primary','--accent','--accent-hover','--accent-fg']),
-        declarations(values,['--focus-ring','--selection-bg','--selection-text']),
-        declarations(values,['--bg-canvas','--bg-subtle','--bg-hover']),
-        declarations(values,['--radius-island','--radius-card','--radius-control']),
-        declarations(values,['--canvas-background']),declarations(values,['--canvas-background-size']),'}');
-    }
-    return lines.join('\n');
-  }
-  function applyBrand(){
-    Object.entries(scheme(root.dataset.theme)).forEach(([key,value])=>root.style.setProperty(key,value));
-    root.style.setProperty('--brand-name',cssString(brand.name));root.style.setProperty('--brand-symbol',brand.logo?'""':'"UI"');
-    root.style.setProperty('--brand-logo',brand.logo?'url('+cssString(brand.logo.url)+')':'none');root.style.setProperty('--brand-logo-surface',brand.logo?'transparent':'var(--accent)');
-    document.querySelectorAll('.brand-system-title').forEach(el=>el.setAttribute('aria-label',brand.name));document.querySelectorAll('.brand-badge').forEach(el=>el.setAttribute('aria-label',brand.name+' Logo'));
-    document.title=brand.name+' · 设计系统控制台';
-    if($('brandNameInput').value!==brand.name&&document.activeElement!==$('brandNameInput'))$('brandNameInput').value=brand.name;
-    document.querySelectorAll('[data-brand-preset]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.brandPreset===brand.preset)));
-    document.querySelectorAll('[data-brand-color]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.brandColor===brand.primary)));
-    document.querySelectorAll('[data-brand-pattern]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.brandPattern===brand.pattern)));
-    document.querySelectorAll('[data-brand-radius]').forEach(button=>{const on=button.dataset.brandRadius===brand.radius;button.classList.toggle('active',on);button.setAttribute('aria-pressed',String(on));});
-    $('brandColorPicker').value=brand.primary;
-    for(const [prefix,file] of [['Logo',brand.logo],['Background',brand.background]]){
-      $('brand'+prefix+'Remove').hidden=!file;$('brand'+prefix+'Name').hidden=!file;$('brand'+prefix+'Name').textContent=file?.name||'';
-    }
-    $('brandCode').value=exportTheme();$('brandCopyStatus').textContent='20 行纯变量覆盖，放在三个基础 CSS 之后。';delete $('brandCopy').dataset.copyStatus;
-    const assets=[];if(brand.logo)assets.push('Logo → assets/brand-logo.'+brand.logo.ext);if(brand.background&&brand.pattern==='image')assets.push('背景 → assets/brand-background.'+brand.background.ext);
-    $('brandAssetHint').hidden=!assets.length;$('brandAssetHint').textContent=assets.length?'新项目另需复制：'+assets.join('；'):'示意插画沿用 assets/，可按项目替换。';
-  }
-  function customize(){brand.preset='custom';applyBrand();}
-  Object.entries(PRESETS).forEach(([id,preset])=>{
-    const button=document.createElement('button');button.className='brand-preset';button.dataset.brandPreset=id;button.type='button';
-    const palette=document.createElement('span');palette.className='brand-preset-palette';
-    [preset.primary,...preset.light.slice(0,2)].forEach(color=>{const dot=document.createElement('i');dot.style.background=color;palette.append(dot);});
-    button.append(palette,document.createTextNode(preset.label));$('brandPresetList').append(button);
-    button.addEventListener('click',()=>{++backgroundRequest;brand={...brand,palette:id,preset:id,primary:preset.primary,radius:preset.radius,pattern:preset.pattern};applyBrand();});
-  });
-  COLORS.forEach(color=>{
-    const button=document.createElement('button');button.className='quick-color-swatch';button.type='button';button.style.background=color;button.dataset.brandColor=color;button.setAttribute('aria-label','品牌色 '+color);
-    $('brandColors').insertBefore(button,$('brandColors').lastElementChild);button.addEventListener('click',()=>{brand.primary=color;customize();});
-  });
-  $('brandNameInput').addEventListener('input',()=>{brand.name=$('brandNameInput').value.trim()||'设计母版基线';applyBrand();});
-  $('brandColorPicker').addEventListener('input',()=>{brand.primary=$('brandColorPicker').value.toUpperCase();customize();});
-  $('brandPatterns').addEventListener('click',event=>{const button=event.target.closest('[data-brand-pattern]');if(!button)return;if(button.dataset.brandPattern==='image'&&!brand.background){$('brandBackgroundFile').click();return;}++backgroundRequest;brand.pattern=button.dataset.brandPattern;customize();});
-  $('brandRadius').addEventListener('click',event=>{const button=event.target.closest('[data-brand-radius]');if(button){brand.radius=button.dataset.brandRadius;customize();}});
-  function loadImage(file,maxMB){
-    return new Promise((resolve,reject)=>{
-      const types={'image/png':'png','image/jpeg':'jpg','image/webp':'webp','image/svg+xml':'svg'},ext=types[file.type];
-      if(!ext||file.size>maxMB*1024*1024){reject(new Error('请选择 '+maxMB+'MB 以内的 PNG、JPG、WebP 或 SVG'));return;}
-      const url=URL.createObjectURL(file),img=new Image();
-      img.onerror=()=>{URL.revokeObjectURL(url);reject(new Error('无法识别这张图片'));};img.onload=()=>resolve({url,name:file.name,ext});img.src=url;
-    });
-  }
-  for(const [prefix,key,maxMB] of [['Logo','logo',2],['Background','background',8]]){
-    $('brand'+prefix+'Upload').addEventListener('click',()=>$('brand'+prefix+'File').click());
-    $('brand'+prefix+'File').addEventListener('change',async event=>{
-      const file=event.target.files[0];event.target.value='';if(!file)return;
-      const request=key==='logo'?++logoRequest:++backgroundRequest;
-      try{const result=await loadImage(file,maxMB);if(request!==(key==='logo'?logoRequest:backgroundRequest)){URL.revokeObjectURL(result.url);return;}const previous=brand[key];brand[key]=result;if(key==='background'){brand.pattern='image';brand.preset='custom';}applyBrand();if(previous)URL.revokeObjectURL(previous.url);}
-      catch(error){if(request===(key==='logo'?logoRequest:backgroundRequest))showToast(error.message);}
-    });
-    $('brand'+prefix+'Remove').addEventListener('click',()=>{if(key==='logo')++logoRequest;else ++backgroundRequest;const previous=brand[key];brand[key]=null;if(key==='background'&&brand.pattern==='image'){brand.pattern='solid';brand.preset='custom';}applyBrand();if(previous)URL.revokeObjectURL(previous.url);});
-  }
-  $('brandReset').addEventListener('click',()=>{++logoRequest;++backgroundRequest;const previous=[brand.logo,brand.background];brand=defaultState();$('brandNameInput').value=brand.name;applyMasterTheme('S1',false);applyBrand();previous.forEach(file=>{if(file)URL.revokeObjectURL(file.url);});showToast('已恢复默认皮肤');});
-  $('brandCopy').addEventListener('click',async()=>{
-    const code=exportTheme();let copied=false;
-    try{await navigator.clipboard.writeText(code);copied=true;}catch(error){
-      const field=document.createElement('textarea');field.value=code;field.setAttribute('aria-label','复制主题代码');field.style.cssText='position:fixed;left:-9999px;top:0';document.body.append(field);field.select();try{copied=document.execCommand('copy');}catch(error){}field.remove();$('brandCopy').focus({preventScroll:true});
-    }
-    $('brandCopy').dataset.copyStatus=copied?'success':'failed';$('brandCopyStatus').textContent=copied?'已复制 theme-override.css · 20 行':'复制未完成，请在代码区全选复制。';showToast(copied?'已复制 theme-override.css':'请在代码区全选复制');
-  });
-  window.addEventListener('master-themechange',applyBrand);applyBrand();
-  window.addEventListener('pagehide',event=>{if(!event.persisted)[brand.logo,brand.background].forEach(file=>{if(file)URL.revokeObjectURL(file.url);});});
-  window.MASTER_BRAND={state:()=>({preset:brand.preset,palette:brand.palette,name:brand.name,primary:brand.primary,radius:brand.radius,pattern:brand.pattern,logo:brand.logo?.name||null,background:brand.background?.name||null,lines:exportTheme().split('\n').length}),exportCSS:exportTheme};
-})();
 
-  </script>
+// 仅独立风格选择器的同源 iframe 可临时覆盖变量；正常打开仍为静态基线。
+(() => {
+  if(!new URLSearchParams(location.search).has('style-picker-preview')||window.parent===window)return;
+  const root=document.documentElement,targetOrigin=location.protocol==='file:'?'*':location.origin;
+  root.classList.add('style-picker-preview');
+  const style=document.createElement('style');style.textContent='.style-picker-preview .app-header{display:none}';document.head.append(style);
+  let imported=null,applying=false;
+  function tell(data){window.parent.postMessage(data,targetOrigin);}
+  function valid(values){return values&&typeof values==='object'&&!Array.isArray(values)&&Object.keys(values).length<=128&&Object.entries(values).every(([key,value])=>/^--[a-z][a-z0-9-]*$/.test(key)&&typeof value==='string'&&value.length<12*1024*1024&&!/(?:javascript|vbscript)\s*:|@import|expression\s*\(/i.test(value));}
+  function paint(){
+    if(!imported)return;
+    Object.entries({...imported.common,...imported.schemes[root.dataset.theme]}).forEach(([key,value])=>root.style.setProperty(key,value));
+    document.querySelectorAll('.brand-system-title').forEach(el=>el.setAttribute('aria-label',imported.name));
+    document.querySelectorAll('.brand-badge').forEach(el=>el.setAttribute('aria-label',imported.name+' Logo'));
+    applyL4Typography();
+  }
+  window.addEventListener('message',event=>{
+    if(event.source!==window.parent||!(event.origin===location.origin||(location.protocol==='file:'&&event.origin==='null')))return;
+    const data=event.data;
+    if(!data||data.type!=='ui-design-style-preview'||!/^l[1-5]$/.test(data.view)||!['S1','S2'].includes(data.theme)||typeof data.name!=='string'||data.name.length>64||!valid(data.common)||!valid(data.schemes?.S1)||!valid(data.schemes?.S2))return;
+    imported=data;applying=true;applyMasterTheme(data.theme,false);switchView(data.view);paint();applying=false;
+    tell({type:'ui-design-style-preview-applied',id:data.id,view:data.view,theme:data.theme});
+  });
+  window.addEventListener('master-themechange',()=>{paint();if(!applying)tell({type:'ui-design-preview-theme',theme:root.dataset.theme});});
+  window.addEventListener('master-viewchange',event=>{if(!applying&&/^l[1-5]$/.test(event.detail))tell({type:'ui-design-preview-view',view:event.detail});});
+  window.STYLE_TEMPLATE_PREVIEW={state:()=>({view:document.querySelector('.view-pane.active')?.id.slice(5),theme:root.dataset.theme,name:imported?.name||null})};
+  tell({type:'ui-design-style-preview-ready'});
+})();
+</script>
 </body>
 </html>

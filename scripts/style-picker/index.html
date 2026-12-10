@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="S1">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer">
+  <title>风格选择器 · UI 设计</title>
+  <link rel="stylesheet" href="../../03-设计母版/tokens.css">
+  <link rel="stylesheet" href="../../03-设计母版/components.css">
+  <link rel="stylesheet" href="../../03-设计母版/loaders.css">
+  <link rel="stylesheet" href="picker.css">
+  <script defer src="theme-core.js"></script><script defer src="offline-export.js"></script><script defer src="picker.js"></script>
+</head>
+<body>
+<header class="picker-header"><div class="picker-title"><span class="picker-mark" aria-hidden="true">UI</span><h1>风格选择器</h1></div><span class="picker-destination" id="destination">正在连接目标项目…</span><button class="btn btn-ghost" id="resetBtn">恢复默认</button></header>
+<main class="picker-body">
+  <aside class="island brand-config" id="configSidebar" aria-label="风格配置">
+    <div class="picker-config-header"><div class="segmented sm picker-config-tabs" id="configTabs" role="tablist" aria-label="风格配置分类">
+      <button class="seg-tab active" id="config-tab-presets" type="button" role="tab" data-config-tab="presets" aria-controls="config-panel-presets" aria-selected="true" tabindex="0">预设</button>
+      <button class="seg-tab" id="config-tab-colors" type="button" role="tab" data-config-tab="colors" aria-controls="config-panel-colors" aria-selected="false" tabindex="-1">色彩</button>
+      <button class="seg-tab" id="config-tab-materials" type="button" role="tab" data-config-tab="materials" aria-controls="config-panel-materials" aria-selected="false" tabindex="-1">质感</button>
+    </div></div>
+    <div class="picker-config-content">
+      <section class="picker-config-panel" id="config-panel-presets" role="tabpanel" aria-labelledby="config-tab-presets" data-config-panel="presets">
+        <div class="brand-field-group" aria-label="快捷预设皮肤"><div class="brand-presets" id="presetList"></div></div>
+        <div class="brand-field-group picker-brand-section" aria-label="品牌标识"><div class="picker-brand-row">
+          <div class="picker-logo-control"><button class="picker-logo-upload" id="logoUpload" type="button" aria-label="上传 Logo" title="上传 Logo"><span id="logoFallback" aria-hidden="true">UI</span><img id="logoThumb" alt="" hidden></button><button class="picker-logo-remove" id="logoRemove" type="button" aria-label="移除 Logo" title="移除 Logo" hidden>×</button></div>
+          <input class="input" id="nameInput" aria-label="系统名称" placeholder="系统名称" value="我的工作台" maxlength="64" autocomplete="off">
+        </div><input type="file" id="logoFile" accept="image/png,image/jpeg,image/webp,image/svg+xml" hidden></div>
+      </section>
+      <section class="picker-config-panel" id="config-panel-colors" role="tabpanel" aria-labelledby="config-tab-colors" data-config-panel="colors" hidden>
+        <section class="brand-field-group"><h2>交互主色</h2><div class="brand-color-row" id="colorList"><label class="picker-custom-color" title="自定义品牌色"><span aria-hidden="true">＋</span><input type="color" id="colorInput" aria-label="自定义品牌色" value="#18181b"></label></div></section>
+        <section class="brand-field-group"><h2>中性底色</h2><div class="picker-neutral-grid"><button type="button" class="picker-neutral-option" data-key="neutral" data-value="cold">冷灰白</button><button type="button" class="picker-neutral-option" data-key="neutral" data-value="blue">极淡蓝灰</button><button type="button" class="picker-neutral-option" data-key="neutral" data-value="stone">暖石白</button><button type="button" class="picker-neutral-option" data-key="neutral" data-value="slate">雾感浅灰</button></div></section>
+        <section class="brand-field-group picker-background-section"><div class="picker-field-heading"><h2>背景图</h2><div class="picker-background-actions"><button type="button" class="picker-inline-remove" id="backgroundClear" aria-label="清除背景图">清除</button><nav class="picker-background-pager" id="backgroundPager" aria-label="背景库翻页"><button type="button" id="backgroundPrev" aria-label="上一页背景" aria-controls="backgroundList">‹</button><output id="backgroundPageLabel" aria-live="polite">1 / 2</output><button type="button" id="backgroundNext" aria-label="下一页背景" aria-controls="backgroundList">›</button></nav></div></div>
+          <div class="brand-background-options" id="backgroundOptions"><div class="brand-background-grid" id="backgroundList"><button type="button" class="brand-background-tile picker-background-upload" id="backgroundUpload" aria-label="上传背景图" title="上传背景图"><span class="picker-upload-placeholder" id="backgroundUploadIcon" aria-hidden="true">＋</span><img id="backgroundThumb" alt="" hidden><span class="picker-background-label" id="backgroundUploadLabel">上传背景</span></button></div>
+            <input type="file" id="backgroundFile" accept="image/png,image/jpeg,image/webp,image/svg+xml" hidden>
+          </div>
+        </section>
+        <div class="picker-strength"><div class="picker-strength-row"><label for="strengthInput">背景强度</label><output id="strengthOutput" class="num-tabular">20%</output><button type="button" class="picker-inline-remove" id="backgroundRemove" aria-label="移除自定义背景" hidden>移除</button></div><input type="range" id="strengthInput" min="0" max="100" value="20" aria-label="背景强度"></div>
+      </section>
+      <section class="picker-config-panel" id="config-panel-materials" role="tabpanel" aria-labelledby="config-tab-materials" data-config-panel="materials" hidden>
+        <section class="brand-field-group"><h2>容器材质</h2><div class="segmented sm picker-choices" role="group" aria-label="容器材质"><button type="button" class="seg-tab" data-key="material" data-value="island">标准浮岛</button><button type="button" class="seg-tab" data-key="material" data-value="glass">磨砂玻璃</button><button type="button" class="seg-tab" data-key="material" data-value="outline">极简线框</button></div></section>
+        <section class="brand-field-group"><h2>导航基调</h2><div class="segmented sm picker-choices" role="group" aria-label="导航基调"><button type="button" class="seg-tab" data-key="nav" data-value="light">全浅统一</button><button type="button" class="seg-tab" data-key="nav" data-value="gray">微灰区隔</button><button type="button" class="seg-tab" data-key="nav" data-value="dark">深色侧栏</button></div></section>
+        <section class="brand-field-group"><h2>界面密度</h2><div class="segmented sm picker-choices" role="group" aria-label="界面密度"><button type="button" class="seg-tab" data-key="density" data-value="compact">紧凑专业</button><button type="button" class="seg-tab" data-key="density" data-value="standard">标准舒适</button><button type="button" class="seg-tab" data-key="density" data-value="relaxed">宽松呼吸</button></div></section>
+        <section class="brand-field-group"><h2>圆角气质</h2><div class="segmented sm picker-choices" role="group" aria-label="圆角气质"><button type="button" class="seg-tab" data-key="radius" data-value="sharp">偏锐利</button><button type="button" class="seg-tab" data-key="radius" data-value="standard">标准浮岛</button><button type="button" class="seg-tab" data-key="radius" data-value="round">柔和圆润</button></div></section>
+      </section>
+    </div>
+  </aside>
+  <section class="island picker-preview" aria-label="实时风格预览">
+    <div class="picker-preview-toolbar"><div class="segmented sm" id="previewModes" role="tablist" aria-label="预览范围"><button class="seg-tab active" role="tab" aria-selected="true" data-mode="mini">迷你工作台</button><button class="seg-tab" role="tab" aria-selected="false" data-mode="full">完整模板页</button></div><div class="segmented sm" id="themeModes" role="group" aria-label="预览主题"><button class="seg-tab active" data-theme="S1" aria-pressed="true">S1 浅色</button><button class="seg-tab" data-theme="S2" aria-pressed="false">S2 深色</button></div></div>
+    <div class="picker-template-nav" id="templateNav" hidden><div class="segmented sm" role="tablist" aria-label="模板页面"><button class="seg-tab active" role="tab" aria-selected="true" data-view="l1">L1 画布</button><button class="seg-tab" role="tab" aria-selected="false" data-view="l2">L2 创作首页</button><button class="seg-tab" role="tab" aria-selected="false" data-view="l3">L3 资源库</button><button class="seg-tab" role="tab" aria-selected="false" data-view="l4">L4 三栏</button><button class="seg-tab" role="tab" aria-selected="false" data-view="l5">L5 设置</button></div><span class="demo-note" id="frameStatus" role="status">等待模板就绪</span></div>
+    <div class="picker-preview-stage" id="previewStage">
+      <div class="picker-mini-viewport" id="miniViewport"><div class="brand-mini-workbench" id="miniPreview" data-theme="S1"><header class="island brand-mini-top"><span class="brand-preview-name"><span class="brand-mini-mark"><span class="brand-monogram"></span></span><strong class="brand-system-title" id="miniTitle"></strong></span><span class="demo-note">工作台</span></header><div class="brand-mini-shell"><nav class="island brand-mini-nav" aria-label="迷你工作台导航"><button class="active">概览</button><button>项目</button><button>设置</button></nav><article class="island brand-mini-card"><div class="brand-mini-card-header"><strong>最近项目</strong><span class="status-pill done"><span class="dot"></span>已就绪</span></div><input class="input" aria-label="预览输入框" placeholder="输入项目名称"><div class="picker-mini-cards"><div class="picker-mini-tile"><strong>界面方案</strong><span class="demo-note">结构清晰，内容优先</span><div class="picker-mini-lines"><i></i><i></i><i></i></div></div><div class="picker-mini-tile"><strong>内容资料库</strong><span class="status-pill draft"><span class="dot"></span>草稿</span><div class="picker-mini-lines"><i></i><i></i><i></i></div></div></div><div class="brand-mini-actions"><button class="btn btn-secondary">查看项目</button><button class="btn btn-primary">新建项目</button></div></article></div></div>
+      </div>
+      <div class="picker-frame-shell" id="frameShell" hidden><iframe id="templateFrame" title="L1–L5完整模板实时预览" referrerpolicy="no-referrer"></iframe></div>
+    </div>
+    <div class="picker-preview-foot"><span class="demo-note" id="selectionSummary">极简冷白浮岛</span><span class="demo-note">选型会同时保存浅色与深色变量</span></div>
+  </section>
+</main>
+<footer class="picker-footer"><div class="picker-result"><strong id="saveStatus" role="status" aria-live="polite">选择风格后应用到项目</strong><span class="demo-note truncate" id="saveDetail">将保存完整 ui-kit、主题配置与所选素材</span></div><button class="btn btn-ghost" id="cancelBtn">取消</button><button class="btn btn-primary" id="applyBtn">确认并应用到项目</button></footer>
+<div class="toast-bar" id="pickerToast" role="status" aria-live="polite"></div>
+</body></html>
