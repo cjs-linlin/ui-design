@@ -57,7 +57,7 @@ SOFTWARE.
 <body>
   <!-- TOP HEADER BAR (52px) -->
   <header class="app-header" aria-label="母版展示器">
-    <nav class="segmented sm" id="mainViewTabs" role="tablist" aria-label="设计系统一级导航"><button class="seg-tab active" id="category-templates" data-category="templates" role="tab" aria-selected="true" tabindex="0">模板页面</button><button class="seg-tab" id="category-components" data-category="components" role="tab" aria-selected="false" tabindex="-1">组件库</button><button class="seg-tab" id="category-assets" data-category="assets" role="tab" aria-selected="false" tabindex="-1">图标与插画</button><button class="seg-tab" id="category-brand" data-category="brand" role="tab" aria-selected="false" tabindex="-1">品牌换肤</button></nav>
+    <nav class="segmented sm" id="mainViewTabs" role="tablist" aria-label="设计系统一级导航"><button class="seg-tab active" id="category-templates" data-category="templates" role="tab" aria-selected="true" tabindex="0">模板页面</button><button class="seg-tab" id="category-components" data-category="components" role="tab" aria-selected="false" tabindex="-1">组件库</button><button class="seg-tab" id="category-assets" data-category="assets" role="tab" aria-selected="false" tabindex="-1">图标与插画</button></nav>
 
     <div class="console-subbar" id="consoleSubbar"><nav class="segmented sm" id="consoleSubTabs" role="tablist" aria-label="模板页面子导航"></nav></div>
 
@@ -1145,25 +1145,7 @@ SOFTWARE.
 </svg>
 </div><span class="demo-note">内联 SVG 占位 · modal-danger；替换时保留槽位与透明背景。</span></article>
 </div></section>
-<section class="view-pane" id="pane-brand" role="tabpanel" aria-labelledby="category-brand">
-<div class="brand-layout"><aside class="island brand-config scroll-y" aria-label="品牌配置">
-<section class="brand-field-group"><h2>快捷预设皮肤</h2><div class="brand-presets" id="brandPresetList"></div></section>
-<section class="brand-field-group"><h2>品牌标识</h2><label class="field"><span class="field-label">系统名称</span><input class="input" id="brandNameInput" value="设计母版基线" maxlength="24" autocomplete="off"></label><div class="brand-file-row"><button class="btn btn-secondary" id="brandLogoUpload">上传 Logo</button><button class="btn btn-ghost btn-sm" id="brandLogoRemove" hidden>移除</button></div><input type="file" id="brandLogoFile" accept="image/png,image/jpeg,image/webp,image/svg+xml" hidden><span class="demo-note truncate" id="brandLogoName" hidden></span></section><section class="brand-field-group"><h2>交互主色</h2><div class="brand-color-row" id="brandColors"><label class="quick-color-swatch custom-color-control" title="自定义品牌色"><svg aria-hidden="true" fill="none" focusable="false" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
-<path d="M12 22a1 1 0 0 1 0-20 10 9 0 0 1 10 9 5 5 0 0 1-5 5h-2.25a1.75 1.75 0 0 0-1.4 2.8l.3.4a1.75 1.75 0 0 1-1.4 2.8z"></path>
-<circle cx="13.5" cy="6.5" fill="currentColor" r=".5"></circle>
-<circle cx="17.5" cy="10.5" fill="currentColor" r=".5"></circle>
-<circle cx="6.5" cy="12.5" fill="currentColor" r=".5"></circle>
-<circle cx="8.5" cy="7.5" fill="currentColor" r=".5"></circle>
-</svg><input type="color" id="brandColorPicker" aria-label="自定义品牌色" value="#18181b"></label></div></section>
-<section class="brand-field-group"><h2>画布底纹与背景</h2><div class="brand-patterns" id="brandPatterns"><button class="brand-option" data-brand-pattern="solid">纯色</button><button class="brand-option" data-brand-pattern="dots">微点阵</button><button class="brand-option" data-brand-pattern="gradient">淡渐变</button><button class="brand-option" data-brand-pattern="image">背景图</button></div>
-<div class="brand-background-options" id="brandBackgroundOptions" hidden><div class="brand-background-grid" id="brandBackgroundGrid"></div><label class="brand-strength-label" for="brandStrength">背景强度<output id="brandStrengthValue" class="num-tabular">20%</output></label><input type="range" class="brand-strength-control" id="brandStrength" min="0" max="100" step="1" value="20" aria-label="背景强度"><div class="brand-file-row"><button class="btn btn-secondary" id="brandBackgroundUpload">上传背景图</button><button class="btn btn-ghost btn-sm" id="brandBackgroundRemove" hidden>移除上传</button></div><input type="file" id="brandBackgroundFile" accept="image/png,image/jpeg,image/webp,image/svg+xml" hidden><span class="demo-note truncate" id="brandBackgroundName" hidden></span></div></section>
-<section class="brand-field-group"><h2>容器材质</h2><div class="brand-choice-grid"><button class="brand-option" type="button" data-brand-material="island">标准浮岛</button><button class="brand-option" type="button" data-brand-material="glass">磨砂玻璃</button><button class="brand-option" type="button" data-brand-material="outline">极简线框</button></div></section><section class="brand-field-group"><h2>导航基调</h2><div class="brand-choice-grid"><button class="brand-option" type="button" data-brand-nav="light">全浅统一</button><button class="brand-option" type="button" data-brand-nav="gray">微灰区隔</button><button class="brand-option" type="button" data-brand-nav="dark">深色侧栏</button></div></section><section class="brand-field-group"><h2>中性底色</h2><div class="brand-choice-grid two"><button class="brand-option" type="button" data-brand-neutral="cold">冷灰白</button><button class="brand-option" type="button" data-brand-neutral="blue">极淡蓝灰</button><button class="brand-option" type="button" data-brand-neutral="stone">暖石白</button><button class="brand-option" type="button" data-brand-neutral="slate">雾感浅灰</button></div></section><section class="brand-field-group"><h2>界面密度</h2><div class="brand-choice-grid"><button class="brand-option" type="button" data-brand-density="compact">紧凑专业</button><button class="brand-option" type="button" data-brand-density="standard">标准舒适</button><button class="brand-option" type="button" data-brand-density="relaxed">宽松呼吸</button></div></section><section class="brand-field-group"><h2>圆角气质</h2><div class="brand-choice-grid"><button class="brand-option" type="button" data-brand-radius="sharp">偏锐利</button><button class="brand-option" type="button" data-brand-radius="standard">标准浮岛</button><button class="brand-option" type="button" data-brand-radius="round">柔和圆润</button></div></section>
-</aside><div class="brand-workspace">
-<section class="island brand-live-preview" aria-label="迷你工作台预览"><header class="brand-preview-head"><h2>迷你工作台预览</h2><span class="demo-note">全站同步</span></header>
-<div class="brand-mini-workbench"><header class="island brand-mini-top"><span class="brand-preview-name"><span class="brand-mini-mark"><span class="brand-monogram"></span></span><strong class="brand-system-title" aria-label="设计母版基线"></strong></span><span class="demo-note">工作台</span></header>
-<div class="brand-mini-shell"><nav class="island brand-mini-nav" aria-label="迷你工作台导航"><button class="active" data-mini-nav="overview" aria-pressed="true">概览</button><button data-mini-nav="projects" aria-pressed="false">项目</button><button data-mini-nav="settings" aria-pressed="false">设置</button></nav><article class="island brand-mini-card"><div class="brand-mini-card-header"><strong>项目概览</strong><span class="status-pill done"><span class="dot"></span>已就绪</span></div><input class="input" aria-label="换肤预览输入框" placeholder="为这个工作台命名"><div class="brand-mini-actions"><button class="btn btn-secondary" data-toast="已打开项目预览">查看</button><button class="btn btn-primary" data-toast="主要操作反馈演示">新建项目</button></div></article></div></div></section>
-<section class="island brand-code-panel" aria-label="主题代码导出"><header class="brand-export-head"><h2>theme-override.css</h2><div class="brand-export-actions"><button class="btn btn-secondary" id="brandReset">恢复默认</button><button class="btn btn-primary" id="brandCopy">一键复制 theme-override.css</button></div></header><textarea class="brand-code" id="brandCode" readonly spellcheck="false" wrap="soft" aria-label="theme-override.css 覆盖代码"></textarea><div class="brand-export-foot"><span class="demo-note" id="brandCopyStatus" role="status" aria-live="polite">完整语义变量，包含浅深主题。</span><span class="demo-note" id="brandAssetHint" hidden></span></div></section>
-</div></div></section>
+
 
   </main>
 
@@ -1389,8 +1371,7 @@ document.getElementById('l4ResetBtn').addEventListener('click',()=>queueMicrotas
     const CONSOLE_GROUPS = [
       {id:'templates',label:'模板页面',items:[['l1','L1 画布'],['l2','L2 创作首页'],['l3','L3 资源库'],['l4','L4 三栏工作台'],['l5','L5 设置中心']]},
       {id:'components',label:'组件库',items:[['core','基础组件'],['loaders','加载动效'],['rules','文字与秩序']]},
-      {id:'assets',label:'图标与插画',items:[['icons','图标库'],['illustrations','插画与空状态']]},
-      {id:'brand',label:'品牌换肤',items:[['brand','品牌换肤']]}
+      {id:'assets',label:'图标与插画',items:[['icons','图标库'],['illustrations','插画与空状态']]}
     ];
     const consoleLastView = new Map(CONSOLE_GROUPS.map(group=>[group.id,group.items[0][0]]));
     function syncConsoleNav(viewId) {
@@ -1403,9 +1384,9 @@ document.getElementById('l4ResetBtn').addEventListener('click',()=>queueMicrotas
         button.setAttribute('aria-controls','pane-'+consoleLastView.get(button.dataset.category));
       });
       const subnav=document.getElementById('consoleSubTabs');
-      document.getElementById('consoleSubbar').hidden=group.id==='brand';
+      document.getElementById('consoleSubbar').hidden=false;
       if(subnav.dataset.category!==group.id){
-        subnav.replaceChildren(...(group.id==='brand'?[]:group.items.map(([id,label])=>{
+        subnav.replaceChildren(...(group.items.map(([id,label])=>{
           const button=document.createElement('button');button.className='seg-tab';button.id='subtab-'+id;
           button.dataset.view=id;button.textContent=label;button.setAttribute('role','tab');button.setAttribute('aria-controls','pane-'+id);return button;
         })));
@@ -2140,7 +2121,7 @@ function applyMasterTheme(theme,notify=true){
   $('l3DetailBack').addEventListener('click',()=>returnToList());document.querySelectorAll('[data-detail-return]').forEach(b=>b.addEventListener('click',()=>returnToList()));
   document.querySelector('.l3-sidebar').addEventListener('click',e=>{if(e.target.closest('.l3-cat-btn')&&detailId!==null)returnToList(false);},true);
   let previousView=document.querySelector('.view-pane.active').id.slice(5),origin='l3';
-  const labels={l1:'画布',l2:'创作首页',l3:'资源库',l4:'三栏工作台',l5:'设置中心',core:'基础组件',rules:'文字与秩序',icons:'图标库',loaders:'加载动效',illustrations:'插画与空状态',brand:'品牌换肤'};
+  const labels={l1:'画布',l2:'创作首页',l3:'资源库',l4:'三栏工作台',l5:'设置中心',core:'基础组件',rules:'文字与秩序',icons:'图标库',loaders:'加载动效',illustrations:'插画与空状态'};
   window.addEventListener('master-viewchange',e=>{if((e.detail==='l1'||e.detail==='l4')&&previousView!==e.detail&&!['l1','l4'].includes(previousView))origin=previousView;previousView=e.detail;['l1WorkspaceBack','l4WorkspaceBack'].forEach(id=>{$(id).dataset.tip='返回'+labels[origin];$(id).setAttribute('aria-label','返回'+labels[origin]);});});
   ['l1WorkspaceBack','l4WorkspaceBack'].forEach(id=>$(id).addEventListener('click',()=>switchView(origin)));
   $('l3DetailOpenCanvas').addEventListener('click',()=>{const item=state.items.find(i=>i.id===detailId);state.l1ResourceAsset=item?.asset;document.querySelector('#pane-l1 .active-crumb').textContent=item?.name||'未命名';bindAssetSlots();switchView('l1');showL1Frame('已从资源详情打开画布');});
@@ -2306,141 +2287,35 @@ function applyMasterTheme(theme,notify=true){
 })();
 
 
-// 同一套语义变量驱动配置页、L1–L5和独立导出的覆盖文件。
-(() => {
-  const $=id=>document.getElementById(id),root=document.documentElement;
-  const BACKGROUNDS=[['glacier','冰川弥散光'],['silver','银灰光影'],['violet','柔雾紫蓝'],['forest','森绿晨雾'],['paper','微粒纸张'],['grid','建筑网格'],['space','深空流光']];
-  const PRESETS={
-    cold:{label:'极简冷白浮岛',primary:'#18181B',material:'island',nav:'light',neutral:'cold',density:'standard',radius:'standard',pattern:'solid',backgroundId:'silver',strength:.2},
-    glacier:{label:'冰川磨砂玻璃',primary:'#476783',material:'glass',nav:'gray',neutral:'blue',density:'standard',radius:'round',pattern:'image',backgroundId:'glacier',strength:.55},
-    professional:{label:'专业深栏蓝灰',primary:'#496780',material:'island',nav:'dark',neutral:'blue',density:'compact',radius:'standard',pattern:'image',backgroundId:'silver',strength:.18},
-    geek:{label:'极客线框高密',primary:'#526477',material:'outline',nav:'gray',neutral:'slate',density:'compact',radius:'sharp',pattern:'image',backgroundId:'grid',strength:.45},
-    forest:{label:'森绿纸感工作台',primary:'#4F6D5C',material:'island',nav:'gray',neutral:'stone',density:'relaxed',radius:'round',pattern:'image',backgroundId:'paper',strength:.55},
-    dusk:{label:'暮紫创意空间',primary:'#796883',material:'glass',nav:'dark',neutral:'slate',density:'relaxed',radius:'round',pattern:'image',backgroundId:'violet',strength:.55}
-  };
-  const NEUTRALS={
-    cold:{light:['#F5F6F8','#FFFFFF','#F3F4F6','#EBEDF0'],dark:['#0B0C0E','#14161A','#1C1F24','#242830']},
-    blue:{light:['#F0F4F8','#FCFDFF','#E9EFF5','#DFE7F0'],dark:['#0C1118','#141C26','#1C2734','#273446']},
-    stone:{light:['#F5F5F2','#FFFFFD','#EFEFED','#E7E7E3'],dark:['#121311','#1A1C18','#242620','#30332C']},
-    slate:{light:['#EFF0F3','#FBFBFD','#E8E9EE','#DEDFE7'],dark:['#101116','#191A22','#242531','#30313F']}
-  };
-  const DENSITIES={compact:[24,32,38,8,16,16,6,46],standard:[28,36,42,12,20,20,8,54],relaxed:[32,42,48,16,24,28,10,62]};
-  const RADII={sharp:['8px','6px','4px'],standard:['16px','12px','8px'],round:['24px','16px','12px']};
-  const COLORS=['#18181B','#476783','#496F78','#4F6D5C','#68806B','#7B7566','#8A705E','#9A6E72','#796883','#67718A'];
-  const defaultState=()=>({...PRESETS.cold,preset:'cold',name:'设计母版基线',logo:null,background:null});
-  let brand=defaultState(),logoRequest=0,backgroundRequest=0;
-  const hexRgb=hex=>hex.slice(1).match(/../g).map(value=>parseInt(value,16));
-  const rgbHex=rgb=>'#'+rgb.map(value=>Math.round(value).toString(16).padStart(2,'0')).join('').toUpperCase();
-  const mix=(hex,target,amount)=>rgbHex(hexRgb(hex).map((value,index)=>value+(hexRgb(target)[index]-value)*amount));
-  const rgba=(hex,alpha)=>'rgba('+hexRgb(hex).join(',')+','+alpha+')';
-  const luminance=hex=>hexRgb(hex).map(v=>v/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4).reduce((sum,v,index)=>sum+v*[.2126,.7152,.0722][index],0);
-  function accentForeground(hex){const value=luminance(hex),dark=(value+.05)/(luminance('#111827')+.05),light=1.05/(value+.05);if(Math.max(dark,light)<4.5)return '#000000';return dark>=light?'#111827':'#FFFFFF';}
-  const cssString=value=>JSON.stringify(String(value)).replace(/\u007f/g,'').replace(/</g,'\\3C ');
-  function backgroundPath(exporting=false){
-    if(brand.background)return exporting?'./assets/brand-background.'+brand.background.ext:brand.background.url;
-    return './assets/backgrounds/'+brand.backgroundId+'.svg';
-  }
-  function scheme(theme,exporting=false){
-    const dark=theme==='S2',neutral=NEUTRALS[brand.neutral],base=neutral[dark?'dark':'light'];
-    const [canvas,island,subtle,hover]=base,[islandRadius,cardRadius,controlRadius]=RADII[brand.radius];
-    const isDefault=brand.primary==='#18181B',accent=isDefault?(dark?'#F4F4F5':'#18181B'):(dark?mix(brand.primary,'#FFFFFF',.60):brand.primary);
-    const glass=brand.material==='glass',outline=brand.material==='outline';
-    const values={
-      '--accent-primary':accent,'--accent':'var(--accent-primary)','--accent-hover':isDefault?(dark?'#E4E4E7':'#27272A'):mix(accent,dark?'#FFFFFF':'#000000',.1),'--accent-fg':accentForeground(accent),
-      '--focus-ring':rgba(accent,dark?.14:.08),'--selection-bg':isDefault&&dark?'rgba(255,255,255,.18)':rgba(accent,dark?.18:.12),'--selection-text':'var(--text-primary)',
-      '--bg-canvas':canvas,'--bg-island':glass?rgba(island,dark?.76:.70):island,'--bg-subtle':subtle,'--bg-hover':hover,
-      '--border-hairline':dark?'rgba(255,255,255,'+(outline?'.20':'.07')+')':'rgba(0,0,0,'+(outline?'.16':'.06')+')',
-      '--border-subtle':dark?'rgba(255,255,255,.12)':'rgba(0,0,0,.08)',
-      '--surface-blur':glass?'16px':'0px',
-      '--shadow-island':outline?'none':dark?'0 2px 12px rgba(0,0,0,.28)':glass?'0 8px 28px rgba(42,57,78,.07)':'0 2px 10px rgba(15,23,42,.03),0 1px 2px rgba(15,23,42,.03)',
-      '--shadow-card':outline?'none':dark?'0 2px 8px rgba(0,0,0,.22)':'0 2px 8px rgba(15,23,42,.045)',
-      '--shadow-card-hover':outline?'none':dark?'0 10px 24px rgba(0,0,0,.40)':'0 10px 24px rgba(15,23,42,.08)',
-      '--shadow-popover':outline?'none':dark?'0 14px 36px rgba(0,0,0,.52)':'0 10px 30px rgba(15,23,42,.08),0 2px 6px rgba(15,23,42,.04)',
-      '--shadow-modal':outline?'none':dark?'0 14px 36px rgba(0,0,0,.52)':'0 10px 30px rgba(15,23,42,.12)',
-      '--glass-bg':rgba(island,dark?.78:.72),'--glass-blur':glass?'16px':'0px',
-      '--radius-island':islandRadius,'--radius-card':cardRadius,'--radius-control':controlRadius,
-      '--nav-bg':brand.nav==='dark'?(dark?'#101620':'#202A38'):brand.nav==='gray'?subtle:(glass?rgba(island,.70):island),
-      '--nav-text':brand.nav==='dark'?'#BBC5D3':dark?'#A7AFBC':'#5D6878',
-      '--nav-active-bg':brand.nav==='dark'?'#354458':hover,'--nav-active-text':brand.nav==='dark'?'#F5F7FA':dark?'#F3F4F6':'#111827',
-      '--nav-border':brand.nav==='dark'?'rgba(255,255,255,.08)':dark?'rgba(255,255,255,.07)':'rgba(0,0,0,.06)',
-      '--background-image':brand.pattern==='image'?'url('+cssString(backgroundPath(exporting))+')':'none','--background-strength':String(brand.strength),
-      '--canvas-background':'none','--canvas-background-size':'auto'
-    };
-    const densityKeys=['--h-sm','--h-md','--h-lg','--gap-island','--pad-panel','--gap-section','--gap-inline','--h-row'];
-    densityKeys.forEach((key,index)=>values[key]=DENSITIES[brand.density][index]+'px');
-    if(brand.pattern==='image'){
-      const wash='color-mix(in srgb,var(--bg-canvas) calc((1 - var(--background-strength)) * 100%),transparent)';
-      values['--canvas-background']='linear-gradient('+wash+','+wash+'),var(--background-image)';values['--canvas-background-size']='cover';
-    }else if(brand.pattern==='dots'){
-      values['--canvas-background']='radial-gradient(var(--dot-grid) 1px,transparent 1px)';values['--canvas-background-size']='20px 20px';
-    }else if(brand.pattern==='gradient')values['--canvas-background']='linear-gradient(135deg,'+rgba(accent,.08)+',transparent 70%)';
-    return values;
-  }
-  function exportTheme(){
-    const common={'--brand-name':cssString(brand.name),'--brand-logo':brand.logo?'url('+cssString('./assets/brand-logo.'+brand.logo.ext)+')':'none','--brand-symbol':brand.logo?'""':'"UI"','--brand-logo-surface':brand.logo?'transparent':'var(--accent)'};
-    const block=(selector,values)=>[selector+' {',...Object.entries(values).map(([key,value])=>'  '+key+': '+value+';'),'}'];
-    return [...block(':root',common),...block(':root, [data-theme="S1"]',scheme('S1',true)),...block('[data-theme="S2"]',scheme('S2',true))].join('\n');
-  }
-  function applyBrand(){
-    Object.entries(scheme(root.dataset.theme)).forEach(([key,value])=>root.style.setProperty(key,value));
-    root.style.setProperty('--brand-name',cssString(brand.name));root.style.setProperty('--brand-symbol',brand.logo?'""':'"UI"');root.style.setProperty('--brand-logo',brand.logo?'url('+cssString(brand.logo.url)+')':'none');root.style.setProperty('--brand-logo-surface',brand.logo?'transparent':'var(--accent)');
-    document.querySelectorAll('.brand-system-title').forEach(el=>el.setAttribute('aria-label',brand.name));document.querySelectorAll('.brand-badge').forEach(el=>el.setAttribute('aria-label',brand.name+' Logo'));document.title=brand.name+' · 设计系统控制台';
-    if(document.activeElement!==$('brandNameInput'))$('brandNameInput').value=brand.name;
-    for(const key of ['preset','color','pattern','radius','material','nav','neutral','density','background']){
-      const expected=key==='color'?brand.primary:key==='background'?(brand.background?'custom':brand.backgroundId):brand[key];
-      document.querySelectorAll('[data-brand-'+key+']').forEach(button=>{const on=button.dataset['brand'+key[0].toUpperCase()+key.slice(1)]===expected;button.setAttribute('aria-pressed',String(on));button.classList.toggle('active',on);});
-    }
-    $('brandColorPicker').value=brand.primary;$('brandBackgroundOptions').hidden=brand.pattern!=='image';$('brandStrength').value=Math.round(brand.strength*100);$('brandStrengthValue').textContent=Math.round(brand.strength*100)+'%';
-    for(const [prefix,file] of [['Logo',brand.logo],['Background',brand.background]]){for(const suffix of ['Remove','Name'])$('brand'+prefix+suffix).hidden=!file;$('brand'+prefix+'Name').textContent=file?.name||'';}
-    const code=exportTheme();$('brandCode').value=code;$('brandCopyStatus').textContent=code.split('\n').length+' 行完整变量 · S1 / S2';delete $('brandCopy').dataset.copyStatus;
-    const assets=[];if(brand.logo)assets.push('Logo → assets/brand-logo.'+brand.logo.ext);
-    if(brand.pattern==='image')assets.push(brand.background?'背景 → assets/brand-background.'+brand.background.ext:'背景 → assets/backgrounds/'+brand.backgroundId+'.svg');
-    $('brandAssetHint').hidden=!assets.length;$('brandAssetHint').textContent='随覆盖 CSS 复制：'+assets.join('；');
-  }
-  function customize(){brand.preset='custom';applyBrand();}
-  function release(file){if(file)URL.revokeObjectURL(file.url);}
-  function chooseBackground(id){++backgroundRequest;const previous=brand.background;brand.background=null;brand.backgroundId=id;brand.pattern='image';customize();release(previous);}
-  Object.entries(PRESETS).forEach(([id,preset])=>{
-    const button=document.createElement('button');button.className='brand-preset';button.dataset.brandPreset=id;button.type='button';
-    const preview=document.createElement('span');preview.className='brand-preset-palette';
-    [preset.primary,NEUTRALS[preset.neutral].light[0],preset.nav==='dark'?'#202A38':NEUTRALS[preset.neutral].light[2]].forEach(color=>{const dot=document.createElement('i');dot.style.background=color;preview.append(dot);});
-    button.append(preview,document.createTextNode(preset.label));$('brandPresetList').append(button);
-    button.addEventListener('click',()=>{++backgroundRequest;const previous=brand.background;brand={...brand,...preset,preset:id,background:null};applyBrand();release(previous);});
-  });
-  COLORS.forEach(color=>{const button=document.createElement('button');button.className='quick-color-swatch';button.type='button';button.style.background=color;button.dataset.brandColor=color;button.setAttribute('aria-label','品牌色 '+color);$('brandColors').insertBefore(button,$('brandColors').lastElementChild);button.addEventListener('click',()=>{brand.primary=color;customize();});});
-  BACKGROUNDS.forEach(([id,label])=>{
-    const button=document.createElement('button');button.className='brand-background-tile';button.type='button';button.dataset.brandBackground=id;button.setAttribute('aria-label',label);
-    const img=document.createElement('img');img.src='assets/backgrounds/'+id+'.svg';img.alt='';const text=document.createElement('span');text.textContent=label;button.append(img,text);$('brandBackgroundGrid').append(button);button.addEventListener('click',()=>chooseBackground(id));
-  });
-  for(const key of ['material','nav','neutral','density','radius'])document.querySelectorAll('[data-brand-'+key+']').forEach(button=>button.addEventListener('click',()=>{brand[key]=button.dataset['brand'+key[0].toUpperCase()+key.slice(1)];customize();}));
-  $('brandNameInput').addEventListener('input',()=>{brand.name=$('brandNameInput').value.trim()||'设计母版基线';applyBrand();});
-  $('brandColorPicker').addEventListener('input',()=>{brand.primary=$('brandColorPicker').value.toUpperCase();customize();});
-  $('brandStrength').addEventListener('input',()=>{brand.strength=Number($('brandStrength').value)/100;customize();});
-  $('brandPatterns').addEventListener('click',event=>{const button=event.target.closest('[data-brand-pattern]');if(button){++backgroundRequest;brand.pattern=button.dataset.brandPattern;customize();}});
-  document.querySelectorAll('[data-mini-nav]').forEach(button=>button.addEventListener('click',()=>document.querySelectorAll('[data-mini-nav]').forEach(item=>{const on=item===button;item.classList.toggle('active',on);item.setAttribute('aria-pressed',String(on));})));
-  function loadImage(file,maxMB){return new Promise((resolve,reject)=>{
-    const types={'image/png':'png','image/jpeg':'jpg','image/webp':'webp','image/svg+xml':'svg'},ext=types[file.type];
-    if(!ext||file.size>maxMB*1024*1024){reject(new Error('请选择 '+maxMB+'MB 以内的 PNG、JPG、WebP 或 SVG'));return;}
-    const url=URL.createObjectURL(file),img=new Image();img.onerror=()=>{release({url});reject(new Error('无法识别这张图片'));};img.onload=()=>resolve({url,name:file.name,ext});img.src=url;
-  });}
-  for(const [prefix,key,maxMB] of [['Logo','logo',2],['Background','background',8]]){
-    $('brand'+prefix+'Upload').addEventListener('click',()=>$('brand'+prefix+'File').click());
-    $('brand'+prefix+'File').addEventListener('change',async event=>{
-      const file=event.target.files[0];event.target.value='';if(!file)return;const request=key==='logo'?++logoRequest:++backgroundRequest;
-      try{const result=await loadImage(file,maxMB);if(request!==(key==='logo'?logoRequest:backgroundRequest)){release(result);return;}const previous=brand[key];brand[key]=result;if(key==='background'){brand.pattern='image';brand.preset='custom';}applyBrand();release(previous);}
-      catch(error){if(request===(key==='logo'?logoRequest:backgroundRequest))showToast(error.message);}
-    });
-    $('brand'+prefix+'Remove').addEventListener('click',()=>{if(key==='logo')++logoRequest;else ++backgroundRequest;const previous=brand[key];brand[key]=null;if(key==='background')brand.preset='custom';applyBrand();release(previous);});
-  }
-  $('brandReset').addEventListener('click',()=>{++logoRequest;++backgroundRequest;const previous=[brand.logo,brand.background];brand=defaultState();$('brandNameInput').value=brand.name;applyMasterTheme('S1',false);applyBrand();previous.forEach(release);showToast('已恢复默认皮肤');});
-  $('brandCopy').addEventListener('click',async()=>{
-    const code=exportTheme();let copied=false;try{await navigator.clipboard.writeText(code);copied=true;}catch(error){const field=document.createElement('textarea');field.value=code;field.style.cssText='position:fixed;left:-9999px;top:0';document.body.append(field);field.select();try{copied=document.execCommand('copy');}catch(error){}field.remove();$('brandCopy').focus({preventScroll:true});}
-    $('brandCopy').dataset.copyStatus=copied?'success':'failed';$('brandCopyStatus').textContent=copied?'已复制 theme-override.css · '+code.split('\n').length+' 行':'复制未完成，请在代码区全选复制。';showToast(copied?'已复制完整主题覆盖':'请在代码区全选复制');
-  });
-  window.addEventListener('master-themechange',applyBrand);applyBrand();window.addEventListener('pagehide',event=>{if(!event.persisted)[brand.logo,brand.background].forEach(release);});
-  window.MASTER_BRAND={state:()=>({preset:brand.preset,name:brand.name,primary:brand.primary,material:brand.material,nav:brand.nav,neutral:brand.neutral,density:brand.density,radius:brand.radius,pattern:brand.pattern,backgroundId:brand.backgroundId,strength:brand.strength,logo:brand.logo?.name||null,background:brand.background?.name||null,lines:exportTheme().split('\n').length}),exportCSS:exportTheme};
-})();
 
-  </script>
+// 仅独立风格选择器的同源 iframe 可临时覆盖变量；正常打开仍为静态基线。
+(() => {
+  if(!new URLSearchParams(location.search).has('style-picker-preview')||window.parent===window)return;
+  const root=document.documentElement,targetOrigin=location.protocol==='file:'?'*':location.origin;
+  root.classList.add('style-picker-preview');
+  const style=document.createElement('style');style.textContent='.style-picker-preview .app-header{display:none}';document.head.append(style);
+  let imported=null,applying=false;
+  function tell(data){window.parent.postMessage(data,targetOrigin);}
+  function valid(values){return values&&typeof values==='object'&&!Array.isArray(values)&&Object.keys(values).length<=128&&Object.entries(values).every(([key,value])=>/^--[a-z][a-z0-9-]*$/.test(key)&&typeof value==='string'&&value.length<12*1024*1024&&!/(?:javascript|vbscript)\s*:|@import|expression\s*\(/i.test(value));}
+  function paint(){
+    if(!imported)return;
+    Object.entries({...imported.common,...imported.schemes[root.dataset.theme]}).forEach(([key,value])=>root.style.setProperty(key,value));
+    document.querySelectorAll('.brand-system-title').forEach(el=>el.setAttribute('aria-label',imported.name));
+    document.querySelectorAll('.brand-badge').forEach(el=>el.setAttribute('aria-label',imported.name+' Logo'));
+    applyL4Typography();
+  }
+  window.addEventListener('message',event=>{
+    if(event.source!==window.parent||!(event.origin===location.origin||(location.protocol==='file:'&&event.origin==='null')))return;
+    const data=event.data;
+    if(!data||data.type!=='ui-design-style-preview'||!/^l[1-5]$/.test(data.view)||!['S1','S2'].includes(data.theme)||typeof data.name!=='string'||data.name.length>64||!valid(data.common)||!valid(data.schemes?.S1)||!valid(data.schemes?.S2))return;
+    imported=data;applying=true;applyMasterTheme(data.theme,false);switchView(data.view);paint();applying=false;
+    tell({type:'ui-design-style-preview-applied',id:data.id,view:data.view,theme:data.theme});
+  });
+  window.addEventListener('master-themechange',()=>{paint();if(!applying)tell({type:'ui-design-preview-theme',theme:root.dataset.theme});});
+  window.addEventListener('master-viewchange',event=>{if(!applying&&/^l[1-5]$/.test(event.detail))tell({type:'ui-design-preview-view',view:event.detail});});
+  window.STYLE_TEMPLATE_PREVIEW={state:()=>({view:document.querySelector('.view-pane.active')?.id.slice(5),theme:root.dataset.theme,name:imported?.name||null})};
+  tell({type:'ui-design-style-preview-ready'});
+})();
+</script>
 </body>
 </html>
