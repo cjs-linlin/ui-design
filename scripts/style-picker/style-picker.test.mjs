@@ -8,6 +8,8 @@ import {spawn} from 'node:child_process';
 import {once} from 'node:events';
 import vm from 'node:vm';
 import {parseArgs,browserCommands,savePackage,startPicker} from './launch.mjs';
+import {baselinePackage,CSS_ORDER} from './baseline.mjs';
+import {createHash} from 'node:crypto';
 import './offline-export.js';
 const Theme=globalThis.StyleTheme;
 const HERE=path.dirname(fileURLToPath(import.meta.url));
@@ -83,6 +85,34 @@ test('custom background and logo are byte-preserved; unrelated project files sur
   assert.equal(spec.background.source,'upload');assert.equal(await readFile(path.join(out,spec.background.path),'utf8'),Buffer.from(logo.data.split(',')[1],'base64').toString('utf8'));
   await savePackage(out,choice('professional'));assert.equal(await readFile(path.join(out,'user-file.txt'),'utf8'),'keep');
 });
+test('complete baseline preserves master bytes, relative dependencies, licenses and import order',async t=>{
+  const out=await temp(t),result=await savePackage(out,choice('forest'));
+  const spec=JSON.parse(await readFile(result.spec,'utf8'));
+  assert.deepEqual(result.cssOrder,CSS_ORDER);assert.deepEqual(spec.baseline.cssOrder,CSS_ORDER);
+  const baseline=await baselinePackage();
+  for(const file of baseline.files){
+    const bytes=await readFile(path.join(out,file.path));assert.deepEqual(bytes,file.data);
+    assert.equal(spec.baseline.files.find(f=>f.path===file.path).sha256,createHash('sha256').update(bytes).digest('hex'));
+  }
+  for(const name of ['tokens.css','components.css','loaders.css'])assert.deepEqual(await readFile(path.join(out,'ui-kit',name)),await readFile(path.join(MASTER,name)));
+  assert.equal(await readFile(result.entry,'utf8'),CSS_ORDER.map(file=>`@import url("./${file}");`).join('\n')+'\n');
+  assert.ok((await stat(path.join(out,'ui-kit/assets/fonts/Inter-latin-1.woff2'))).isFile());
+  assert.ok((await readFile(path.join(out,'ui-kit/assets/fonts/OFL.txt'),'utf8')).includes('SIL OPEN FONT LICENSE'));
+});
+test('baseline update rolls back all replaced files and preserves unrelated ui-kit files',async t=>{
+  const out=await temp(t);await mkdir(path.join(out,'ui-kit'));await writeFile(path.join(out,'ui-kit/components.css'),'existing-baseline');await writeFile(path.join(out,'ui-kit/custom.txt'),'keep');await writeFile(path.join(out,'ui-kit.css'),'existing-entry');
+  await assert.rejects(savePackage(out,choice(),{renameFile:async(from,to)=>{if(to.endsWith('theme-spec.json'))throw Error('late failure');return rename(from,to);}}));
+  assert.equal(await readFile(path.join(out,'ui-kit/components.css'),'utf8'),'existing-baseline');assert.equal(await readFile(path.join(out,'ui-kit.css'),'utf8'),'existing-entry');
+  assert.equal(await readFile(path.join(out,'ui-kit/custom.txt'),'utf8'),'keep');assert.deepEqual(await readdir(path.join(out,'ui-kit/assets/fonts')),[]);
+  await savePackage(out,choice('professional'));assert.equal(await readFile(path.join(out,'ui-kit/custom.txt'),'utf8'),'keep');
+});
+test('baseline refuses linked directories and nested resource junctions without touching outside files',async t=>{
+  const dir=await temp(t),out=path.join(dir,'project'),outside=path.join(dir,'outside');await mkdir(out);await mkdir(outside);await writeFile(path.join(outside,'components.css'),'keep');
+  try{await symlink(outside,path.join(out,'ui-kit'),process.platform==='win32'?'junction':'dir');}catch(e){if(['EPERM','EACCES'].includes(e.code)){t.skip('环境不允许创建测试链接');return;}throw e;}
+  await assert.rejects(savePackage(out,choice()),/普通目录/);assert.equal(await readFile(path.join(outside,'components.css'),'utf8'),'keep');
+  const other=path.join(dir,'other');await mkdir(other);await mkdir(path.join(other,'ui-kit'));await symlink(outside,path.join(other,'ui-kit/assets'),process.platform==='win32'?'junction':'dir');
+  await assert.rejects(savePackage(other,choice()),/普通目录/);assert.equal(await readFile(path.join(outside,'components.css'),'utf8'),'keep');
+});
 test('failed final rename rolls back both existing outputs and newly staged assets',async t=>{
   const out=await temp(t);await writeFile(path.join(out,'theme-override.css'),'old-css');await writeFile(path.join(out,'theme-spec.json'),'old-json');
   await assert.rejects(savePackage(out,choice(),{renameFile:async(from,to)=>{if(to.endsWith('theme-spec.json'))throw Error('模拟最终文件占用');return rename(from,to);}}));
@@ -108,6 +138,12 @@ test('HTTP apply succeeds, confirms real output and shuts down the service',asyn
   assert.equal(JSON.parse(await readFile(saved.spec,'utf8')).confirmed,true);
   assert.equal((await picker.closed).reason,'applied');await assert.rejects(fetch(picker.url));
 });
+test('cancelling a session does not create a project directory or partial baseline',async t=>{
+  const dir=await temp(t),out=path.join(dir,'尚未确认');
+  const picker=await startPicker({outDir:out,open:false,log:quiet});t.after(()=>picker.close());
+  assert.equal((await request(picker,'cancel',{})).status,200);assert.equal((await picker.closed).reason,'cancelled');
+  await assert.rejects(stat(out),{code:'ENOENT'});
+});
 test('failed apply remains retryable and leaves old outputs untouched',async t=>{
   const out=await temp(t);await writeFile(path.join(out,'assets'),'existing-file');await writeFile(path.join(out,'theme-override.css'),'keep');
   const picker=await startPicker({outDir:out,open:false,log:quiet});t.after(()=>picker.close());
@@ -125,7 +161,7 @@ test('CLI launched from unrelated cwd saves Chinese-space path and exits zero',a
   const ready=await new Promise((resolve,reject)=>{child.stdout.on('data',text=>{stdout+=text;const line=stdout.split('\n').find(s=>s.startsWith('{"event":"ready"'));if(line)resolve(JSON.parse(line));});child.once('error',reject);child.once('exit',code=>{if(code)reject(Error(stderr));});});
   const exit=once(child,'exit'),url=new URL(ready.url),token=url.searchParams.get('token');
   const response=await fetch(url.origin+'/api/apply',{method:'POST',headers:{'Content-Type':'application/json','X-Style-Picker-Token':token},body:JSON.stringify(choice())});assert.equal(response.status,200);
-  const [code]=await exit;assert.equal(code,0,stderr);assert.ok(stdout.includes(out));assert.equal(JSON.parse(await readFile(path.join(out,'theme-spec.json'),'utf8')).name,'中文 项目');
+  const [code]=await exit;assert.equal(code,0,stderr);assert.ok(stdout.includes(out));assert.ok(stdout.includes(CSS_ORDER.join(' → ')));assert.ok(stdout.includes('ui-kit.css'));assert.equal(JSON.parse(await readFile(path.join(out,'theme-spec.json'),'utf8')).name,'中文 项目');
 });
 test('offline ZIP contains byte-identical CSS, JSON and both image assets',()=>{
   const pack=Theme.createPackage(choice()),zip=Buffer.from(StylePickerZip.zip(StylePickerZip.packageFiles(pack))),entries=new Map();let offset=0;

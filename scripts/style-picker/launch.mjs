@@ -7,6 +7,7 @@ import {randomBytes} from 'node:crypto';
 import {execFile} from 'node:child_process';
 import {promisify} from 'node:util';
 import './theme-core.js';
+import {baselinePackage} from './baseline.mjs';
 
 const Theme=globalThis.StyleTheme;
 const HERE=path.dirname(fileURLToPath(import.meta.url));
@@ -61,6 +62,8 @@ function validateImage(file){
 export async function savePackage(outDir,input,{renameFile=rename}={}){
   let pack,assets;
   try{pack=Theme.createPackage(input);assets=pack.assets.map(file=>({...file,bytes:validateImage(file)}));}catch(e){throw error(e.message);}
+  const baseline=await baselinePackage();
+  pack.spec.baseline=baseline.manifest;
   await mkdir(outDir,{recursive:true});
   const root=await realpath(outDir),assetDir=path.join(root,'assets');
   const assetStat=await stat(assetDir);
@@ -68,6 +71,20 @@ export async function savePackage(outDir,input,{renameFile=rename}={}){
   await mkdir(assetDir,{recursive:true});
   if(!within(root,await realpath(assetDir)))throw error('素材目录超出目标项目');
   const writes=[];
+  async function managedWrite(relative,bytes){
+    const dest=path.join(root,...relative.split('/'));
+    if(!within(root,dest))throw error('无效的基线路径');
+    let current=root;
+    for(const part of relative.split('/').slice(0,-1)){
+      current=path.join(current,part);
+      const info=await stat(current);
+      if(info&&(!info.isDirectory()||info.isSymbolicLink()))throw error(relative+' 的上级必须是项目内普通目录');
+      await mkdir(current,{recursive:true});
+    }
+    const info=await stat(dest);
+    if(info&&(!info.isFile()||info.isSymbolicLink()))throw error(relative+' 必须是普通文件');
+    writes.push({dest,bytes,previous:info?await readFile(dest):null});
+  }
   for(const file of assets){
     const dest=path.join(root,...file.path.split('/'));
     if(!within(assetDir,dest)||path.dirname(dest)!==assetDir)throw error('无效的素材路径');
@@ -75,11 +92,9 @@ export async function savePackage(outDir,input,{renameFile=rename}={}){
     if(info){if(!info.isFile()||info.isSymbolicLink()||!(await readFile(dest)).equals(file.bytes))throw error('素材文件名已被其他内容占用：'+file.path);}
     else writes.push({dest,bytes:file.bytes,previous:null});
   }
-  for(const [name,bytes] of [['theme-override.css',Buffer.from(pack.css)],['theme-spec.json',Buffer.from(JSON.stringify(pack.spec,null,2)+'\n')]]){
-    const dest=path.join(root,name),info=await stat(dest);
-    if(info&&(!info.isFile()||info.isSymbolicLink()))throw error(name+' 必须是普通文件');
-    writes.push({dest,bytes,previous:info?await readFile(dest):null});
-  }
+  for(const file of baseline.files)await managedWrite(file.path,file.data);
+  await managedWrite('theme-override.css',Buffer.from(pack.css));
+  await managedWrite('theme-spec.json',Buffer.from(JSON.stringify(pack.spec,null,2)+'\n'));
   const staged=[],done=[];
   try{
     for(const write of writes){const temp=write.dest+'.style-picker-'+randomBytes(8).toString('hex')+'.tmp';await writeFile(temp,write.bytes,{flag:'wx'});staged.push({...write,temp});}
@@ -91,7 +106,7 @@ export async function savePackage(outDir,input,{renameFile=rename}={}){
     }
     throw e;
   }finally{for(const item of staged)await unlink(item.temp).catch(()=>{});}
-  return {outDir:root,css:path.join(root,'theme-override.css'),spec:path.join(root,'theme-spec.json'),assets:pack.assets.map(f=>path.join(root,...f.path.split('/')))};
+  return {outDir:root,css:path.join(root,'theme-override.css'),spec:path.join(root,'theme-spec.json'),entry:path.join(root,'ui-kit.css'),cssOrder:baseline.manifest.cssOrder,baseline:baseline.manifest.files.map(f=>path.join(root,...f.path.split('/'))),assets:pack.assets.map(f=>path.join(root,...f.path.split('/')))};
 }
 async function bodyJSON(req){
   let size=0;const chunks=[];
@@ -131,7 +146,7 @@ export async function startPicker({outDir,open=true,log=console.log,port=0}={}){
           busy=true;
           try{
             const state=await bodyJSON(req),result=await savePackage(outDir,state);finished=true;
-            log('已保存到项目，可关闭窗口');log('CSS：'+result.css);log('JSON：'+result.spec);for(const asset of result.assets)log('素材：'+asset);
+            log('已保存整套 UI 基线，可关闭窗口');log('统一入口：'+result.entry);log('CSS 引入顺序：'+result.cssOrder.join(' → '));log('CSS：'+result.css);log('JSON：'+result.spec);for(const file of result.baseline)log('基线：'+file);for(const asset of result.assets)log('素材：'+asset);
             res.once('finish',()=>setTimeout(()=>close('applied',result),100));json(res,200,{ok:true,message:'已保存到项目，可关闭窗口',...result});
           }finally{busy=false;}
           return;
@@ -147,7 +162,7 @@ export async function startPicker({outDir,open=true,log=console.log,port=0}={}){
       }
       if(route.startsWith('/03-设计母版/')){
         const file=route.slice('/03-设计母版/'.length);
-        if(!['母版预览.html','tokens.css','components.css','loaders.css'].includes(file)&&!/^assets\/(backgrounds|fonts|icons|states|previews)\/[\w.-]+$/u.test(file))throw error('文件不存在',404);
+        if(!['母版预览.html','components-demo.html','tokens.css','components.css','loaders.css'].includes(file)&&!/^assets\/(backgrounds|fonts|icons|states|previews)\/[\w.-]+$/u.test(file))throw error('文件不存在',404);
         await staticFile(res,MASTER,file);return;
       }
       throw error('文件不存在',404);

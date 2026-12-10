@@ -130,12 +130,12 @@
     const response=await fetch(new URL('/api/'+route,location.href),{method:body===undefined?'GET':'POST',headers:{'X-Style-Picker-Token':token,'Content-Type':'application/json'},...(body===undefined?{}:{body:JSON.stringify(body)})});
     const result=await response.json();if(!response.ok||!result.ok&&route!=='session')throw new Error(result.error||'保存失败');return result;
   }
-  function offlineMode(message){online=false;connected=true;$('applyBtn').textContent='导出皮肤文件包';$('destination').textContent='离线模式';$('cancelBtn').hidden=true;$('saveStatus').textContent=message||'离线导出后，将文件包解压到目标项目';$('saveDetail').textContent='包含完整CSS、结构化选型记录和所选素材，无需逐项复制';render(false);}
+  function offlineMode(message){online=false;connected=true;$('applyBtn').textContent='导出皮肤文件包';$('destination').textContent='离线模式';$('cancelBtn').hidden=true;$('saveStatus').textContent=message||'离线导出主题变量与素材';$('saveDetail').textContent='完整 ui-kit 请使用 Node 启动器确认落盘';render(false);}
   $('applyBtn').addEventListener('click',async()=>{
     if(saving||saved||pending)return;saving=true;render(false);$('applyBtn').textContent=online?'正在保存…':'正在打包…';
     try{
       if(online){const result=await api('apply',state);saved=true;$('saveStatus').textContent='已保存到项目，可关闭窗口';$('saveDetail').textContent=result.outDir;$('saveDetail').title=result.outDir;document.querySelector('.picker-footer').classList.add('saved');document.querySelectorAll('.brand-config button,.brand-config input,#resetBtn').forEach(el=>el.disabled=true);}
-      else{const pack=Theme.createPackage(state),zip=StylePickerZip.zip(StylePickerZip.packageFiles(pack));const url=URL.createObjectURL(new Blob([zip],{type:'application/zip'})),a=document.createElement('a');a.href=url;a.download=state.name.replace(/[\\/:*?"<>|]/g,'-')+'-项目皮肤.zip';a.click();setTimeout(()=>URL.revokeObjectURL(url),30000);$('saveStatus').textContent='已导出皮肤文件包';$('saveDetail').textContent='解压到目标项目后即可读取CSS、JSON与assets素材';toast('已导出完整皮肤文件包');}
+      else{const pack=Theme.createPackage(state),zip=StylePickerZip.zip(StylePickerZip.packageFiles(pack));const url=URL.createObjectURL(new Blob([zip],{type:'application/zip'})),a=document.createElement('a');a.href=url;a.download=state.name.replace(/[\\/:*?"<>|]/g,'-')+'-项目皮肤.zip';a.click();setTimeout(()=>URL.revokeObjectURL(url),30000);$('saveStatus').textContent='已导出主题变量与素材';$('saveDetail').textContent='此包不含 ui-kit；完整基线请使用 Node 启动器落盘';toast('已导出主题文件包');}
     }catch(e){$('saveStatus').textContent='保存未完成，可修正后重试';$('saveDetail').textContent=e.message;toast(e.message);}
     finally{saving=false;$('applyBtn').textContent=online?'确认并应用到项目':'导出皮肤文件包';render(false);}
   });
