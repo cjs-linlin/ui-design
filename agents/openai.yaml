@@ -1,4 +1,4 @@
 interface:
   display_name: "UI 设计"
-  short_description: "按个人偏好设计可编辑 Pen 原型与可操作 HTML，支持界面优化和实测验收"
-  default_prompt: "使用 $ui-design 按我的个人偏好制作原型，先明确核心操作和交付形式，再完成设计与实际检查。"
+  short_description: "基于设计母版与换肤基线快速出可操作 HTML，支持定制 Pen 原型及现有界面优化验收"
+  default_prompt: "使用 $ui-design：新项目先确认品牌换肤并落地 theme-override.css（明确沿用默认或已有皮肤可跳过），再按复杂度选母版 HTML 或定制 Pen；已有页面直接优化，按确认范围完成设计与实测验收。"

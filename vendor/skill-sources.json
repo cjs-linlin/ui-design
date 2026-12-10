@@ -1,16 +1,5 @@
 [
   {
-    "display_name": "Interface Design",
-    "name": "interface-design",
-    "repo": "Dammyjay93/interface-design",
-    "revision": "2f9be3206855bcb2d1d0af262c8bae25cba6658d",
-    "license": "MIT",
-    "path": "interface-design",
-    "files": 3,
-    "bytes": 30988,
-    "validation": "Codex quick_validate passed"
-  },
-  {
     "display_name": "Impeccable",
     "name": "impeccable",
     "repo": "pbakaus/impeccable",
@@ -19,17 +8,6 @@
     "path": "impeccable",
     "files": 70,
     "bytes": 2328232,
-    "validation": "Codex quick_validate passed"
-  },
-  {
-    "display_name": "UI/UX Pro Max",
-    "name": "ui-ux-pro-max",
-    "repo": "nextlevelbuilder/ui-ux-pro-max-skill",
-    "revision": "b73ee96f8d4ff7bbc279c52dadcd907ffe23629c",
-    "license": "MIT",
-    "path": "ui-ux-pro-max",
-    "files": 83,
-    "bytes": 3775489,
     "validation": "Codex quick_validate passed"
   },
   {
