@@ -14,10 +14,8 @@
 #config-panel-colors>.picker-background-section{flex:1;min-height:0;display:flex;flex-direction:column}
 .picker-background-section>.picker-field-heading{flex-shrink:0}
 .picker-background-section .brand-background-options{flex:1;min-height:0;overflow:hidden}
-.picker-background-section .brand-background-grid{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;align-content:start;grid-auto-rows:32px;overscroll-behavior:contain}
-#config-panel-colors>.picker-strength{flex-shrink:0;padding-top:6px;border-top:1px solid var(--border-hairline)}
+.picker-background-section .brand-background-grid{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;grid-auto-rows:minmax(30px,1fr);overscroll-behavior:contain}
 #backgroundClear:disabled{opacity:.35}
-#strengthInput:disabled{opacity:.45}
 .brand-config .brand-field-group{display:flex;flex-direction:column;gap:8px;flex:none;margin:0;padding:0;border:0}
 .brand-config .brand-field-group h2{margin:0;font-size:13px;line-height:20px;font-weight:600}
 .brand-config .brand-presets{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
@@ -45,24 +43,18 @@
 .picker-neutral-option:hover{background:var(--bg-hover)}
 .picker-field-heading{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .picker-background-actions{display:flex;align-items:center;gap:8px}
-.picker-background-pager{display:flex;align-items:center;gap:4px;font-size:11px;color:var(--text-secondary)}
-.picker-background-pager button{display:grid;place-items:center;width:20px;height:20px;border:0;border-radius:5px;font-size:18px;line-height:1}
-.picker-background-pager button:hover{background:var(--bg-hover)}.picker-background-pager button:disabled{opacity:.35}
-.picker-background-pager output{min-width:26px;text-align:center;font-variant-numeric:tabular-nums}
 .picker-choices{display:flex;width:100%;height:36px;padding:3px}
 .picker-choices>.seg-tab{flex:1;min-width:0;padding:0 5px;white-space:nowrap;font-size:12px}
 .brand-config .brand-background-options{display:flex;flex-direction:column;gap:8px}
 .brand-config .brand-background-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 8px}
-.brand-config .brand-background-tile{display:flex;flex-direction:row;align-items:center;gap:6px;min-width:0;height:32px;padding:3px;border:1px solid transparent;border-radius:8px;background:var(--bg-subtle);font-size:11px;text-align:left}
-.brand-config .brand-background-tile img,.picker-upload-placeholder{width:36px;height:24px;flex:none;object-fit:cover;border-radius:4px}
-.brand-config .brand-background-tile span{min-width:0;padding:0;white-space:nowrap}
+.brand-config .brand-background-tile{display:flex;flex-direction:row;align-items:center;gap:6px;min-width:0;min-height:30px;padding:3px;border:1px solid transparent;border-radius:8px;background:var(--bg-subtle);font-size:11px;text-align:left}
+.brand-config .brand-background-tile :is(img,.picker-upload-placeholder){width:auto;height:auto;min-height:24px;aspect-ratio:3/2;align-self:stretch;flex:none;object-fit:cover;border-radius:4px}
+.brand-config .brand-background-tile span{min-width:0;padding:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .brand-config .brand-background-tile:hover{background:var(--bg-hover);border-color:var(--border-input)}
 .brand-config .picker-background-upload{border:1px dashed var(--border-input)}
 .picker-upload-placeholder{display:grid;place-items:center;font-size:18px;color:var(--text-secondary)}
-.picker-strength{display:flex;flex-direction:column;gap:2px}.picker-strength-row{display:flex;align-items:center;gap:8px;min-height:18px;font-size:12px;color:var(--text-secondary)}
-.picker-strength-row output{margin-left:auto}.picker-inline-remove{font-size:12px;color:var(--text-secondary);padding:0 2px;line-height:18px}
+.picker-inline-remove{font-size:12px;color:var(--text-secondary);padding:0 2px;line-height:18px}
 .picker-inline-remove:hover{color:var(--text-primary)}
-#strengthInput{width:100%;height:16px;margin:0;accent-color:var(--picker-accent)}
 
 
 

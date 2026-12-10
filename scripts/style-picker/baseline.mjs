@@ -3,7 +3,7 @@ import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {createHash} from 'node:crypto';
 
-const MASTER=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'../../03-设计母版');
+const MASTER=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'../../02-设计母版');
 export const CSS_ORDER=['ui-kit/tokens.css','ui-kit/components.css','ui-kit/loaders.css','theme-override.css'];
 const ENTRY=CSS_ORDER.map(file=>`@import url("./${file}");`).join('\n')+'\n';
 const GUIDE=`# 项目 UI 基线
@@ -44,5 +44,5 @@ export async function baselinePackage(){
   }
   for(const name of resources)files.push({path:'ui-kit/'+name,data:await readFile(path.join(MASTER,...name.split('/')))});
   files.push({path:'ui-kit.css',data:Buffer.from(ENTRY)},{path:'ui-kit/README.md',data:Buffer.from(GUIDE)});
-  return {files,manifest:{source:'ui-design/03-设计母版',cssOrder:CSS_ORDER,entry:'ui-kit.css',files:files.map(file=>({path:file.path,sha256:createHash('sha256').update(file.data).digest('hex')}))}};
+  return {files,manifest:{source:'ui-design/02-设计母版',cssOrder:CSS_ORDER,entry:'ui-kit.css',files:files.map(file=>({path:file.path,sha256:createHash('sha256').update(file.data).digest('hex')}))}};
 }

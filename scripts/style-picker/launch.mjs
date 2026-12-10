@@ -11,7 +11,7 @@ import {baselinePackage} from './baseline.mjs';
 
 const Theme=globalThis.StyleTheme;
 const HERE=path.dirname(fileURLToPath(import.meta.url));
-const MASTER=path.resolve(HERE,'../../03-设计母版');
+const MASTER=path.resolve(HERE,'../../02-设计母版');
 const run=promisify(execFile);
 const FRONT=new Set(['index.html','picker.css','picker.js','theme-core.js','offline-export.js']);
 const MIME={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.svg':'image/svg+xml','.png':'image/png','.jpg':'image/jpeg','.jpeg':'image/jpeg','.webp':'image/webp','.woff2':'font/woff2','.txt':'text/plain; charset=utf-8'};
@@ -160,9 +160,9 @@ export async function startPicker({outDir,open=true,log=console.log,port=0}={}){
         if(!FRONT.has(file))throw error('文件不存在',404);
         await staticFile(res,HERE,file);return;
       }
-      if(route.startsWith('/03-设计母版/')){
-        const file=route.slice('/03-设计母版/'.length);
-        if(!['母版预览.html','components-demo.html','tokens.css','components.css','loaders.css'].includes(file)&&!/^assets\/(backgrounds|fonts|icons|states|previews)\/[\w.-]+$/u.test(file))throw error('文件不存在',404);
+      if(route.startsWith('/02-设计母版/')){
+        const file=route.slice('/02-设计母版/'.length);
+        if(!['母版预览.html','tokens.css','components.css','loaders.css'].includes(file)&&!/^assets\/(backgrounds|fonts|icons|states|previews)\/[\w.-]+$/u.test(file))throw error('文件不存在',404);
         await staticFile(res,MASTER,file);return;
       }
       throw error('文件不存在',404);

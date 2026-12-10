@@ -13,7 +13,7 @@ import {createHash} from 'node:crypto';
 import './offline-export.js';
 const Theme=globalThis.StyleTheme;
 const HERE=path.dirname(fileURLToPath(import.meta.url));
-const MASTER=path.resolve(HERE,'../../03-设计母版');
+const MASTER=path.resolve(HERE,'../../02-设计母版');
 const logo={name:'中文 标识.svg',ext:'svg',mime:'image/svg+xml',data:'data:image/svg+xml;base64,'+Buffer.from('<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32"><rect width="32" height="32" rx="8" fill="#4f6d5c"/></svg>').toString('base64')};
 const choice=(id='glacier')=>({...Theme.defaultState(),...Theme.PRESETS[id],preset:id,name:'中文 项目',logo});
 async function temp(t){
@@ -129,8 +129,8 @@ test('service serves only public resources and rejects foreign sessions/origins'
   assert.equal((await request(picker,'session')).status,200);
   assert.equal((await request(picker,'session',undefined,{'X-Style-Picker-Token':'bad'})).status,403);
   assert.equal((await request(picker,'apply',choice(),{Origin:'https://other.test'})).status,403);
-  for(const route of ['/scripts/style-picker/','/scripts/style-picker/picker.js','/03-%E8%AE%BE%E8%AE%A1%E6%AF%8D%E7%89%88/%E6%AF%8D%E7%89%88%E9%A2%84%E8%A7%88.html'])assert.equal((await fetch(picker.origin+route)).status,200);
-  for(const route of ['/SKILL.md','/scripts/style-picker/launch.mjs','/scripts/style-picker/%2e%2e/%2e%2e/SKILL.md','/03-%E8%AE%BE%E8%AE%A1%E6%AF%8D%E7%89%88/../SKILL.md'])assert.notEqual((await fetch(picker.origin+route)).status,200);
+  for(const route of ['/scripts/style-picker/','/scripts/style-picker/picker.js','/02-%E8%AE%BE%E8%AE%A1%E6%AF%8D%E7%89%88/%E6%AF%8D%E7%89%88%E9%A2%84%E8%A7%88.html'])assert.equal((await fetch(picker.origin+route)).status,200);
+  for(const route of ['/SKILL.md','/scripts/style-picker/launch.mjs','/scripts/style-picker/%2e%2e/%2e%2e/SKILL.md','/02-%E8%AE%BE%E8%AE%A1%E6%AF%8D%E7%89%88/../SKILL.md'])assert.notEqual((await fetch(picker.origin+route)).status,200);
 });
 test('HTTP apply succeeds, confirms real output and shuts down the service',async t=>{
   const out=await temp(t),picker=await startPicker({outDir:out,open:false,log:quiet});t.after(()=>picker.close());

@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer">
   <title>风格选择器 · UI 设计</title>
-  <link rel="stylesheet" href="../../03-设计母版/tokens.css">
-  <link rel="stylesheet" href="../../03-设计母版/components.css">
-  <link rel="stylesheet" href="../../03-设计母版/loaders.css">
+  <link rel="stylesheet" href="../../02-设计母版/tokens.css">
+  <link rel="stylesheet" href="../../02-设计母版/components.css">
+  <link rel="stylesheet" href="../../02-设计母版/loaders.css">
   <link rel="stylesheet" href="picker.css">
   <script defer src="theme-core.js"></script><script defer src="offline-export.js"></script><script defer src="picker.js"></script>
 </head>
@@ -29,12 +29,11 @@
       <section class="picker-config-panel" id="config-panel-colors" role="tabpanel" aria-labelledby="config-tab-colors" data-config-panel="colors" hidden>
         <section class="brand-field-group"><h2>交互主色</h2><div class="brand-color-row" id="colorList"><label class="picker-custom-color" title="自定义品牌色"><span aria-hidden="true">＋</span><input type="color" id="colorInput" aria-label="自定义品牌色" value="#18181b"></label></div></section>
         <section class="brand-field-group"><h2>中性底色</h2><div class="picker-neutral-grid"><button type="button" class="picker-neutral-option" data-key="neutral" data-value="cold">冷灰白</button><button type="button" class="picker-neutral-option" data-key="neutral" data-value="blue">极淡蓝灰</button><button type="button" class="picker-neutral-option" data-key="neutral" data-value="stone">暖石白</button><button type="button" class="picker-neutral-option" data-key="neutral" data-value="slate">雾感浅灰</button></div></section>
-        <section class="brand-field-group picker-background-section"><div class="picker-field-heading"><h2>背景图</h2><div class="picker-background-actions"><button type="button" class="picker-inline-remove" id="backgroundClear" aria-label="清除背景图">清除</button><nav class="picker-background-pager" id="backgroundPager" aria-label="背景库翻页"><button type="button" id="backgroundPrev" aria-label="上一页背景" aria-controls="backgroundList">‹</button><output id="backgroundPageLabel" aria-live="polite">1 / 2</output><button type="button" id="backgroundNext" aria-label="下一页背景" aria-controls="backgroundList">›</button></nav></div></div>
+        <section class="brand-field-group picker-background-section"><div class="picker-field-heading"><h2>背景图</h2><div class="picker-background-actions"><button type="button" class="picker-inline-remove" id="backgroundRemove" aria-label="移除自定义背景" hidden>移除</button><button type="button" class="picker-inline-remove" id="backgroundClear" aria-label="清除背景图">清除</button></div></div>
           <div class="brand-background-options" id="backgroundOptions"><div class="brand-background-grid" id="backgroundList"><button type="button" class="brand-background-tile picker-background-upload" id="backgroundUpload" aria-label="上传背景图" title="上传背景图"><span class="picker-upload-placeholder" id="backgroundUploadIcon" aria-hidden="true">＋</span><img id="backgroundThumb" alt="" hidden><span class="picker-background-label" id="backgroundUploadLabel">上传背景</span></button></div>
             <input type="file" id="backgroundFile" accept="image/png,image/jpeg,image/webp,image/svg+xml" hidden>
           </div>
         </section>
-        <div class="picker-strength"><div class="picker-strength-row"><label for="strengthInput">背景强度</label><output id="strengthOutput" class="num-tabular">20%</output><button type="button" class="picker-inline-remove" id="backgroundRemove" aria-label="移除自定义背景" hidden>移除</button></div><input type="range" id="strengthInput" min="0" max="100" value="20" aria-label="背景强度"></div>
       </section>
       <section class="picker-config-panel" id="config-panel-materials" role="tabpanel" aria-labelledby="config-tab-materials" data-config-panel="materials" hidden>
         <section class="brand-field-group"><h2>容器材质</h2><div class="segmented sm picker-choices" role="group" aria-label="容器材质"><button type="button" class="seg-tab" data-key="material" data-value="island">标准浮岛</button><button type="button" class="seg-tab" data-key="material" data-value="glass">磨砂玻璃</button><button type="button" class="seg-tab" data-key="material" data-value="outline">极简线框</button></div></section>

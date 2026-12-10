@@ -1,5 +1,6 @@
 # Baseline exports copy and hash these resources without newline conversion.
-03-设计母版/tokens.css -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
-03-设计母版/components.css -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
-03-设计母版/loaders.css -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
-03-设计母版/assets/fonts/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+02-设计母版/tokens.css -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+02-设计母版/components.css -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+02-设计母版/loaders.css -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+02-设计母版/assets/fonts/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+02-设计母版/母版预览.html -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
